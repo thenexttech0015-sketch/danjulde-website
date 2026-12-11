@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Send a hotel reservation enquiry to Danjulde Nig. Ltd.">
+  <title>Hotel Reservation Enquiry | Danjulde Nig. Ltd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="service-pages.css">
+</head>
+<body>
+  <header class="site-header"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">D</span><span class="brand-name">Danjulde Nig. Ltd<small>Property &amp; lifestyle</small></span></a><a class="back-link" href="index.html">← Back to homepage</a></nav></header>
+  <main>
+    <section class="page-hero"><div class="hero-copy"><p class="eyebrow">Hotel reservation enquiry</p><h1>Let's find dates that work.</h1><p>Share your travel dates and preferences. Our team can follow up with availability and details.</p><a class="button button-light" href="#reservation">Start an enquiry <span aria-hidden="true">↓</span></a></div><div class="hero-image"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Hotel resort with a pool and garden"></div></section>
+    <section class="content-section wrap" id="reservation"><div class="enquiry-panel"><div class="enquiry-copy"><p class="eyebrow">Your stay</p><h2>Tell us when you would like to travel.</h2><p>This form collects a sample enquiry only. It does not create, confirm, or charge for a reservation.</p></div><form class="enquiry-form" id="reservation-form">
+      <div class="field"><label for="destination">Destination or hotel</label><input id="destination" name="destination" required placeholder="City or hotel name"></div>
+      <div class="field"><label for="guests">Guests</label><select id="guests" name="guests"><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4+ guests</option></select></div>
+      <div class="field"><label for="arrival">Check-in date</label><input id="arrival" name="arrival" type="date" required></div>
+      <div class="field"><label for="departure">Check-out date</label><input id="departure" name="departure" type="date" required></div>
+      <button class="button" type="submit">Send reservation enquiry <span aria-hidden="true">↗</span></button>
+      <p class="form-message" id="reservation-message" role="status" aria-live="polite"></p>
+    </form></div><div class="notice">Your dates are a request only. A reservation is confirmed only when the hotel or booking provider confirms it directly.</div></section>
+    <section class="feature-band"><div class="feature-list wrap"><div class="feature-item"><strong>1. Share your dates</strong><span>Enter the destination, arrival, departure, and guest count.</span></div><div class="feature-item"><strong>2. Wait for availability</strong><span>Availability and rates need to be checked with the provider.</span></div><div class="feature-item"><strong>3. Confirm with the hotel</strong><span>Review the complete terms before you confirm any reservation.</span></div></div></section>
+  </main>
+  <footer class="site-footer"><div class="footer-row wrap"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">D</span><span class="brand-name">Danjulde Nig. Ltd<small>Property &amp; lifestyle</small></span></a><span>Main office: Jalingo, Taraba State, Nigeria · © <span class="year"></span> Danjulde Nig. Ltd</span><a class="footer-home" href="index.html">Home</a></div></footer>
+  <script>
+    document.querySelector('.year').textContent = new Date().getFullYear();
+    const arrival = document.querySelector('#arrival');
+    const departure = document.querySelector('#departure');
+    const today = new Date().toISOString().slice(0, 10);
+    arrival.min = today;
+    departure.min = today;
+    arrival.addEventListener('change', () => {
+      departure.min = arrival.value || today;
+      if (departure.value && departure.value <= arrival.value) departure.value = '';
+    });
+    document.querySelector('#reservation-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      document.querySelector('#reservation-message').textContent = 'Enquiry details entered. Connect this form to a booking service or email to receive requests.';
+    });
+  </script>
+</body>
+</html>
