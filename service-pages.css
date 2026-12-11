@@ -1,11 +1,11 @@
 :root {
-  --ink: #202b28;
-  --muted: #64716c;
-  --paper: #f7f7f2;
-  --forest: #244b3d;
-  --forest-dark: #19372d;
-  --lime: #c9df8a;
-  --clay: #d7785a;
+  --ink: #17283d;
+  --muted: #65758a;
+  --paper: #f4f7fb;
+  --forest: #174f9c;
+  --forest-dark: #0b2f63;
+  --lime: #d8b85a;
+  --clay: #6c93c7;
   --line: #e3e7df;
   --serif: "Playfair Display", Georgia, serif;
   --sans: "DM Sans", "Segoe UI", sans-serif;
@@ -53,7 +53,7 @@ h1 { margin: 0; font: 500 clamp(38px, 5vw, 60px)/1.08 var(--serif); }
 .status { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--forest); font-size: 11px; font-weight: 700; }
 .status::before { display: grid; width: 20px; height: 20px; place-items: center; border-radius: 50%; background: var(--lime); color: var(--forest-dark); content: "!"; }
 .notice { margin-top: 20px; border-left: 3px solid var(--clay); padding: 12px 15px; background: white; color: var(--muted); font-size: 12px; }
-.feature-band { padding-block: 35px; background: #e9eee4; }
+.feature-band { padding-block: 35px; background: #e7eef7; }
 .feature-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .feature-item { border-top: 1px solid #cfd8cc; padding-top: 15px; }
 .feature-item strong { display: block; font: 600 18px var(--serif); }
@@ -63,7 +63,7 @@ h1 { margin: 0; font: 500 clamp(38px, 5vw, 60px)/1.08 var(--serif); }
 .enquiry-copy .eyebrow { color: var(--lime); }
 .enquiry-copy h2 { margin: 0; font: 500 33px/1.15 var(--serif); }
 .enquiry-copy p:not(.eyebrow) { color: rgba(255,255,255,.72); font-size: 13px; }
-.enquiry-form { display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: 12px; padding: 30px; background: #244b3d; }
+.enquiry-form { display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: 12px; padding: 30px; background: #174f9c; }
 .field { display: grid; gap: 6px; }
 .field label { color: rgba(255,255,255,.86); font-size: 11px; font-weight: 600; }
 .field input, .field select { width: 100%; min-height: 44px; border: 1px solid rgba(255,255,255,.24); border-radius: 2px; padding: 9px 11px; background: rgba(255,255,255,.08); color: white; font: 13px var(--sans); }

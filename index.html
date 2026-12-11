@@ -11,14 +11,14 @@
   <style>
     :root {
       color-scheme: light;
-      --ink: #202b28;
-      --muted: #64716c;
-      --paper: #f7f7f2;
+      --ink: #17283d;
+      --muted: #65758a;
+      --paper: #f4f7fb;
       --white: #fff;
-      --forest: #244b3d;
-      --forest-dark: #19372d;
-      --lime: #c9df8a;
-      --clay: #d7785a;
+      --forest: #174f9c;
+      --forest-dark: #0b2f63;
+      --lime: #d8b85a;
+      --clay: #6c93c7;
       --line: #e3e7df;
       --serif: "Playfair Display", Georgia, serif;
       --sans: "DM Sans", "Segoe UI", sans-serif;
@@ -74,7 +74,7 @@
     .service-ribbon { display: grid; grid-template-columns: repeat(5, 1fr); overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: white; box-shadow: 0 12px 32px rgba(32,43,40,.08); }
     .service-ribbon a { position: relative; display: grid; min-height: 116px; align-content: center; gap: 4px; border-right: 1px solid var(--line); padding: 18px 34px 18px 20px; transition: background .2s ease, box-shadow .2s ease; }
     .service-ribbon a:last-child { border-right: 0; }
-    .service-ribbon a:hover, .service-ribbon a:focus-visible { z-index: 1; background: #f0f4e8; box-shadow: inset 0 -3px var(--forest); }
+    .service-ribbon a:hover, .service-ribbon a:focus-visible { z-index: 1; background: #edf3fa; box-shadow: inset 0 -3px var(--forest); }
     .service-ribbon a:focus-visible { outline: 3px solid var(--clay); outline-offset: -3px; }
     .service-ribbon strong { font: 600 17px var(--serif); }
     .service-ribbon span { color: var(--muted); font-size: 11px; }
@@ -95,11 +95,11 @@
     .property-price { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--line); margin-top: 16px; padding-top: 13px; font-size: 12px; }
     .property-price strong { color: var(--forest); }
 
-    .about-band { padding-block: 76px; background: #e9eee4; }
+    .about-band { padding-block: 76px; background: #e7eef7; }
     .about-layout { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 70px; }
     .about-visual { position: relative; min-height: 370px; }
     .about-visual img { position: absolute; inset: 0; height: 100%; border-radius: 3px; }
-    .about-stamp { position: absolute; right: -18px; bottom: 20px; display: grid; width: 116px; aspect-ratio: 1; place-items: center; border: 8px solid #e9eee4; border-radius: 50%; background: var(--clay); color: white; text-align: center; font: 600 16px/1.1 var(--serif); transform: rotate(8deg); }
+    .about-stamp { position: absolute; right: -18px; bottom: 20px; display: grid; width: 116px; aspect-ratio: 1; place-items: center; border: 8px solid #e7eef7; border-radius: 50%; background: var(--clay); color: white; text-align: center; font: 600 16px/1.1 var(--serif); transform: rotate(8deg); }
     .about-copy p:not(.eyebrow) { color: var(--muted); }
     .about-points { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; margin: 24px 0 27px; padding: 0; list-style: none; }
     .about-points li { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; }
@@ -109,12 +109,12 @@
     .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
     .service-card { min-height: 224px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 24px 22px; background: rgba(255,255,255,.42); transition: background .2s ease; }
     .service-card:hover { background: white; }
-    .service-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: #e7eed8; color: var(--forest); font-size: 17px; }
+    .service-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: #dde8f5; color: var(--forest); font-size: 17px; }
     .service-card h3 { margin: 17px 0 8px; font: 600 20px var(--serif); }
     .service-card p { margin: 0 0 15px; color: var(--muted); font-size: 12px; }
     .service-card .text-link { font-size: 12px; }
 
-    .stay-section { padding-block: 82px; background: #e9eee4; }
+    .stay-section { padding-block: 82px; background: #e7eef7; }
     .stay-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .stay-card { overflow: hidden; border: 1px solid #dce3d8; border-radius: 4px; background: white; }
     .stay-card img { height: 200px; }
@@ -132,7 +132,7 @@
     .booking-copy .eyebrow { color: var(--lime); }
     .booking-copy h2 { margin: 0; font: 500 36px/1.15 var(--serif); }
     .booking-copy p:not(.eyebrow) { color: rgba(255,255,255,.7); font-size: 13px; }
-    .booking-form { display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: 14px; padding: 38px; background: #244b3d; }
+    .booking-form { display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: 14px; padding: 38px; background: #174f9c; }
     .field { display: grid; gap: 6px; }
     .field label { color: rgba(255,255,255,.82); font-size: 11px; font-weight: 600; }
     .field input, .field select, .field textarea { width: 100%; min-height: 45px; border: 1px solid rgba(255,255,255,.23); border-radius: 2px; padding: 10px 12px; background: rgba(255,255,255,.08); color: white; outline: none; }
@@ -149,7 +149,7 @@
     .team-card h3 { margin: 13px 0 2px; font: 600 20px var(--serif); }
     .team-card p { margin: 0; color: var(--muted); font-size: 12px; }
 
-    .contact { padding-block: 70px; background: #e9eee4; }
+    .contact { padding-block: 70px; background: #e7eef7; }
     .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
     .contact-details { display: grid; gap: 13px; margin-top: 24px; color: var(--muted); font-size: 13px; }
     .contact-details strong { color: var(--ink); }
