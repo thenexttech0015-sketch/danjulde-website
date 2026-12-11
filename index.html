@@ -50,7 +50,7 @@
     .site-header { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid rgba(32,43,40,.08); background: rgba(247,247,242,.96); backdrop-filter: blur(14px); }
     .nav { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 24px; }
     .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
-    .brand-mark { display: grid; width: 36px; aspect-ratio: 1; place-items: center; border-radius: 50%; background: var(--forest); color: var(--lime); font: 700 17px var(--serif); }
+    .brand-logo { width: 68px; height: 68px; border-radius: 4px; object-fit: cover; object-position: center; }
     .brand-name { font: 600 19px var(--serif); letter-spacing: .3px; }
     .brand-name small { display: block; margin-top: -3px; color: var(--muted); font: 600 8px var(--sans); letter-spacing: 1.4px; text-transform: uppercase; }
     .nav-links { display: flex; align-items: center; gap: 25px; color: #48534e; font-size: 13px; font-weight: 600; }
@@ -180,6 +180,7 @@
       html { scroll-padding-top: 70px; }
       .wrap { width: min(var(--content), calc(100% - 34px)); }
       .nav { min-height: 66px; }
+      .brand-logo { width: 54px; height: 54px; }
       .menu-toggle { display: grid; place-items: center; }
       .nav-links { position: absolute; top: 65px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; border-bottom: 1px solid var(--line); padding: 8px 17px 15px; background: var(--paper); }
       .nav-links.open { display: grid; }
@@ -231,8 +232,7 @@
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="brand" href="#home" aria-label="Danjulde Nig. Ltd home">
-        <span class="brand-mark" aria-hidden="true">D</span>
-        <span class="brand-name">Danjulde Nig. Ltd<small>Property &amp; lifestyle</small></span>
+        <img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo">
       </a>
       <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
       <div class="nav-links">
@@ -384,7 +384,7 @@
     </section>
   </main>
 
-  <footer class="footer"><div class="footer-row wrap"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">D</span><span class="brand-name">Danjulde Nig. Ltd<small>Property &amp; lifestyle</small></span></a><div class="footer-links"><a href="#about">About us</a><a href="#services">Services</a><a href="#team">Our team</a><a href="#contact">Contact</a></div><small>Main office: Jalingo, Taraba State, Nigeria · © <span id="year"></span> Danjulde Nig. Ltd.</small></div></footer>
+  <footer class="footer"><div class="footer-row wrap"><a class="brand" href="#home"><img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo"></a><div class="footer-links"><a href="#about">About us</a><a href="#services">Services</a><a href="#team">Our team</a><a href="#contact">Contact</a></div><small>Main office: Jalingo, Taraba State, Nigeria · © <span id="year"></span> Danjulde Nig. Ltd.</small></div></footer>
 
   <script>
     const menuToggle = document.querySelector('.menu-toggle');
