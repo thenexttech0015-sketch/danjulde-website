@@ -37,6 +37,9 @@ h1 { margin: 0; font: 500 clamp(38px, 5vw, 60px)/1.08 var(--serif); }
 .hero-image img { height: 100%; }
 .button { display: inline-flex; min-height: 47px; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 3px; padding: 0 19px; background: var(--forest); color: white; font: 700 13px var(--sans); cursor: pointer; transition: background .2s, transform .2s; }
 .button:hover { transform: translateY(-2px); background: var(--forest-dark); }
+.whatsapp-button { min-height: 46px; border: 1px solid #168c45; border-radius: 4px; background: #25d366; color: #08351a; box-shadow: 0 7px 18px rgba(37,211,102,.20); }
+.whatsapp-button:hover { background: #1ebe5b; color: #072d17; }
+.whatsapp-icon { display: grid; width: 24px; height: 24px; flex: 0 0 24px; place-items: center; border: 2px solid currentColor; border-radius: 50%; font: 700 12px/1 var(--sans); }
 .button-light { margin-top: 24px; background: var(--lime); color: var(--forest-dark); }
 .button-light:hover { background: white; }
 .content-section { padding-block: 70px; }

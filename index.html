@@ -41,6 +41,9 @@
     .text-link span { font-size: 19px; transition: transform .2s ease; }
     .text-link:hover span { transform: translateX(4px); }
     .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 3px; padding: 0 20px; background: var(--forest); color: white; font-weight: 700; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+    .whatsapp-button { min-height: 46px; border: 1px solid #168c45; border-radius: 4px; background: #25d366; color: #08351a; box-shadow: 0 7px 18px rgba(37,211,102,.20); }
+    .whatsapp-button:hover { background: #1ebe5b; color: #072d17; }
+    .whatsapp-icon { display: grid; width: 24px; height: 24px; flex: 0 0 24px; place-items: center; border: 2px solid currentColor; border-radius: 50%; font: 700 12px/1 var(--sans); }
     .button:hover { transform: translateY(-2px); background: var(--forest-dark); }
     .button-light { background: white; color: var(--ink); }
     .button-light:hover { background: var(--lime); color: var(--ink); }
@@ -168,7 +171,7 @@
 
     @media (max-width: 900px) {
       .nav-links { gap: 15px; font-size: 12px; }
-      .nav-cta { display: none; }
+      .nav-cta.whatsapp-button { display: none; }
       .service-ribbon a { padding-inline: 13px; }
       .about-layout { gap: 38px; }
       .services-grid { grid-template-columns: repeat(2, 1fr); }
@@ -209,6 +212,7 @@
       .services-grid { grid-template-columns: 1fr 1fr; }
       .service-card { min-height: 210px; padding: 18px 15px; }
       .service-card h3 { font-size: 17px; }
+      .service-card .whatsapp-button { width: 100%; margin-top: 4px; padding-inline: 10px; }
       .stay-section { padding-block: 62px; }
       .stay-card img { height: 215px; }
       .booking { padding-block: 62px; }
@@ -242,7 +246,7 @@
         <a href="index.html#about">About us</a>
         <a href="index.html#team">Our team</a>
       </div>
-      <a class="button nav-cta" href="https://wa.me/2349162368390?text=Hello%20Danjulde%20Nig.%20Ltd%2C%20I%20would%20like%20to%20talk%20to%20your%20team." target="_blank" rel="noopener noreferrer">Talk to our team <span aria-hidden="true">↗</span></a>
+      <a class="button nav-cta whatsapp-button" href="https://wa.me/2349162368390?text=Hello%20Danjulde%20Nig.%20Ltd%2C%20I%20would%20like%20to%20talk%20to%20your%20team." target="_blank" rel="noopener noreferrer" aria-label="Talk to Danjulde on WhatsApp"><span class="whatsapp-icon" aria-hidden="true">☎</span><span>WhatsApp us</span></a>
     </nav>
   </header>
 
@@ -325,7 +329,7 @@
         <article class="service-card"><span class="service-icon" aria-hidden="true">⌑</span><h3>Accommodation</h3><p>Find a place to stay and review the available safety information before booking.</p><a class="text-link" href="#stays">Browse stays <span aria-hidden="true">→</span></a></article>
         <article class="service-card"><span class="service-icon" aria-hidden="true">▤</span><h3>Commercial shops</h3><p>Explore retail and commercial spaces for your next business location.</p><a class="text-link" href="#contact">Find a shop <span aria-hidden="true">→</span></a></article>
         <article class="service-card"><span class="service-icon" aria-hidden="true">▣</span><h3>Hotel reservation</h3><p>Share your travel dates with us and ask about hotel availability.</p><a class="text-link" href="#booking">Check dates <span aria-hidden="true">→</span></a></article>
-        <article class="service-card"><span class="service-icon" aria-hidden="true">＋</span><h3>Need something else?</h3><p>Tell us what you are looking for and we will point you in the right direction.</p><a class="text-link" href="https://wa.me/2349162368390?text=Hello%20Danjulde%20Nig.%20Ltd%2C%20I%20need%20help%20with%20your%20services." target="_blank" rel="noopener noreferrer">Talk to our team <span aria-hidden="true">→</span></a></article>
+        <article class="service-card"><span class="service-icon" aria-hidden="true">＋</span><h3>Need something else?</h3><p>Tell us what you are looking for and we will point you in the right direction.</p><a class="button whatsapp-button" href="https://wa.me/2349162368390?text=Hello%20Danjulde%20Nig.%20Ltd%2C%20I%20need%20help%20with%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Danjulde on WhatsApp"><span class="whatsapp-icon" aria-hidden="true">☎</span><span>Talk on WhatsApp</span></a></article>
       </div>
     </section>
 
