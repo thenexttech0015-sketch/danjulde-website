@@ -55,7 +55,7 @@ h1 { margin: 0; font: 500 clamp(38px, 5vw, 60px)/1.08 var(--serif); }
 .notice { margin-top: 20px; border-left: 3px solid var(--clay); padding: 12px 15px; background: white; color: var(--muted); font-size: 12px; }
 .feature-band { padding-block: 35px; background: #e7eef7; }
 .feature-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-.feature-item { border-top: 1px solid #cfd8cc; padding-top: 15px; }
+.feature-item { border-top: 1px solid #cbd8e8; padding-top: 15px; }
 .feature-item strong { display: block; font: 600 18px var(--serif); }
 .feature-item span { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
 .enquiry-panel { display: grid; grid-template-columns: .8fr 1.2fr; overflow: hidden; border-radius: 4px; background: var(--forest-dark); color: white; }
