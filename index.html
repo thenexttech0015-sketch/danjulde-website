@@ -109,20 +109,29 @@
     .about-points li::before { display: grid; width: 20px; height: 20px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: var(--lime); color: var(--forest-dark); content: "✓"; font-size: 12px; }
 
     .services { padding-block: 90px; }
+    .services .section-heading { max-width: 760px; }
     .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .service-card { position: relative; display: flex; min-height: 340px; flex-direction: column; overflow: hidden; border: 1px solid #dfe6ef; border-radius: 8px; background: white; text-align: center; box-shadow: 0 6px 18px rgba(32,68,112,.045); transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+    .service-card { position: relative; display: flex; min-height: 340px; flex-direction: column; overflow: hidden; border: 1px solid #dfe6ef; border-radius: 8px; background: white; text-align: left; box-shadow: 0 10px 24px rgba(32,68,112,.08); opacity: 0; transform: translateY(18px); animation: cardReveal .65s ease forwards; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+    .service-card:nth-child(2) { animation-delay: .08s; }
+    .service-card:nth-child(3) { animation-delay: .16s; }
+    .service-card:nth-child(4) { animation-delay: .24s; }
+    .service-card:nth-child(5) { animation-delay: .32s; }
+    .service-card:nth-child(6) { animation-delay: .40s; }
+    @keyframes cardReveal { to { opacity: 1; transform: translateY(0); } }
     .service-card::after { position: absolute; z-index: 3; inset: 0; border: 2px solid transparent; border-radius: inherit; pointer-events: none; content: ""; animation: serviceOutline 5s ease-in-out infinite; }
     @keyframes serviceOutline { 0%, 100% { border-color: rgba(23,79,156,.12); box-shadow: inset 0 0 0 0 rgba(23,79,156,0); } 50% { border-color: rgba(23,79,156,.78); box-shadow: inset 0 0 18px rgba(23,79,156,.08); } }
     .service-card:hover { border-color: #9db7d5; box-shadow: 0 12px 28px rgba(32,68,112,.10); transform: translateY(-5px); cursor: pointer; }
     .service-card:focus-visible { border-color: var(--forest); outline: 3px solid rgba(23,79,156,.28); outline-offset: 4px; }
     .service-photo { position: relative; width: 100%; height: 190px; flex: 0 0 190px; overflow: hidden; background: #e7eef7; }
+    .service-photo::after { position: absolute; z-index: 2; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(11,47,99,.82) 100%); content: ""; }
     .service-photo img { position: absolute; inset: 0; height: 100%; opacity: 0; transition: opacity .75s ease, transform 4.5s ease; }
     .service-photo img.active { z-index: 1; opacity: 1; transform: scale(1.025); }
-    .service-card-copy { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; padding: 18px 20px 20px; }
-    .service-card h3 { margin: 0 0 7px; font: 600 20px var(--serif); }
-    .service-card p { max-width: 260px; margin: 0 0 12px; color: var(--muted); font-size: 12px; }
-    .service-card .text-link { margin-top: auto; font-size: 12px; }
-    .service-ticker { overflow: hidden; border-block: 1px solid rgba(23,79,156,.18); margin: 0 0 18px; background: #edf3fa; color: var(--forest); }
+    .service-card-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: 20px 22px 22px; }
+    .service-card h3 { width: 100%; margin: 0 0 8px; font: 600 23px var(--serif); }
+    .service-card p { max-width: 290px; margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .service-card .text-link { margin-top: auto; border-bottom: 2px solid var(--lime); padding-bottom: 3px; font-size: 12px; }
+    .service-number { position: absolute; z-index: 4; top: 14px; left: 14px; display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgba(255,255,255,.66); border-radius: 50%; background: rgba(11,47,99,.88); color: white; font: 700 11px var(--sans); backdrop-filter: blur(8px); }
+    .service-ticker { overflow: hidden; border-block: 1px solid rgba(216,184,90,.55); margin: 0 0 22px; background: var(--forest-dark); color: white; box-shadow: 0 8px 22px rgba(11,47,99,.12); }
     .ticker-track { display: flex; width: max-content; align-items: center; animation: tickerMove 22s linear infinite; }
     .ticker-track:hover { animation-play-state: paused; }
     .ticker-group { display: flex; flex: none; align-items: center; }
@@ -243,7 +252,8 @@
       .footer-row { align-items: flex-start; flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .ticker-track, .service-card::after { animation: none; }
+      .ticker-track, .service-card::after, .service-card { animation: none; }
+      .service-card { opacity: 1; transform: none; }
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
   </style>
@@ -344,12 +354,12 @@
         </div>
       </div>
       <div class="services-grid">
-        <a class="service-card" data-service="real-estate" href="real-estate.html" aria-label="Explore real estate services"><div class="service-photo"><img class="active" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Modern real estate home"><img src="" alt="" aria-hidden="true"></div><div class="service-card-copy"><h3>Real Estate</h3><p>Find the right address for your life, work, or next investment.</p><span class="text-link">Explore homes <span aria-hidden="true">→</span></span></div></a>
-        <a class="service-card" data-service="travel" href="travel.html" aria-label="Explore travel and tours"><div class="service-photo"><img class="active" src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Scenic travel destination"><img src="" alt="" aria-hidden="true"></div><div class="service-card-copy"><h3>Travel &amp; Tours</h3><p>Turn your next escape into a well-planned, memorable experience.</p><span class="text-link">Plan a journey <span aria-hidden="true">→</span></span></div></a>
-        <a class="service-card" data-service="accommodation" href="accommodation.html" aria-label="Explore accommodation"><div class="service-photo"><img class="active" src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Comfortable hotel accommodation"><img src="" alt="" aria-hidden="true"></div><div class="service-card-copy"><h3>Accommodation</h3><p>Stay somewhere comfortable, with clear details before you arrive.</p><span class="text-link">Browse stays <span aria-hidden="true">→</span></span></div></a>
-        <a class="service-card" data-service="exchange" href="services.html" aria-label="Explore foreign exchange services"><div class="service-photo"><img class="active" src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="International currency exchange"><img src="" alt="" aria-hidden="true"></div><div class="service-card-copy"><h3>Foreign Exchange</h3><p>Move between currencies with clear guidance and current rates.</p><span class="text-link">View the service <span aria-hidden="true">→</span></span></div></a>
-        <a class="service-card" data-service="automobile" href="services.html" aria-label="Explore automobile services"><div class="service-photo"><img class="active" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Modern automobile"><img src="" alt="" aria-hidden="true"></div><div class="service-card-copy"><h3>Automobiles</h3><p>Get help finding vehicles that fit your purpose and budget.</p><span class="text-link">Ask about vehicles <span aria-hidden="true">→</span></span></div></a>
-        <a class="service-card" data-service="commercial" href="services.html" aria-label="Explore commercial shop services"><div class="service-photo"><img class="active" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Commercial shop interior"><img src="" alt="" aria-hidden="true"></div><div class="service-card-copy"><h3>Commercial Shops</h3><p>Put your business in the right location and make it visible.</p><span class="text-link">Find a shop <span aria-hidden="true">→</span></span></div></a>
+        <a class="service-card" data-service="real-estate" href="real-estate.html" aria-label="Explore real estate services"><span class="service-number">01</span><div class="service-photo"><img class="active" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Modern real estate home"><img src="" alt="" aria-hidden="true"></div><div class="service-card-copy"><h3>Real Estate</h3><p>Find the right address for your life, work, or next investment.</p><span class="text-link">Explore homes <span aria-hidden="true">→</span></span></div></a>
+        <a class="service-card" data-service="travel" href="travel.html" aria-label="Explore travel and tours"><span class="service-number">02</span><div class="service-photo"><img class="active" src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Scenic travel destination"><img src="" alt="" aria-hidden="true"></div><div class="service-card-copy"><h3>Travel &amp; Tours</h3><p>Turn your next escape into a well-planned, memorable experience.</p><span class="text-link">Plan a journey <span aria-hidden="true">→</span></span></div></a>
+        <a class="service-card" data-service="accommodation" href="accommodation.html" aria-label="Explore accommodation"><span class="service-number">03</span><div class="service-photo"><img class="active" src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Comfortable hotel accommodation"><img src="" alt="" aria-hidden="true"></div><div class="service-card-copy"><h3>Accommodation</h3><p>Stay somewhere comfortable, with clear details before you arrive.</p><span class="text-link">Browse stays <span aria-hidden="true">→</span></span></div></a>
+        <a class="service-card" data-service="exchange" href="services.html" aria-label="Explore foreign exchange services"><span class="service-number">04</span><div class="service-photo"><img class="active" src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="International currency exchange"><img src="" alt="" aria-hidden="true"></div><div class="service-card-copy"><h3>Foreign Exchange</h3><p>Move between currencies with clear guidance and current rates.</p><span class="text-link">View the service <span aria-hidden="true">→</span></span></div></a>
+        <a class="service-card" data-service="automobile" href="services.html" aria-label="Explore automobile services"><span class="service-number">05</span><div class="service-photo"><img class="active" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Modern automobile"><img src="" alt="" aria-hidden="true"></div><div class="service-card-copy"><h3>Automobiles</h3><p>Get help finding vehicles that fit your purpose and budget.</p><span class="text-link">Ask about vehicles <span aria-hidden="true">→</span></span></div></a>
+        <a class="service-card" data-service="commercial" href="services.html" aria-label="Explore commercial shop services"><span class="service-number">06</span><div class="service-photo"><img class="active" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Commercial shop interior"><img src="" alt="" aria-hidden="true"></div><div class="service-card-copy"><h3>Commercial Shops</h3><p>Put your business in the right location and make it visible.</p><span class="text-link">Find a shop <span aria-hidden="true">→</span></span></div></a>
       </div>
     </section>
 
