@@ -139,7 +139,7 @@
     .service-photo img { position: absolute; inset: 0; height: 100%; opacity: 0; transition: opacity .75s ease, transform 4.5s ease; }
     .service-photo img.active { z-index: 1; opacity: 1; transform: scale(1.025); }
     .service-card-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: 20px 22px 22px; }
-    .service-card h3 { width: 100%; margin: 0 0 8px; font: 600 23px var(--serif); }
+    .service-card h3 { width: 100%; margin: 0 0 9px; border-bottom: 2px solid var(--lime); padding-bottom: 7px; color: var(--forest-dark); font: 700 23px/1.12 var(--sans); letter-spacing: 0; text-transform: uppercase; }
     .service-card p { max-width: 290px; margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.55; }
     .service-card .text-link { margin-top: auto; border-bottom: 2px solid var(--lime); padding-bottom: 3px; font-size: 12px; }
     .service-ticker { overflow: hidden; border-block: 1px solid rgba(216,184,90,.55); margin: 0 0 22px; background: var(--forest-dark); color: white; box-shadow: 0 8px 22px rgba(11,47,99,.12); }
@@ -156,7 +156,7 @@
     .stay-card img { height: 200px; }
     .stay-body { padding: 17px 18px 19px; }
     .stay-location { color: var(--muted); font-size: 11px; }
-    .stay-body h3 { margin: 5px 0 10px; font: 600 20px var(--serif); }
+    .stay-body h3 { margin: 5px 0 9px; border-bottom: 2px solid var(--lime); padding-bottom: 7px; color: var(--forest-dark); font: 700 22px/1.12 var(--sans); letter-spacing: 0; text-transform: uppercase; }
     .security { display: flex; align-items: flex-start; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--forest); font-size: 11px; font-weight: 700; }
     .security b { display: grid; width: 20px; height: 20px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: var(--lime); font-size: 12px; }
     .security small { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; font-weight: 400; }
@@ -247,7 +247,7 @@
       .services-grid { grid-template-columns: 1fr; }
       .service-card { min-height: 330px; }
       .service-photo { height: 180px; flex-basis: 180px; }
-      .service-card h3 { font-size: 17px; }
+      .service-card h3 { font-size: 18px; }
       .service-card .whatsapp-button { width: 100%; margin-top: 4px; padding-inline: 10px; }
       .stay-section { padding-block: 62px; }
       .stay-card img { height: 215px; }
@@ -281,7 +281,7 @@
         <a href="index.html#properties">Real estate</a>
         <a href="index.html#services">Our services</a>
         <a href="index.html#stays">Stays</a>
-        <a href="index.html#about">About us</a>
+        <a href="about.html">About us</a>
         <a href="index.html#team">Our team</a>
       </div>
       <a class="button nav-cta whatsapp-button" href="https://wa.me/2349162368390?text=Hello%20Danjulde%20Nig.%20Ltd%2C%20I%20would%20like%20to%20talk%20to%20your%20team." target="_blank" rel="noopener noreferrer" aria-label="Talk to Danjulde on WhatsApp"><span class="whatsapp-icon" aria-hidden="true">☎</span><span>WhatsApp us</span></a>
@@ -325,33 +325,16 @@
       <div class="property-grid">
         <article class="property-card">
           <div class="property-image"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Bright contemporary house with a landscaped front garden" loading="lazy"><span class="tag">Featured home</span></div>
-          <div class="property-body"><p class="property-location">Location details on request</p><h3>Garden House</h3><div class="property-details"><span>3 bedrooms</span><span>2 bathrooms</span><span>Family home</span></div><div class="property-price"><span>Sale or lease</span><strong>Enquire for details</strong></div><a class="listing-whatsapp" href="https://wa.me/2349162368390?text=Hello%20Danjulde%20Nig.%20Ltd%2C%20I%20am%20interested%20in%20GARDEN%20HOUSE." target="_blank" rel="noopener noreferrer"><i>☎</i> Ask on WhatsApp</a></div>
+          <div class="property-body"><p class="property-location">Location details on request</p><h3>GARDEN HOUSE</h3><div class="property-details"><span>3 bedrooms</span><span>2 bathrooms</span><span>Family home</span></div><div class="property-price"><span>Sale or lease</span><strong>Enquire for details</strong></div><a class="listing-whatsapp" href="https://wa.me/2349162368390?text=Hello%20Danjulde%20Nig.%20Ltd%2C%20I%20am%20interested%20in%20GARDEN%20HOUSE." target="_blank" rel="noopener noreferrer"><i>☎</i> Ask on WhatsApp</a></div>
         </article>
         <article class="property-card">
           <div class="property-image"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Modern open-plan living room with garden views" loading="lazy"><span class="tag">New listing</span></div>
-          <div class="property-body"><p class="property-location">Location details on request</p><h3>Courtyard Residence</h3><div class="property-details"><span>4 bedrooms</span><span>3 bathrooms</span><span>Private courtyard</span></div><div class="property-price"><span>Sale or lease</span><strong>Enquire for details</strong></div><a class="listing-whatsapp" href="https://wa.me/2349162368390?text=Hello%20Danjulde%20Nig.%20Ltd%2C%20I%20am%20interested%20in%20COURTYARD%20RESIDENCE." target="_blank" rel="noopener noreferrer"><i>☎</i> Ask on WhatsApp</a></div>
+          <div class="property-body"><p class="property-location">Location details on request</p><h3>COURTYARD RESIDENCE</h3><div class="property-details"><span>4 bedrooms</span><span>3 bathrooms</span><span>Private courtyard</span></div><div class="property-price"><span>Sale or lease</span><strong>Enquire for details</strong></div><a class="listing-whatsapp" href="https://wa.me/2349162368390?text=Hello%20Danjulde%20Nig.%20Ltd%2C%20I%20am%20interested%20in%20COURTYARD%20RESIDENCE." target="_blank" rel="noopener noreferrer"><i>☎</i> Ask on WhatsApp</a></div>
         </article>
         <article class="property-card">
           <div class="property-image"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Welcoming living space with natural materials and large windows" loading="lazy"><span class="tag">City living</span></div>
-          <div class="property-body"><p class="property-location">Location details on request</p><h3>Parkside Apartment</h3><div class="property-details"><span>2 bedrooms</span><span>2 bathrooms</span><span>Apartment</span></div><div class="property-price"><span>Sale or lease</span><strong>Enquire for details</strong></div><a class="listing-whatsapp" href="https://wa.me/2349162368390?text=Hello%20Danjulde%20Nig.%20Ltd%2C%20I%20am%20interested%20in%20PARKSIDE%20APARTMENT." target="_blank" rel="noopener noreferrer"><i>☎</i> Ask on WhatsApp</a></div>
+          <div class="property-body"><p class="property-location">Location details on request</p><h3>PARKSIDE APARTMENT</h3><div class="property-details"><span>2 bedrooms</span><span>2 bathrooms</span><span>Apartment</span></div><div class="property-price"><span>Sale or lease</span><strong>Enquire for details</strong></div><a class="listing-whatsapp" href="https://wa.me/2349162368390?text=Hello%20Danjulde%20Nig.%20Ltd%2C%20I%20am%20interested%20in%20PARKSIDE%20APARTMENT." target="_blank" rel="noopener noreferrer"><i>☎</i> Ask on WhatsApp</a></div>
         </article>
-      </div>
-    </section>
-
-    <section class="about-band" id="about" aria-labelledby="about-title">
-      <div class="about-layout wrap">
-        <div class="about-visual">
-          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=1100&amp;q=80" alt="Comfortable, light-filled home interior" loading="lazy">
-          <div class="about-stamp">People<br>first,<br>always.</div>
-        </div>
-        <div class="about-copy">
-          <p class="eyebrow">A little about us</p>
-          <h2 class="section-heading" id="about-title">Good moves start with good people.</h2>
-          <p>Based in Jalingo, Taraba State, Nigeria, Danjulde Nig. Ltd is built around a simple idea: finding a home, planning a trip, or booking a stay should feel easier and more personal. We connect property seekers with helpful services for life along the way.</p>
-          <p>We are growing our local network and learning what matters most to the people we serve. Tell us where you are looking, and our team will help you find a good next step.</p>
-          <ul class="about-points"><li>Personal guidance</li><li>Useful local connections</li><li>Clear, honest conversations</li><li>One team, many services</li></ul>
-          <a class="button" href="#contact">Get to know us <span aria-hidden="true">↗</span></a>
-        </div>
       </div>
     </section>
 
@@ -430,7 +413,7 @@
     </section>
   </main>
 
-  <footer class="footer"><div class="footer-row wrap"><a class="brand" href="#home"><img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo"></a><div class="footer-links"><a href="#about">About us</a><a href="#services">Services</a><a href="#team">Our team</a><a href="#contact">Contact</a></div><small>Main office: Jalingo, Taraba State, Nigeria · © <span id="year"></span> Danjulde Nig. Ltd.</small></div></footer>
+  <footer class="footer"><div class="footer-row wrap"><a class="brand" href="#home"><img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo"></a><div class="footer-links"><a href="about.html">About us</a><a href="#services">Services</a><a href="#team">Our team</a><a href="#contact">Contact</a></div><small>Main office: Jalingo, Taraba State, Nigeria · © <span id="year"></span> Danjulde Nig. Ltd.</small></div></footer>
 
   <script src="listing-whatsapp.js"></script>
   <script src="supabase-listings.js"></script>

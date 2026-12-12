@@ -51,7 +51,7 @@ h1 { margin: 0; font: 500 clamp(38px, 5vw, 60px)/1.08 var(--serif); }
 .listing-card img { height: 220px; }
 .listing-copy { padding: 17px 18px 20px; }
 .listing-label { color: var(--muted); font-size: 11px; }
-.listing-copy h3 { margin: 5px 0 8px; font: 600 21px/1.25 var(--serif); }
+.listing-copy h3 { margin: 5px 0 9px; border-bottom: 2px solid var(--lime); padding-bottom: 7px; color: var(--forest-dark); font: 700 24px/1.12 var(--sans); letter-spacing: 0; text-transform: uppercase; }
 .listing-copy p { margin: 0; color: var(--muted); font-size: 12px; }
 .listing-whatsapp { display: inline-flex; min-height: 38px; align-items: center; gap: 7px; margin-top: 15px; border: 1px solid #168c45; border-radius: 4px; padding: 0 12px; background: #25d366; color: #08351a; box-shadow: 0 6px 14px rgba(37,211,102,.18); font: 800 11px var(--sans); }
 .listing-whatsapp i { display: grid; width: 18px; height: 18px; place-items: center; border: 2px solid currentColor; border-radius: 50%; font-style: normal; font-size: 8px; }
