@@ -22,6 +22,8 @@ img { display: block; width: 100%; object-fit: cover; }
 .nav { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 20px; }
 .brand { display: inline-flex; align-items: center; gap: 11px; }
 .brand-logo { width: 68px; height: 68px; border-radius: 4px; object-fit: cover; object-position: center; }
+.header-brand-name { display: grid; color: var(--forest-dark); font: 900 13px/.92 var(--sans); letter-spacing: 1.3px; line-height: 1.08; text-align: left; text-transform: uppercase; }
+.header-brand-name span { display: block; }
 .brand-name { font: 600 19px var(--serif); }
 .brand-name small { display: block; margin-top: -3px; color: var(--muted); font: 600 8px var(--sans); letter-spacing: 1px; text-transform: uppercase; }
 .back-link { color: var(--forest); font-size: 13px; font-weight: 700; }
@@ -85,6 +87,7 @@ h1 { margin: 0; font: 500 clamp(38px, 5vw, 60px)/1.08 var(--serif); }
   .wrap { width: min(var(--content), calc(100% - 34px)); }
   .nav { min-height: 66px; }
   .brand-logo { width: 54px; height: 54px; }
+  .header-brand-name { font-size: 10px; letter-spacing: 1px; }
   .page-hero { grid-template-columns: 1fr; }
   .hero-copy { width: 100%; justify-self: stretch; padding: 48px 24px; }
   .hero-image { min-height: 230px; max-height: 270px; }

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign in to manage your Danjulde Nig. Ltd enquiries and bookings.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Customer Account | Danjulde Nig. Ltd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="service-pages.css">
+  <style>
+    main { min-height: calc(100vh - 130px); }
+    .account-wrap { max-width: 820px; }
+    .account-panel { margin-bottom: 20px; border: 1px solid var(--line); padding: 28px; background: white; }
+    .account-panel h1, .account-panel h2 { margin: 0 0 12px; color: var(--forest-dark); font: 500 34px/1.15 var(--serif); }
+    .account-panel > p { color: var(--muted); }
+    .account-form { display: grid; gap: 14px; margin-top: 20px; }
+    .account-form label { display: grid; gap: 6px; font-size: 12px; font-weight: 700; }
+    .account-form input, .account-form select, .account-form textarea { width: 100%; min-height: 43px; border: 1px solid #cbd8e8; border-radius: 3px; padding: 10px 11px; background: white; color: var(--ink); font: 14px var(--sans); }
+    .account-form textarea { min-height: 100px; resize: vertical; }
+    .account-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .account-status { min-height: 20px; margin: 0; color: var(--forest-dark); font-size: 13px; }
+    .account-status[data-error="true"] { color: #a32121; }
+    .request-list { display: grid; gap: 12px; margin-top: 20px; }
+    .request-card { border: 1px solid var(--line); border-left: 3px solid var(--forest); padding: 16px; background: #f9fbfd; }
+    .request-card h3 { margin: 0 0 6px; color: var(--forest-dark); font: 700 17px var(--sans); }
+    .request-card p { margin: 5px 0; color: var(--muted); font-size: 13px; white-space: pre-wrap; }
+    .request-card small { color: var(--muted); font-size: 11px; }
+    .hidden { display: none; }
+    @media (max-width: 500px) { .account-panel { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="index.html"><img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo"></a>
+      <a class="back-link" href="index.html">← Back to homepage</a>
+    </nav>
+  </header>
+  <main class="content-section">
+    <div class="account-wrap wrap">
+      <section class="account-panel" id="auth-panel">
+        <p class="eyebrow">Customer account</p>
+        <h1>Sign in or create an account</h1>
+        <p>Customers can submit and view their own travel, tour, hotel, and property requests. New accounts receive the Customer role automatically after the database setup is applied.</p>
+        <form class="account-form" id="login-form">
+          <h2>Sign in</h2>
+          <label>Email <input id="login-email" type="email" autocomplete="username" required></label>
+          <label>Password <input id="login-password" type="password" autocomplete="current-password" required></label>
+          <button class="button" type="submit">Sign in</button>
+          <p class="account-status" id="login-status" role="status" aria-live="polite"></p>
+        </form>
+        <form class="account-form" id="signup-form">
+          <h2>Create a customer account</h2>
+          <label>Email <input id="signup-email" type="email" autocomplete="email" required></label>
+          <label>Password <input id="signup-password" type="password" autocomplete="new-password" minlength="8" required></label>
+          <button class="button button-outline" type="submit">Create account</button>
+          <p class="account-status" id="signup-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="account-panel hidden" id="customer-panel">
+        <div class="account-actions">
+          <div>
+            <p class="eyebrow">Customer dashboard</p>
+            <h1>Your requests</h1>
+          </div>
+          <button class="button button-outline" id="sign-out" type="button">Sign out</button>
+        </div>
+        <p id="customer-email"></p>
+        <form class="account-form" id="request-form">
+          <h2>New enquiry or booking request</h2>
+          <label>Service
+            <select id="request-service" required>
+              <option value="real-estate">Real Estate</option>
+              <option value="travel">Travel Agency</option>
+              <option value="hotel">Hotel Booking</option>
+              <option value="tour">Tours &amp; Tourism</option>
+            </select>
+          </label>
+          <label>Subject <input id="request-subject" maxlength="160" required></label>
+          <label>Details <textarea id="request-details" maxlength="4000" required></textarea></label>
+          <button class="button" type="submit">Submit request</button>
+          <p class="account-status" id="request-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="account-panel hidden" id="requests-panel">
+        <h2>Request history</h2>
+        <p class="account-status" id="history-status" role="status" aria-live="polite"></p>
+        <div class="request-list" id="request-list"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-row wrap">
+      <a class="brand" href="index.html"><img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo"></a>
+      <span>Main office: Jalingo, Taraba State, Nigeria · © <span class="year"></span> Danjulde Nig. Ltd</span>
+      <a class="footer-home" href="index.html">Home</a>
+    </div>
+  </footer>
+  <script src="customer-account.js"></script>
+</body>
+</html>

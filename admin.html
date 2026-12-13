@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Card editor | Danjulde Nig. Ltd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="service-pages.css">
+  <style>
+    main { min-height: calc(100vh - 130px); }
+    .admin-wrap { max-width: 760px; }
+    .admin-panel { border: 1px solid var(--line); padding: 28px; background: white; }
+    .admin-panel h1 { margin-bottom: 12px; color: var(--forest-dark); font: 500 36px/1.15 var(--serif); }
+    .admin-panel > p { color: var(--muted); }
+    .admin-form { display: grid; gap: 14px; margin-top: 20px; }
+    .admin-form label { display: grid; gap: 6px; color: var(--ink); font-size: 12px; font-weight: 700; }
+    .admin-form input, .admin-form select, .admin-form textarea { width: 100%; min-height: 43px; border: 1px solid #cbd8e8; border-radius: 3px; padding: 10px 11px; background: white; color: var(--ink); font: 14px var(--sans); }
+    .admin-form textarea { min-height: 95px; resize: vertical; }
+    .admin-form .button { justify-self: start; }
+    .admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .admin-status { min-height: 20px; margin: 0; color: var(--forest-dark); font-size: 13px; }
+    .admin-status[data-error="true"] { color: #a32121; }
+    .admin-note { margin-top: 20px; border-left: 3px solid var(--clay); padding: 12px 15px; background: #f4f7fb; color: var(--muted); font-size: 12px; }
+    .hidden { display: none; }
+    @media (max-width: 500px) { .admin-panel { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="index.html"><img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo"></a>
+      <a class="back-link" href="index.html">← Back to homepage</a>
+    </nav>
+  </header>
+  <main class="content-section">
+    <div class="admin-wrap wrap">
+      <section class="admin-panel" id="login-panel">
+        <p class="eyebrow">Admin</p>
+        <h1>Sign in to edit cards</h1>
+        <p>Admin and Secretary accounts can edit shared cards. Only Admin accounts can manage user roles. Set up the database using <a href="supabase_setup.sql">supabase_setup.sql</a>. To initialize access, create an account, then use the SQL instructions at the bottom of that file to assign the first Admin role.</p>
+        <form class="admin-form" id="login-form">
+          <label>Email <input id="admin-email" type="email" autocomplete="username" required></label>
+          <label>Password <input id="admin-password" type="password" autocomplete="current-password" required></label>
+          <button class="button" type="submit">Sign in</button>
+          <p class="admin-status" id="login-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="admin-panel hidden" id="editor-panel">
+        <p class="eyebrow">Shared card editor</p>
+        <h1>Edit same-title cards</h1>
+        <p>Saving a shared record updates every published card with its matching title key across the website.</p>
+        <form class="admin-form" id="listing-form">
+          <label>Choose a shared title
+            <select id="listing-select">
+              <option value="">Loading cards…</option>
+            </select>
+          </label>
+          <label>Matching title key
+            <input id="match-title" required>
+          </label>
+          <label>Displayed card title
+            <input id="listing-title" required>
+          </label>
+          <label>Category
+            <select id="listing-category" required>
+              <option value="real-estate">Real Estate</option>
+              <option value="residential">Residential</option>
+              <option value="commercial">Commercial</option>
+              <option value="automobile">Automobile</option>
+              <option value="foreign-exchange">Foreign Exchange</option>
+              <option value="accommodation">Accommodation</option>
+              <option value="hotel">Hotel</option>
+              <option value="travel">Travel</option>
+              <option value="tours">Tours</option>
+            </select>
+          </label>
+          <label>Description
+            <textarea id="listing-description"></textarea>
+          </label>
+          <label>Location or product details
+            <input id="listing-location">
+          </label>
+          <label>Price or enquiry terms
+            <input id="listing-price">
+          </label>
+          <label>Image URL
+            <input id="listing-image" type="url" inputmode="url">
+          </label>
+          <label>Security information (optional)
+            <input id="listing-security">
+          </label>
+          <div class="admin-actions">
+            <button class="button" type="submit">Save matching cards</button>
+            <button class="button button-outline" id="sign-out" type="button">Sign out</button>
+          </div>
+          <p class="admin-status" id="editor-status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="admin-note">The matching title key stays fixed for existing cards so renaming the displayed title will not break their connection. New shared cards need an exact matching title key used by the page cards.</p>
+          <section class="admin-note hidden" id="role-manager">
+            <h2>Manage user roles</h2>
+            <p>Assign a role to an existing Supabase Auth account by email. Customers can sign up from the customer account page.</p>
+            <form class="admin-form" id="role-form">
+              <label>User email <input id="role-email" type="email" autocomplete="off" required></label>
+              <label>Role
+                <select id="user-role" required>
+                  <option value="customer">Customer</option>
+                  <option value="secretary">Secretary</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </label>
+              <div class="admin-actions">
+                <button class="button" type="submit">Update role</button>
+              </div>
+              <p class="admin-status" id="role-status" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-row wrap">
+      <a class="brand" href="index.html"><img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo"></a>
+      <span>Main office: Jalingo, Taraba State, Nigeria · © <span class="year"></span> Danjulde Nig. Ltd</span>
+      <a class="footer-home" href="index.html">Home</a>
+    </div>
+  </footer>
+  <script src="admin-listings.js"></script>
+</body>
+</html>

@@ -23,6 +23,9 @@ async function loadSupabaseListings() {
     renderStayListings(listings.filter((listing) => {
       return ['accommodation', 'stay', 'hotel', 'guesthouse', 'resort'].includes(normalizeCategory(listing.category));
     }));
+    if (typeof window.syncMatchingListingCards === 'function') {
+      await window.syncMatchingListingCards();
+    }
   } catch (error) {
     console.warn('Supabase listings unavailable:', error.message);
   }
@@ -40,6 +43,7 @@ function makeWhatsAppUrl(title) {
 function createPropertyCard(listing) {
   const card = document.createElement('article');
   card.className = 'property-card';
+  card.dataset.matchTitle = String(listing.match_title || listing.title || '').trim().toLocaleLowerCase();
 
   const imageWrap = document.createElement('div');
   imageWrap.className = 'property-image';
@@ -88,6 +92,7 @@ function renderPropertyListings(listings) {
 function createStayCard(listing) {
   const card = document.createElement('article');
   card.className = 'stay-card';
+  card.dataset.matchTitle = String(listing.match_title || listing.title || '').trim().toLocaleLowerCase();
   const image = document.createElement('img');
   image.src = listing.image_url || '';
   image.alt = listing.title || 'Danjulde accommodation listing';

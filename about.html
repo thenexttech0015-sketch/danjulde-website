@@ -3,12 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learn about Danjulde Nig. Ltd, our team, values, and property and lifestyle services.">
+  <meta name="description" content="Learn about Danjulde Nig. Ltd, a Jalingo-based company focused on real estate, travel agency services, and tours and tourism.">
   <title>About Us | Danjulde Nig. Ltd</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="service-pages.css">
+  <style>
+    .page-hero .hero-copy > .eyebrow { font-size: 15px; }
+    .profile-intro { max-width: 860px; color: var(--muted); font-size: 15px; }
+    .division-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .division-card { border: 1px solid var(--line); border-top: 3px solid var(--forest); padding: 22px; background: white; }
+    .division-card h3 { margin: 0 0 10px; color: var(--forest-dark); font: 700 20px/1.2 var(--sans); }
+    .division-card p { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+    .division-card ul, .values-list { margin: 0; padding-left: 19px; color: var(--muted); font-size: 13px; }
+    .division-card li + li, .values-list li + li { margin-top: 6px; }
+    .profile-section { padding-block: 54px; }
+    .profile-section h2 { margin: 0 0 14px; font: 500 clamp(30px, 4vw, 42px)/1.15 var(--serif); }
+    .profile-section > p { max-width: 850px; color: var(--muted); }
+    .profile-columns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .profile-panel { border: 1px solid var(--line); padding: 22px; background: white; }
+    .profile-panel h3 { margin: 0 0 8px; color: var(--forest-dark); font: 600 21px var(--serif); }
+    .profile-panel p { margin: 0; color: var(--muted); font-size: 13px; }
+    .company-facts { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); }
+    .company-facts div { display: grid; grid-template-columns: minmax(130px, .7fr) 1fr; gap: 15px; border-bottom: 1px solid var(--line); padding: 13px 10px; background: white; }
+    .company-facts dt { font-weight: 700; }
+    .company-facts dd { margin: 0; color: var(--muted); }
+    @media (max-width: 760px) {
+      .division-grid, .profile-columns { grid-template-columns: 1fr; }
+      .company-facts { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 500px) {
+      .company-facts div { grid-template-columns: 1fr; gap: 2px; }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -21,9 +49,9 @@
   <main>
     <section class="page-hero">
       <div class="hero-copy">
-        <p class="eyebrow">A little about us</p>
-        <h1>Good moves start with good people.</h1>
-        <p>Based in Jalingo, Taraba State, Nigeria, Danjulde Nig. Ltd connects property, travel, and everyday lifestyle services through personal guidance and trusted local connections.</p>
+        <p class="eyebrow">About Danjulde Nig. Ltd</p>
+        <h1>Connecting people, properties and destinations.</h1>
+        <p>A Nigerian-based company headquartered in Jalingo, Taraba State, focused on real estate, travel agency services, and tours and tourism.</p>
         <a class="button button-light" href="https://wa.me/2349162368390?text=Hello%20Danjulde%20Nig.%20Ltd%2C%20I%20would%20like%20to%20know%20more%20about%20your%20company." target="_blank" rel="noopener noreferrer">Talk to our team <span aria-hidden="true">↗</span></a>
       </div>
       <div class="hero-image"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Comfortable, light-filled home interior"></div>
@@ -33,31 +61,117 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">Who we are</p>
-          <h2>One team, many ways to help.</h2>
-          <p>We are building a practical network for people finding homes, planning journeys, arranging accommodation, exchanging currency, sourcing vehicles, or exploring commercial spaces.</p>
+          <h2>Professional, dependable service for life's next steps.</h2>
         </div>
       </div>
-      <div class="feature-list">
-        <div class="feature-item"><strong>Personal guidance</strong><span>Listen first, understand the need, and suggest useful next steps.</span></div>
-        <div class="feature-item"><strong>Useful local connections</strong><span>Bring property seekers and service providers into clearer conversations.</span></div>
-        <div class="feature-item"><strong>Clear, honest service</strong><span>Be transparent about details, availability, requirements, and limitations.</span></div>
+      <p class="profile-intro">Danjulde Nig. Ltd is a Nigerian-based business company headquartered in Jalingo, Taraba State, with its head office at <strong>Iro House, Jeka Da Fari, Jalingo, Taraba State, Nigeria.</strong> We are committed to providing reliable, professional, and customer-oriented services that meet the property, travel, and tourism needs of individuals, families, businesses, organisations, and investors.</p>
+      <p class="profile-intro">We understand the importance of finding the right property, making convenient travel arrangements, and enjoying memorable tourism experiences. Our goal is to simplify these processes through accessible solutions, professional guidance, and dependable services. We aim to build lasting relationships with customers, business partners, and stakeholders while contributing to the growth of the real estate and tourism sectors in Taraba State and Nigeria.</p>
+    </section>
+
+    <section class="content-section wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Our business divisions</p>
+          <h2>Three areas of service. One commitment to you.</h2>
+        </div>
+      </div>
+      <div class="division-grid">
+        <article class="division-card">
+          <h3>1. Real Estate</h3>
+          <p>Property solutions connecting individuals, property owners, buyers, tenants, and investors.</p>
+          <ul>
+            <li>Buying and selling of land and properties</li>
+            <li>Residential and commercial property rentals</li>
+            <li>Property leasing and management</li>
+            <li>Real estate consultancy</li>
+            <li>Property investment support</li>
+          </ul>
+        </article>
+        <article class="division-card">
+          <h3>2. Travel Agency</h3>
+          <p>Travel-related services to make local and international journeys easier and better organised.</p>
+          <ul>
+            <li>Flight booking and ticket reservations</li>
+            <li>Hotel and accommodation reservations</li>
+            <li>Domestic and international travel arrangements</li>
+            <li>Travel consultation and planning</li>
+            <li>Holiday and vacation packages</li>
+          </ul>
+        </article>
+        <article class="division-card">
+          <h3>3. Tours and Tourism</h3>
+          <p>Tourism experiences for individuals and groups to explore destinations and enjoy memorable journeys.</p>
+          <ul>
+            <li>Local and interstate tour packages</li>
+            <li>Group and private tours</li>
+            <li>Sightseeing and recreational trips</li>
+            <li>Cultural and educational excursions</li>
+            <li>Tour planning and coordination</li>
+          </ul>
+        </article>
       </div>
     </section>
 
     <section class="feature-band">
-      <div class="feature-list wrap">
-        <div class="feature-item"><strong>Property</strong><span>Homes, rentals, investment properties, and commercial locations.</span></div>
-        <div class="feature-item"><strong>Travel &amp; lifestyle</strong><span>Tours, accommodation, hotel enquiries, and local experiences.</span></div>
-        <div class="feature-item"><strong>Everyday services</strong><span>Foreign exchange, automobile enquiries, and useful partnerships.</span></div>
+      <div class="profile-columns wrap">
+        <article class="profile-panel">
+          <h3>Our Vision</h3>
+          <p>To become a leading and trusted company in the real estate, travel, and tourism industries in Nigeria, recognised for service excellence, professionalism, innovation, and customer satisfaction.</p>
+        </article>
+        <article class="profile-panel">
+          <h3>Our Mission</h3>
+          <p>To deliver quality, accessible, and dependable real estate and travel solutions through professionalism, transparency, innovation, and a strong commitment to customer satisfaction.</p>
+        </article>
       </div>
+    </section>
+
+    <section class="content-section wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">What guides us</p>
+          <h2>Our Core Values</h2>
+        </div>
+      </div>
+      <ul class="values-list">
+        <li><strong>Integrity:</strong> We uphold honesty and transparency in all our dealings.</li>
+        <li><strong>Professionalism:</strong> We maintain high standards in our services.</li>
+        <li><strong>Customer Satisfaction:</strong> Our customers' needs remain our priority.</li>
+        <li><strong>Reliability:</strong> We strive to deliver on our promises.</li>
+        <li><strong>Innovation:</strong> We embrace better ways of delivering our services.</li>
+        <li><strong>Excellence:</strong> We pursue continuous improvement in everything we do.</li>
+      </ul>
+    </section>
+
+    <section class="feature-band">
+      <div class="wrap">
+        <p class="eyebrow">Our Commitment</p>
+        <p class="profile-intro">At Danjulde Nig. Ltd, our customers are at the centre of everything we do. Whether you are searching for a property, planning a trip, booking a flight, or organising a tour, we are committed to making your experience smooth, convenient, and rewarding.</p>
+        <p><strong>Danjulde Nig. Ltd – Connecting People, Properties and Destinations.</strong></p>
+      </div>
+    </section>
+
+    <section class="content-section wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Company Information</p>
+          <h2>Particulars</h2>
+        </div>
+      </div>
+      <dl class="company-facts">
+        <div><dt>Company Name</dt><dd>Danjulde Nig. Ltd</dd></div>
+        <div><dt>Location</dt><dd>Jalingo, Taraba State, Nigeria</dd></div>
+        <div><dt>Head Office</dt><dd>Iro House, Jeka Da Fari, Jalingo</dd></div>
+        <div><dt>Industry</dt><dd>Real Estate and Travel &amp; Tourism</dd></div>
+        <div><dt>Major Services</dt><dd>Real Estate, Travel Agency, Tours &amp; Tourism</dd></div>
+      </dl>
     </section>
 
     <section class="content-section wrap">
       <div class="enquiry-panel">
         <div class="enquiry-copy">
           <p class="eyebrow">Main office</p>
-          <h2>Jalingo, Taraba State, Nigeria.</h2>
-          <p>Speak with our team about property, travel, accommodation, or other services.</p>
+          <h2>Iro House, Jeka Da Fari, Jalingo.</h2>
+          <p>Contact our team to learn more about Danjulde Nig. Ltd and our services.</p>
         </div>
         <div class="enquiry-copy">
           <a class="button whatsapp-button" href="https://wa.me/2349162368390?text=Hello%20Danjulde%20Nig.%20Ltd%2C%20I%20would%20like%20to%20know%20more%20about%20your%20company." target="_blank" rel="noopener noreferrer"><span class="whatsapp-icon" aria-hidden="true">☎</span><span>WhatsApp our team</span></a>
