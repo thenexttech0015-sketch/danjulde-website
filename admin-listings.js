@@ -13,7 +13,11 @@ const editorStatus = document.querySelector('#editor-status');
 const roleManager = document.querySelector('#role-manager');
 const roleForm = document.querySelector('#role-form');
 const roleStatus = document.querySelector('#role-status');
+const enquiriesBody = document.querySelector('#enquiries-body');
+const enquiriesStatus = document.querySelector('#enquiries-status');
+const overviewStatus = document.querySelector('#overview-status');
 let listingsByKey = new Map();
+let customerRequests = [];
 let accessToken = sessionStorage.getItem(TOKEN_KEY) || '';
 let currentRole = '';
 
@@ -70,6 +74,77 @@ function showLogin() {
   loginPanel.classList.remove('hidden');
 }
 
+function showDashboardView(viewName) {
+  document.querySelectorAll('[data-dashboard-view]').forEach((button) => {
+    if (button.dataset.dashboardView === viewName) {
+      button.setAttribute('aria-current', 'page');
+    } else {
+      button.removeAttribute('aria-current');
+    }
+  });
+  document.querySelectorAll('[data-dashboard-panel]').forEach((panel) => {
+    panel.classList.toggle('hidden', panel.dataset.dashboardPanel !== viewName);
+  });
+}
+
+function updateOverview() {
+  const pendingCount = customerRequests.filter((request) =>
+    ['submitted', 'in-progress'].includes(request.status)
+  ).length;
+  document.querySelector('#overview-listings').textContent = String(listingsByKey.size);
+  document.querySelector('#overview-enquiries').textContent = String(customerRequests.length);
+  document.querySelector('#overview-open').textContent = String(pendingCount);
+}
+
+function appendCell(row, value) {
+  const cell = document.createElement('td');
+  cell.textContent = value;
+  row.append(cell);
+  return cell;
+}
+
+function renderEnquiries() {
+  enquiriesBody.replaceChildren();
+  if (customerRequests.length === 0) {
+    const row = document.createElement('tr');
+    const cell = document.createElement('td');
+    cell.className = 'dashboard-empty';
+    cell.colSpan = 6;
+    cell.textContent = 'No customer enquiries have been submitted yet.';
+    row.append(cell);
+    enquiriesBody.append(row);
+    return;
+  }
+
+  for (const request of customerRequests) {
+    const row = document.createElement('tr');
+    appendCell(row, request.subject);
+    appendCell(row, request.service_type.replaceAll('-', ' '));
+    appendCell(row, request.user_id.slice(0, 8));
+    appendCell(row, request.details);
+    appendCell(row, new Date(request.created_at).toLocaleString());
+    const statusCell = document.createElement('td');
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', `Status for ${request.subject}`);
+    select.dataset.requestId = String(request.id);
+    for (const [value, label] of [
+      ['submitted', 'Submitted'],
+      ['in-progress', 'In progress'],
+      ['completed', 'Completed'],
+      ['cancelled', 'Cancelled']
+    ]) {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = label;
+      option.selected = request.status === value;
+      select.append(option);
+    }
+    statusCell.append(select);
+    row.append(statusCell);
+    enquiriesBody.append(row);
+  }
+}
+
 function setFormValues(listing, key = '') {
   const item = listing || {};
   matchTitleInput.value = item.match_title || key || item.title || '';
@@ -112,6 +187,35 @@ async function loadListings() {
     if (key && !listingsByKey.has(key)) listingsByKey.set(key, row);
   }
   renderListingOptions();
+  updateOverview();
+}
+
+async function loadEnquiries() {
+  setStatus(enquiriesStatus, 'Loading customer enquiries…');
+  const query = new URLSearchParams({
+    select: 'id,user_id,service_type,subject,details,status,created_at',
+    order: 'created_at.desc'
+  });
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/customer_requests?${query}`, {
+    headers: authHeaders()
+  });
+  if (!response.ok) throw await responseError(response);
+  customerRequests = await response.json();
+  renderEnquiries();
+  updateOverview();
+  setStatus(enquiriesStatus, '');
+}
+
+async function loadDashboard() {
+  const results = await Promise.allSettled([loadListings(), loadEnquiries()]);
+  const errors = results
+    .filter((result) => result.status === 'rejected')
+    .map((result) => result.reason.message);
+  if (errors.length) {
+    setStatus(overviewStatus, `Some dashboard data could not be loaded: ${errors.join(' ')}`, true);
+  } else {
+    setStatus(overviewStatus, '');
+  }
 }
 
 loginForm.addEventListener('submit', async (event) => {
@@ -137,9 +241,13 @@ loginForm.addEventListener('submit', async (event) => {
     accessToken = session.access_token;
     sessionStorage.setItem(TOKEN_KEY, accessToken);
     showEditor();
+    document.querySelector('#staff-role').textContent = currentRole;
+    document.querySelector('#staff-email').textContent = session.user.email || '';
+    document.querySelector('#users-nav').classList.toggle('hidden', currentRole !== 'admin');
     roleManager.classList.toggle('hidden', currentRole !== 'admin');
-    await loadListings();
-    setStatus(editorStatus, `Signed in as ${currentRole}. Select a shared title or create a card record.`);
+    showDashboardView('overview');
+    await loadDashboard();
+    setStatus(editorStatus, `Signed in as ${currentRole}.`);
     setStatus(loginStatus, '');
   } catch (error) {
     if (editorPanel.classList.contains('hidden')) {
@@ -204,11 +312,49 @@ listingForm.addEventListener('submit', async (event) => {
   }
 });
 
+document.querySelectorAll('[data-dashboard-view]').forEach((button) => {
+  button.addEventListener('click', () => showDashboardView(button.dataset.dashboardView));
+});
+
+enquiriesBody.addEventListener('change', async (event) => {
+  const select = event.target.closest('select[data-request-id]');
+  if (!select) return;
+  const request = customerRequests.find((item) => String(item.id) === select.dataset.requestId);
+  if (!request || request.status === select.value) return;
+  const nextStatus = select.value;
+  select.disabled = true;
+  setStatus(enquiriesStatus, 'Updating enquiry status…');
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/customer_requests?id=eq.${encodeURIComponent(select.dataset.requestId)}`,
+      {
+        method: 'PATCH',
+        headers: {
+          ...authHeaders(),
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal'
+        },
+        body: JSON.stringify({ status: nextStatus })
+      }
+    );
+    if (!response.ok) throw await responseError(response);
+    request.status = nextStatus;
+    updateOverview();
+    setStatus(enquiriesStatus, 'Enquiry status updated.');
+  } catch (error) {
+    select.value = request.status;
+    setStatus(enquiriesStatus, `Could not update enquiry: ${error.message}`, true);
+  } finally {
+    select.disabled = false;
+  }
+});
+
 document.querySelector('#sign-out').addEventListener('click', () => {
   accessToken = '';
   currentRole = '';
   sessionStorage.removeItem(TOKEN_KEY);
   listingsByKey.clear();
+  customerRequests = [];
   roleManager.classList.add('hidden');
   showLogin();
   setStatus(loginStatus, 'You have signed out.');
@@ -255,9 +401,18 @@ async function restoreAdminSession() {
   try {
     await verifyStaff(accessToken);
     showEditor();
+    const response = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+      headers: authHeaders()
+    });
+    if (!response.ok) throw await responseError(response);
+    const user = await response.json();
+    document.querySelector('#staff-role').textContent = currentRole;
+    document.querySelector('#staff-email').textContent = user.email || '';
+    document.querySelector('#users-nav').classList.toggle('hidden', currentRole !== 'admin');
     roleManager.classList.toggle('hidden', currentRole !== 'admin');
-    await loadListings();
-    setStatus(editorStatus, `Signed in as ${currentRole}. Select a shared title or create a card record.`);
+    showDashboardView('overview');
+    await loadDashboard();
+    setStatus(editorStatus, `Signed in as ${currentRole}.`);
   } catch (error) {
     accessToken = '';
     currentRole = '';

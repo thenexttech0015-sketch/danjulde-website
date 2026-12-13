@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Card editor | Danjulde Nig. Ltd</title>
+  <title>Admin dashboard | Danjulde Nig. Ltd</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="service-pages.css">
   <style>
     main { min-height: calc(100vh - 130px); }
-    .admin-wrap { max-width: 760px; }
+    .admin-wrap { max-width: 1120px; }
     .admin-panel { border: 1px solid var(--line); padding: 28px; background: white; }
     .admin-panel h1 { margin-bottom: 12px; color: var(--forest-dark); font: 500 36px/1.15 var(--serif); }
     .admin-panel > p { color: var(--muted); }
@@ -25,7 +25,28 @@
     .admin-status[data-error="true"] { color: #a32121; }
     .admin-note { margin-top: 20px; border-left: 3px solid var(--clay); padding: 12px 15px; background: #f4f7fb; color: var(--muted); font-size: 12px; }
     .hidden { display: none; }
+    .dashboard-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+    .dashboard-head h1 { margin: 0; }
+    .dashboard-head p { margin: 8px 0 0; color: var(--muted); }
+    .dashboard-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+    .dashboard-nav button { min-height: 40px; border: 1px solid var(--line); border-radius: 3px; padding: 0 15px; background: white; color: var(--forest-dark); font: 700 13px var(--sans); cursor: pointer; }
+    .dashboard-nav button[aria-current="page"] { border-color: var(--forest); background: var(--forest); color: white; }
+    .dashboard-section h2 { margin: 0 0 16px; color: var(--forest-dark); font: 600 26px/1.2 var(--serif); }
+    .dashboard-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 28px; }
+    .dashboard-card { border: 1px solid var(--line); padding: 18px; background: #fff; }
+    .dashboard-card span { display: block; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .dashboard-card strong { display: block; margin-top: 8px; color: var(--forest-dark); font: 700 32px/1 var(--sans); }
+    .dashboard-table-wrap { overflow-x: auto; border: 1px solid var(--line); background: white; }
+    .dashboard-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .dashboard-table th, .dashboard-table td { min-width: 130px; border-bottom: 1px solid var(--line); padding: 12px 14px; vertical-align: top; }
+    .dashboard-table th { background: #f4f7fb; color: var(--forest-dark); font-size: 11px; letter-spacing: .3px; text-transform: uppercase; }
+    .dashboard-table td { color: var(--muted); font-size: 13px; }
+    .dashboard-table td:first-child { color: var(--ink); font-weight: 700; }
+    .dashboard-table select { min-height: 36px; border: 1px solid #cbd8e8; border-radius: 3px; padding: 6px 9px; background: white; color: var(--ink); font: 13px var(--sans); }
+    .dashboard-empty { padding: 22px; color: var(--muted); text-align: center; }
+    #role-manager { max-width: 760px; }
     @media (max-width: 500px) { .admin-panel { padding: 20px; } }
+    @media (max-width: 700px) { .dashboard-cards { grid-template-columns: 1fr; } .dashboard-head { flex-direction: column; } }
   </style>
 </head>
 <body>
@@ -38,9 +59,9 @@
   <main class="content-section">
     <div class="admin-wrap wrap">
       <section class="admin-panel" id="login-panel">
-        <p class="eyebrow">Admin</p>
-        <h1>Sign in to edit cards</h1>
-        <p>Admin and Secretary accounts can edit shared cards. Only Admin accounts can manage user roles. Set up the database using <a href="supabase_setup.sql">supabase_setup.sql</a>. To initialize access, create an account, then use the SQL instructions at the bottom of that file to assign the first Admin role.</p>
+        <p class="eyebrow">Staff access</p>
+        <h1>Sign in to the dashboard</h1>
+        <p>Admin and Secretary accounts can manage listings and customer enquiries. Admin accounts can also manage staff roles. For initial database setup, see <a href="supabase_setup.sql">supabase_setup.sql</a>.</p>
         <form class="admin-form" id="login-form">
           <label>Email <input id="admin-email" type="email" autocomplete="username" required></label>
           <label>Password <input id="admin-password" type="password" autocomplete="current-password" required></label>
@@ -50,9 +71,34 @@
       </section>
 
       <section class="admin-panel hidden" id="editor-panel">
-        <p class="eyebrow">Shared card editor</p>
-        <h1>Edit same-title cards</h1>
-        <p>Saving a shared record updates every published card with its matching title key across the website.</p>
+        <div class="dashboard-head">
+          <div>
+            <p class="eyebrow">Staff dashboard</p>
+            <h1>Welcome, <span id="staff-role">staff</span></h1>
+            <p id="staff-email"></p>
+          </div>
+          <button class="button button-outline" id="sign-out" type="button">Sign out</button>
+        </div>
+        <nav class="dashboard-nav" aria-label="Dashboard sections">
+          <button type="button" data-dashboard-view="overview" aria-current="page">Overview</button>
+          <button type="button" data-dashboard-view="listings">Listings</button>
+          <button type="button" data-dashboard-view="enquiries">Enquiries</button>
+          <button class="hidden" id="users-nav" type="button" data-dashboard-view="users">Users &amp; Roles</button>
+        </nav>
+        <section class="dashboard-section" data-dashboard-panel="overview">
+          <h2>Overview</h2>
+          <p>Quick summary of published listings and customer requests.</p>
+          <div class="dashboard-cards" aria-live="polite">
+            <article class="dashboard-card"><span>Published listings</span><strong id="overview-listings">—</strong></article>
+            <article class="dashboard-card"><span>Total enquiries</span><strong id="overview-enquiries">—</strong></article>
+            <article class="dashboard-card"><span>Open enquiries</span><strong id="overview-open">—</strong></article>
+          </div>
+          <p class="admin-status" id="overview-status" role="status" aria-live="polite"></p>
+        </section>
+        <section class="dashboard-section hidden" data-dashboard-panel="listings">
+          <p class="eyebrow">Listings</p>
+          <h2>Manage shared cards</h2>
+          <p>Saving a shared record updates every published card with its matching title key across the website.</p>
         <form class="admin-form" id="listing-form">
           <label>Choose a shared title
             <select id="listing-select">
@@ -100,7 +146,21 @@
           <p class="admin-status" id="editor-status" role="status" aria-live="polite"></p>
         </form>
         <p class="admin-note">The matching title key stays fixed for existing cards so renaming the displayed title will not break their connection. New shared cards need an exact matching title key used by the page cards.</p>
-          <section class="admin-note hidden" id="role-manager">
+        </section>
+        <section class="dashboard-section hidden" data-dashboard-panel="enquiries">
+          <p class="eyebrow">Customer requests</p>
+          <h2>Manage enquiries</h2>
+          <p>Review incoming customer requests and update their progress. Customers can only access their own requests.</p>
+          <p class="admin-status" id="enquiries-status" role="status" aria-live="polite"></p>
+          <div class="dashboard-table-wrap">
+            <table class="dashboard-table">
+              <thead><tr><th>Request</th><th>Service</th><th>Customer reference</th><th>Details</th><th>Received</th><th>Status</th></tr></thead>
+              <tbody id="enquiries-body"><tr><td class="dashboard-empty" colspan="6">Sign in to load enquiries.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="dashboard-section hidden" data-dashboard-panel="users">
+          <div class="admin-note" id="role-manager">
             <h2>Manage user roles</h2>
             <p>Assign a role to an existing Supabase Auth account by email. Customers can sign up from the customer account page.</p>
             <form class="admin-form" id="role-form">
@@ -117,7 +177,8 @@
               </div>
               <p class="admin-status" id="role-status" role="status" aria-live="polite"></p>
             </form>
-          </section>
+          </div>
+        </section>
       </section>
     </div>
   </main>
