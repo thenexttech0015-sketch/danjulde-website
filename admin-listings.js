@@ -120,7 +120,19 @@ function renderEnquiries() {
     const row = document.createElement('tr');
     appendCell(row, request.subject);
     appendCell(row, request.service_type.replaceAll('-', ' '));
-    appendCell(row, request.user_id.slice(0, 8));
+    const contactCell = document.createElement('td');
+    const email = document.createElement('a');
+    email.textContent = request.customer_email || 'Email unavailable';
+    if (request.customer_email) email.href = `mailto:${request.customer_email}`;
+    contactCell.append(email);
+    if (request.customer_phone) {
+      const phone = document.createElement('a');
+      phone.href = `tel:${request.customer_phone}`;
+      phone.textContent = request.customer_phone;
+      phone.style.display = 'block';
+      contactCell.append(phone);
+    }
+    row.append(contactCell);
     appendCell(row, request.details);
     appendCell(row, new Date(request.created_at).toLocaleString());
     const statusCell = document.createElement('td');
@@ -193,7 +205,7 @@ async function loadListings() {
 async function loadEnquiries() {
   setStatus(enquiriesStatus, 'Loading customer enquiries…');
   const query = new URLSearchParams({
-    select: 'id,user_id,service_type,subject,details,status,created_at',
+    select: 'id,user_id,customer_email,customer_phone,service_type,subject,details,status,created_at',
     order: 'created_at.desc'
   });
   const response = await fetch(`${SUPABASE_URL}/rest/v1/customer_requests?${query}`, {

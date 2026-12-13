@@ -191,6 +191,7 @@ requestForm.addEventListener('submit', async (event) => {
       },
       body: JSON.stringify({
         user_id: customerSession.user.id,
+        customer_phone: document.querySelector('#request-phone').value.trim() || null,
         service_type: document.querySelector('#request-service').value,
         subject: document.querySelector('#request-subject').value.trim(),
         details: document.querySelector('#request-details').value.trim()
