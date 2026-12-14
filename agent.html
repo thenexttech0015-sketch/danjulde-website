@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Submit and track property leasing proposals for Admin review.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Agent Dashboard | Danjulde Nig. Ltd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="index.html"><img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo"></a>
+      <a class="back-link" href="index.html">← Back to homepage</a>
+    </nav>
+  </header>
+  <main class="content-section">
+    <div class="admin-wrap wrap">
+      <section class="admin-panel">
+        <div class="dashboard-head">
+          <div>
+            <p class="eyebrow">Agent workspace</p>
+            <h1>Agent workspace</h1>
+            <p id="agent-email"></p>
+          </div>
+          <button class="button button-outline" id="agent-sign-out" type="button">Sign out</button>
+        </div>
+        <p>Submit category-specific listings for Admin review. New listings remain pending until approved. You can edit or delete a leasing proposal while it is pending; edits to an approved listing return to Admin review.</p>
+        <form class="admin-form" id="leasing-proposal-form">
+          <label>Property title <input id="proposal-title" maxlength="160" required></label>
+          <label>Listing category
+            <select id="proposal-category" required>
+              <option value="real-estate">Real Estate</option>
+              <option value="residential">Residential</option>
+              <option value="commercial">Commercial</option>
+              <option value="automobile">Automobile</option>
+              <option value="foreign-exchange">Foreign Exchange</option>
+              <option value="accommodation">Accommodation</option>
+              <option value="hotel">Hotel</option>
+              <option value="travel">Travel</option>
+              <option value="tours">Tours</option>
+            </select>
+          </label>
+          <label>Location <input id="proposal-location" maxlength="240" required></label>
+          <label>Property value <input id="proposal-value" maxlength="120" required></label>
+          <label>Property details <textarea id="proposal-description" maxlength="4000" required></textarea></label>
+          <label>Upload property image <input id="proposal-image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+          <label>Property video link (optional) <input id="proposal-video" type="url" maxlength="2000"></label>
+          <label>Contact phone (optional) <input id="proposal-phone" type="tel" maxlength="32"></label>
+          <button class="button" type="submit">Submit for Admin review</button>
+          <button class="button button-outline hidden" id="cancel-proposal-edit" type="button">Cancel edit</button>
+          <p class="admin-status" id="proposal-form-status" role="status" aria-live="polite"></p>
+        </form>
+        <section class="dashboard-section">
+          <h2>Your proposal history</h2>
+          <p class="admin-status" id="proposal-history-status" role="status" aria-live="polite"></p>
+          <div class="request-list" id="agent-proposals"></div>
+        </section>
+        <section class="dashboard-section">
+          <h2>Your listings</h2>
+          <div class="dashboard-cards">
+            <article class="dashboard-card"><span>Your listings</span><strong id="agent-listing-count">—</strong></article>
+            <article class="dashboard-card"><span>Your inquiries</span><strong id="agent-inquiry-count">—</strong></article>
+          </div>
+          <p class="admin-status" id="agent-listings-status" role="status" aria-live="polite"></p>
+          <div class="dashboard-table-wrap">
+            <table class="dashboard-table">
+              <thead><tr><th>Listing</th><th>Category</th><th>Value</th><th>Publication</th><th>Availability</th></tr></thead>
+              <tbody id="agent-listings"><tr><td class="dashboard-empty" colspan="5">Loading listings…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="dashboard-section">
+          <h2>Inquiries on your listings</h2>
+          <p class="admin-status" id="agent-inquiries-status" role="status" aria-live="polite"></p>
+          <div class="dashboard-table-wrap">
+            <table class="dashboard-table">
+              <thead><tr><th>Listing</th><th>Customer contact</th><th>Details</th><th>Received</th><th>Status</th></tr></thead>
+              <tbody id="agent-inquiries"><tr><td class="dashboard-empty" colspan="5">Loading inquiries…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="dashboard-section">
+          <h2>My profile</h2>
+          <form class="admin-form" id="agent-profile-form">
+            <label>Display name <input id="agent-profile-name" maxlength="120" autocomplete="name"></label>
+            <label>Phone <input id="agent-profile-phone" maxlength="32" autocomplete="tel"></label>
+            <label>New password (leave blank to keep current) <input id="agent-profile-password" type="password" minlength="8" autocomplete="new-password"></label>
+            <button class="button" type="submit">Save profile</button>
+            <p class="admin-status" id="agent-profile-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-row wrap">
+      <a class="brand" href="index.html"><img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo"></a>
+      <span>Main office: Jalingo, Taraba State, Nigeria · © <span class="year"></span> Danjulde Nig. Ltd</span>
+      <a class="footer-home" href="index.html">Home</a>
+    </div>
+  </footer>
+  <script src="assets/js/shared/site.js"></script>
+  <script src="assets/js/shared/supabase.js"></script>
+  <script src="assets/js/admin/agent.js"></script>
+</body>
+</html>

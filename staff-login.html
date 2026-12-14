@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Staff sign-in for the Danjulde Nig. Ltd dashboard.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Staff Login | Danjulde Nig. Ltd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="index.html"><img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo"></a>
+      <a class="back-link" href="index.html">← Back to homepage</a>
+    </nav>
+  </header>
+  <main class="content-section">
+    <div class="admin-wrap wrap">
+      <section class="admin-panel">
+        <p class="eyebrow">Staff access</p>
+        <h1>Sign in to the dashboard</h1>
+        <p>Admin and Secretary accounts can manage listings and customer enquiries. Agent accounts can submit leasing proposals for Admin review.</p>
+        <form class="admin-form" id="staff-login-form">
+          <label>Email <input id="staff-email-input" type="email" autocomplete="username" required></label>
+          <label>Password <input id="staff-password-input" type="password" autocomplete="current-password" required></label>
+          <button class="button" type="submit">Sign in</button>
+          <p class="admin-status" id="staff-login-status" role="status" aria-live="polite"></p>
+        </form>
+        <p><a href="admin.html">Return to dashboard</a></p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-row wrap">
+      <a class="brand" href="index.html"><img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo"></a>
+      <span>Main office: Jalingo, Taraba State, Nigeria · © <span class="year"></span> Danjulde Nig. Ltd</span>
+      <a class="footer-home" href="index.html">Home</a>
+    </div>
+  </footer>
+  <script src="assets/js/shared/site.js"></script>
+  <script src="assets/js/shared/supabase.js"></script>
+  <script src="assets/js/admin/login.js"></script>
+</body>
+</html>

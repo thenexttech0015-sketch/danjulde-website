@@ -8,46 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="service-pages.css">
-  <style>
-    main { min-height: calc(100vh - 130px); }
-    .admin-wrap { max-width: 1120px; }
-    .admin-panel { border: 1px solid var(--line); padding: 28px; background: white; }
-    .admin-panel h1 { margin-bottom: 12px; color: var(--forest-dark); font: 500 36px/1.15 var(--serif); }
-    .admin-panel > p { color: var(--muted); }
-    .admin-form { display: grid; gap: 14px; margin-top: 20px; }
-    .admin-form label { display: grid; gap: 6px; color: var(--ink); font-size: 12px; font-weight: 700; }
-    .admin-form input, .admin-form select, .admin-form textarea { width: 100%; min-height: 43px; border: 1px solid #cbd8e8; border-radius: 3px; padding: 10px 11px; background: white; color: var(--ink); font: 14px var(--sans); }
-    .admin-form textarea { min-height: 95px; resize: vertical; }
-    .admin-form .button { justify-self: start; }
-    .admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-    .admin-status { min-height: 20px; margin: 0; color: var(--forest-dark); font-size: 13px; }
-    .admin-status[data-error="true"] { color: #a32121; }
-    .admin-note { margin-top: 20px; border-left: 3px solid var(--clay); padding: 12px 15px; background: #f4f7fb; color: var(--muted); font-size: 12px; }
-    .hidden { display: none; }
-    .dashboard-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
-    .dashboard-head h1 { margin: 0; }
-    .dashboard-head p { margin: 8px 0 0; color: var(--muted); }
-    .dashboard-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
-    .dashboard-nav button { min-height: 40px; border: 1px solid var(--line); border-radius: 3px; padding: 0 15px; background: white; color: var(--forest-dark); font: 700 13px var(--sans); cursor: pointer; }
-    .dashboard-nav button[aria-current="page"] { border-color: var(--forest); background: var(--forest); color: white; }
-    .dashboard-section h2 { margin: 0 0 16px; color: var(--forest-dark); font: 600 26px/1.2 var(--serif); }
-    .dashboard-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 28px; }
-    .dashboard-card { border: 1px solid var(--line); padding: 18px; background: #fff; }
-    .dashboard-card span { display: block; color: var(--muted); font-size: 12px; font-weight: 700; }
-    .dashboard-card strong { display: block; margin-top: 8px; color: var(--forest-dark); font: 700 32px/1 var(--sans); }
-    .dashboard-table-wrap { overflow-x: auto; border: 1px solid var(--line); background: white; }
-    .dashboard-table { width: 100%; border-collapse: collapse; text-align: left; }
-    .dashboard-table th, .dashboard-table td { min-width: 130px; border-bottom: 1px solid var(--line); padding: 12px 14px; vertical-align: top; }
-    .dashboard-table th { background: #f4f7fb; color: var(--forest-dark); font-size: 11px; letter-spacing: .3px; text-transform: uppercase; }
-    .dashboard-table td { color: var(--muted); font-size: 13px; }
-    .dashboard-table td:first-child { color: var(--ink); font-weight: 700; }
-    .dashboard-table select { min-height: 36px; border: 1px solid #cbd8e8; border-radius: 3px; padding: 6px 9px; background: white; color: var(--ink); font: 13px var(--sans); }
-    .dashboard-empty { padding: 22px; color: var(--muted); text-align: center; }
-    #role-manager { max-width: 760px; }
-    @media (max-width: 500px) { .admin-panel { padding: 20px; } }
-    @media (max-width: 700px) { .dashboard-cards { grid-template-columns: 1fr; } .dashboard-head { flex-direction: column; } }
-  </style>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
 </head>
 <body>
   <header class="site-header">
@@ -58,18 +20,6 @@
   </header>
   <main class="content-section">
     <div class="admin-wrap wrap">
-      <section class="admin-panel" id="login-panel">
-        <p class="eyebrow">Staff access</p>
-        <h1>Sign in to the dashboard</h1>
-        <p>Admin and Secretary accounts can manage listings and customer enquiries. Admin accounts can also manage staff roles. For initial database setup, see <a href="supabase_setup.sql">supabase_setup.sql</a>.</p>
-        <form class="admin-form" id="login-form">
-          <label>Email <input id="admin-email" type="email" autocomplete="username" required></label>
-          <label>Password <input id="admin-password" type="password" autocomplete="current-password" required></label>
-          <button class="button" type="submit">Sign in</button>
-          <p class="admin-status" id="login-status" role="status" aria-live="polite"></p>
-        </form>
-      </section>
-
       <section class="admin-panel hidden" id="editor-panel">
         <div class="dashboard-head">
           <div>
@@ -83,7 +33,9 @@
           <button type="button" data-dashboard-view="overview" aria-current="page">Overview</button>
           <button type="button" data-dashboard-view="listings">Listings</button>
           <button type="button" data-dashboard-view="enquiries">Enquiries</button>
+          <button class="hidden" id="proposals-nav" type="button" data-dashboard-view="proposals">Leasing proposals</button>
           <button class="hidden" id="users-nav" type="button" data-dashboard-view="users">Users &amp; Roles</button>
+          <button class="hidden" id="content-nav" type="button" data-dashboard-view="content">Blog &amp; Site Settings</button>
         </nav>
         <section class="dashboard-section" data-dashboard-panel="overview">
           <h2>Overview</h2>
@@ -130,11 +82,14 @@
           <label>Location or product details
             <input id="listing-location">
           </label>
-          <label>Price or enquiry terms
+          <label>Property value or enquiry terms
             <input id="listing-price">
           </label>
-          <label>Image URL
-            <input id="listing-image" type="url" inputmode="url">
+          <label>Upload listing image (optional)
+            <input id="listing-image" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+          </label>
+          <label>Video link
+            <input id="listing-video" type="url" inputmode="url">
           </label>
           <label>Security information (optional)
             <input id="listing-security">
@@ -142,9 +97,29 @@
           <div class="admin-actions">
             <button class="button" type="submit">Save matching cards</button>
           </div>
-          <p class="admin-status" id="editor-status" role="status" aria-live="polite"></p>
+            <p class="admin-status" id="editor-status" role="status" aria-live="polite"></p>
         </form>
         <p class="admin-note">The matching title key stays fixed for existing cards so renaming the displayed title will not break their connection. New shared cards need an exact matching title key used by the page cards.</p>
+        <div class="proposal-history-section" id="admin-listing-management">
+          <h2>Manage listing visibility and status</h2>
+          <p class="admin-status" id="listing-management-status" role="status" aria-live="polite"></p>
+          <div class="dashboard-table-wrap">
+            <table class="dashboard-table">
+              <thead><tr><th>Listing</th><th>Category</th><th>Owner</th><th>Visibility</th><th>Featured</th><th>Availability</th><th>Actions</th></tr></thead>
+              <tbody id="listing-management-body"><tr><td class="dashboard-empty" colspan="7">Sign in to load listings.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="proposal-history-section" id="admin-agent-review">
+          <h2>Agent listing edits pending review</h2>
+          <p class="admin-status" id="agent-listing-review-status" role="status" aria-live="polite"></p>
+          <div class="dashboard-table-wrap">
+            <table class="dashboard-table">
+              <thead><tr><th>Listing</th><th>Category</th><th>Agent</th><th>Value</th><th>Details</th><th>Review</th></tr></thead>
+              <tbody id="agent-listing-review-body"><tr><td class="dashboard-empty" colspan="6">Sign in to load pending edits.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
         </section>
         <section class="dashboard-section hidden" data-dashboard-panel="enquiries">
           <p class="eyebrow">Customer requests</p>
@@ -158,17 +133,41 @@
             </table>
           </div>
         </section>
+        <section class="dashboard-section hidden" data-dashboard-panel="proposals">
+          <p class="eyebrow">Agent submissions</p>
+          <h2>Review leasing proposals</h2>
+          <p>Approving a proposal publishes the property as a real-estate listing. Rejected and approved proposals are locked against further review.</p>
+          <p class="admin-status" id="proposals-status" role="status" aria-live="polite"></p>
+          <div class="dashboard-table-wrap">
+            <table class="dashboard-table">
+              <thead><tr><th>Property</th><th>Category</th><th>Agent email</th><th>Agent phone</th><th>Location</th><th>Property value</th><th>Details</th><th>Submitted</th><th>Review</th></tr></thead>
+              <tbody id="proposals-body"><tr><td class="dashboard-empty" colspan="9">Sign in to load proposals.</td></tr></tbody>
+            </table>
+          </div>
+          <div class="proposal-history-section">
+            <h2>Reviewed proposal history</h2>
+            <p class="admin-status" id="proposal-history-status" role="status" aria-live="polite"></p>
+            <div class="dashboard-table-wrap">
+              <table class="dashboard-table">
+                <thead><tr><th>Property</th><th>Agent email</th><th>Decision</th><th>Reviewed by</th><th>Review note</th><th>Reviewed</th><th>Published listing</th></tr></thead>
+                <tbody id="proposal-history-body"><tr><td class="dashboard-empty" colspan="7">Sign in to load review history.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
         <section class="dashboard-section hidden" data-dashboard-panel="users">
           <div class="admin-note" id="role-manager">
             <h2>Manage user roles</h2>
-            <p>Assign a role to an existing Supabase Auth account by email. Customers can sign up from the customer account page.</p>
+            <p>Assign a role to an existing Supabase Auth account by email. Customers can sign up from the customer account page; Agents can submit leasing proposals for Admin review.</p>
             <form class="admin-form" id="role-form">
               <label>User email <input id="role-email" type="email" autocomplete="off" required></label>
               <label>Role
                 <select id="user-role" required>
                   <option value="customer">Customer</option>
+                  <option value="agent">Agent</option>
                   <option value="secretary">Secretary</option>
                   <option value="admin">Admin</option>
+                  <option value="inactive">Deactivate account access</option>
                 </select>
               </label>
               <div class="admin-actions">
@@ -177,6 +176,56 @@
               <p class="admin-status" id="role-status" role="status" aria-live="polite"></p>
             </form>
           </div>
+          <div class="admin-note">
+              <h2>Invite an Agent</h2>
+              <p>Send a secure sign-up invitation. The Agent role is assigned automatically; no temporary password is stored in this dashboard.</p>
+              <form class="admin-form" id="agent-invite-form">
+                <label>Agent email <input id="agent-invite-email" type="email" autocomplete="email" required></label>
+                <button class="button" type="submit">Send invitation</button>
+                <p class="admin-status" id="agent-invite-status" role="status" aria-live="polite"></p>
+              </form>
+              <h2>Agent account lifecycle</h2>
+              <p>Use “Deactivate account access” above to block an Agent and disable their Agent workspace access.</p>
+              <p class="admin-status" id="agent-accounts-status" role="status" aria-live="polite"></p>
+              <div class="dashboard-table-wrap">
+                <table class="dashboard-table">
+                  <thead><tr><th>Agent email</th><th>Access</th><th>Action</th></tr></thead>
+                  <tbody id="agent-accounts-body"><tr><td class="dashboard-empty" colspan="3">Loading Agent accounts…</td></tr></tbody>
+                </table>
+              </div>
+          </div>
+        </section>
+        <section class="dashboard-section hidden" data-dashboard-panel="content">
+          <p class="eyebrow">Company content</p>
+          <h2>Blog posts</h2>
+          <form class="admin-form" id="blog-form">
+              <input id="blog-id" type="hidden">
+              <label>Post title <input id="blog-title" maxlength="180" required></label>
+              <label>Post content <textarea id="blog-body" maxlength="20000" required></textarea></label>
+              <label>Publication status
+                <select id="blog-status"><option value="draft">Draft</option><option value="published">Published</option></select>
+              </label>
+              <div class="admin-actions">
+                <button class="button" type="submit">Save post</button>
+                <button class="button button-outline hidden" id="blog-cancel" type="button">Cancel edit</button>
+              </div>
+              <p class="admin-status" id="blog-status-message" role="status" aria-live="polite"></p>
+          </form>
+          <div class="dashboard-table-wrap">
+              <table class="dashboard-table">
+                <thead><tr><th>Title</th><th>Status</th><th>Updated</th><th>Actions</th></tr></thead>
+                <tbody id="blog-body-list"></tbody>
+              </table>
+          </div>
+          <h2 class="proposal-history-section">Site settings</h2>
+          <form class="admin-form" id="site-settings-form">
+              <label>Company name <input id="setting-company-name" maxlength="160" required></label>
+              <label>Office contact phone <input id="setting-contact-phone" maxlength="32"></label>
+              <label>WhatsApp number (international digits only) <input id="setting-whatsapp" inputmode="numeric" maxlength="18"></label>
+              <label>Office address <input id="setting-address" maxlength="300"></label>
+              <button class="button" type="submit">Save site settings</button>
+              <p class="admin-status" id="settings-status" role="status" aria-live="polite"></p>
+          </form>
         </section>
       </section>
     </div>
@@ -188,6 +237,14 @@
       <a class="footer-home" href="index.html">Home</a>
     </div>
   </footer>
-  <script src="admin-listings.js"></script>
+  <script src="assets/js/shared/site.js"></script>
+  <script src="assets/js/shared/supabase.js"></script>
+  <script src="assets/js/admin/state.js"></script>
+  <script src="assets/js/admin/listings.js"></script>
+  <script src="assets/js/admin/enquiries.js"></script>
+  <script src="assets/js/admin/proposals.js"></script>
+  <script src="assets/js/admin/roles.js"></script>
+  <script src="assets/js/admin/content.js"></script>
+  <script src="assets/js/admin/dashboard.js"></script>
 </body>
 </html>

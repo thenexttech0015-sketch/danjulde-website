@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="service-pages.css">
+  <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
   <header class="site-header"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" href="index.html"><img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo"></a><a class="back-link" href="index.html">← Back to homepage</a></nav></header>
@@ -23,7 +23,9 @@
     </div><div class="notice">Vehicle models and photos are samples, not a confirmed inventory or offer. Confirm vehicle year, trim, condition, history, ownership, price, and documentation before payment.</div></section>
   </main>
   <footer class="site-footer"><div class="footer-row wrap"><a class="brand" href="index.html"><img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo"></a><span>Main office: Jalingo, Taraba State, Nigeria · © <span class="year"></span> Danjulde Nig. Ltd</span><a class="footer-home" href="index.html">Home</a></div></footer>
-  <script src="listing-sync.js"></script>
-  <script>document.querySelector('.year').textContent=new Date().getFullYear();</script>
+  <script src="assets/js/listings/listing-sync.js"></script>
+  <script src="assets/js/listings/supabase-listings.js"></script>
+  <script src="assets/js/listings/customer-whatsapp-gate.js"></script>
+  <script src="assets/js/shared/site.js"></script>
 </body>
 </html>

@@ -9,28 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="service-pages.css">
-  <style>
-    main { min-height: calc(100vh - 130px); }
-    .account-wrap { max-width: 820px; }
-    .account-panel { margin-bottom: 20px; border: 1px solid var(--line); padding: 28px; background: white; }
-    .account-panel h1, .account-panel h2 { margin: 0 0 12px; color: var(--forest-dark); font: 500 34px/1.15 var(--serif); }
-    .account-panel > p { color: var(--muted); }
-    .account-form { display: grid; gap: 14px; margin-top: 20px; }
-    .account-form label { display: grid; gap: 6px; font-size: 12px; font-weight: 700; }
-    .account-form input, .account-form select, .account-form textarea { width: 100%; min-height: 43px; border: 1px solid #cbd8e8; border-radius: 3px; padding: 10px 11px; background: white; color: var(--ink); font: 14px var(--sans); }
-    .account-form textarea { min-height: 100px; resize: vertical; }
-    .account-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-    .account-status { min-height: 20px; margin: 0; color: var(--forest-dark); font-size: 13px; }
-    .account-status[data-error="true"] { color: #a32121; }
-    .request-list { display: grid; gap: 12px; margin-top: 20px; }
-    .request-card { border: 1px solid var(--line); border-left: 3px solid var(--forest); padding: 16px; background: #f9fbfd; }
-    .request-card h3 { margin: 0 0 6px; color: var(--forest-dark); font: 700 17px var(--sans); }
-    .request-card p { margin: 5px 0; color: var(--muted); font-size: 13px; white-space: pre-wrap; }
-    .request-card small { color: var(--muted); font-size: 11px; }
-    .hidden { display: none; }
-    @media (max-width: 500px) { .account-panel { padding: 20px; } }
-  </style>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/account.css">
 </head>
 <body>
   <header class="site-header">
@@ -43,22 +23,14 @@
     <div class="account-wrap wrap">
       <section class="account-panel" id="auth-panel">
         <p class="eyebrow">Customer account</p>
-        <h1>Sign in or create an account</h1>
-        <p>Customers can submit and view their own travel, tour, hotel, and property requests. New accounts receive the Customer role automatically after the database setup is applied.</p>
-        <form class="account-form" id="login-form">
-          <h2>Sign in</h2>
-          <label>Email <input id="login-email" type="email" autocomplete="username" required></label>
-          <label>Password <input id="login-password" type="password" autocomplete="current-password" required></label>
-          <button class="button" type="submit">Sign in</button>
-          <p class="account-status" id="login-status" role="status" aria-live="polite"></p>
-        </form>
-        <form class="account-form" id="signup-form">
-          <h2>Create a customer account</h2>
-          <label>Email <input id="signup-email" type="email" autocomplete="email" required></label>
-          <label>Password <input id="signup-password" type="password" autocomplete="new-password" minlength="8" required></label>
-          <button class="button button-outline" type="submit">Create account</button>
-          <p class="account-status" id="signup-status" role="status" aria-live="polite"></p>
-        </form>
+        <h1>Sign in to view your account</h1>
+        <p>Sign in to submit and track your travel, tour, hotel, and property requests.</p>
+        <p class="account-status" id="auth-status" role="status" aria-live="polite"></p>
+        <p class="account-status" id="auth-status" role="status" aria-live="polite"></p>
+        <div class="account-actions">
+          <a class="button" href="login.html">Customer sign in</a>
+          <a class="button button-outline" href="signup.html">Create an account</a>
+        </div>
       </section>
 
       <section class="account-panel hidden" id="customer-panel">
@@ -79,6 +51,11 @@
               <option value="hotel">Hotel Booking</option>
               <option value="tour">Tours &amp; Tourism</option>
             </select>
+          </label>
+          <label>Related listing (optional)
+          <select id="request-listing">
+          <option value="">General enquiry</option>
+          </select>
           </label>
           <label>Subject <input id="request-subject" maxlength="160" required></label>
           <label>Phone number (optional) <input id="request-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="32"></label>
@@ -102,6 +79,9 @@
       <a class="footer-home" href="index.html">Home</a>
     </div>
   </footer>
-  <script src="customer-account.js"></script>
+  <script src="assets/js/shared/site.js"></script>
+  <script src="assets/js/shared/supabase.js"></script>
+  <script src="assets/js/customer/account.js"></script>
+  <script src="assets/js/customer/requests.js"></script>
 </body>
 </html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Accept your Danjulde Agent invitation and set your password.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Accept Agent Invitation | Danjulde Nig. Ltd</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="index.html"><img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo"></a>
+      <a class="back-link" href="index.html">Back to homepage</a>
+    </nav>
+  </header>
+  <main class="content-section">
+    <div class="admin-wrap wrap">
+      <section class="admin-panel">
+        <p class="eyebrow">Agent access</p>
+        <h1>Accept your invitation</h1>
+        <p id="invite-email"></p>
+        <form class="admin-form" id="invite-password-form">
+          <label>Create password
+            <input id="invite-password" type="password" minlength="8" autocomplete="new-password" required>
+          </label>
+          <label>Confirm password
+            <input id="invite-password-confirm" type="password" minlength="8" autocomplete="new-password" required>
+          </label>
+          <button class="button" type="submit">Set password and continue</button>
+          <p class="admin-status" id="invite-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script src="assets/js/shared/supabase.js"></script>
+  <script src="assets/js/admin/agent-invite.js"></script>
+</body>
+</html>

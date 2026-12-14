@@ -2,9 +2,9 @@
 
 ## Danjulde Nig. Ltd Website
 
-**Prepared for:** Danjulde Nig. Ltd  
-**Main Office:** Jalingo, Taraba State, Nigeria  
-**Prepared by:** [Your Name / Organisation]  
+**Prepared for:** Danjulde Nig. Ltd<br>
+**Main Office:** Jalingo, Taraba State, Nigeria<br>
+**Prepared by:** [Your Name / Organisation]<br>
 **Date:** 11 December 2026
 
 ---
@@ -272,12 +272,12 @@ Development begins after the following items are approved:
 - Content delivery schedule
 - Maintenance responsibility
 
-**Client:** Danjulde Nig. Ltd  
-**Representative:** ______________________________  
-**Signature:** ______________________________  
+**Client:** Danjulde Nig. Ltd<br>
+**Representative:** ______________________________<br>
+**Signature:** ______________________________<br>
 **Date:** ______________________________
 
-**Developer / Organisation:** ______________________________  
-**Representative:** ______________________________  
-**Signature:** ______________________________  
+**Developer / Organisation:** ______________________________<br>
+**Representative:** ______________________________<br>
+**Signature:** ______________________________<br>
 **Date:** ______________________________

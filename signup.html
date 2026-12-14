@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create a Danjulde Nig. Ltd customer account.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Customer Sign Up | Danjulde Nig. Ltd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/account.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="index.html"><img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo"></a>
+      <a class="back-link" href="index.html">← Back to homepage</a>
+    </nav>
+  </header>
+  <main class="content-section">
+    <div class="account-wrap wrap">
+      <section class="account-panel">
+        <p class="eyebrow">Customer account</p>
+        <h1>Create an account</h1>
+        <p>Create a Customer account to contact us about products on WhatsApp and browse the full published collection on the homepage.</p>
+        <form class="account-form" id="signup-form">
+          <label>Email <input id="signup-email" type="email" autocomplete="email" required></label>
+          <label>Password <input id="signup-password" type="password" autocomplete="new-password" minlength="8" required></label>
+          <button class="button" type="submit">Create account</button>
+          <p class="account-status" id="signup-status" role="status" aria-live="polite"></p>
+        </form>
+        <p>Already registered? <a href="login.html">Sign in</a>.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-row wrap">
+      <a class="brand" href="index.html"><img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo"></a>
+      <span>Main office: Jalingo, Taraba State, Nigeria · © <span class="year"></span> Danjulde Nig. Ltd</span>
+      <a class="footer-home" href="index.html">Home</a>
+    </div>
+  </footer>
+  <script src="assets/js/shared/site.js"></script>
+  <script src="assets/js/shared/supabase.js"></script>
+  <script src="assets/js/customer/signup.js"></script>
+</body>
+</html>

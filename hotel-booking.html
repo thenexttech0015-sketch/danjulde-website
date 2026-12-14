@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="service-pages.css">
+  <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
   <header class="site-header"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" href="index.html"><img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo"></a><a class="back-link" href="index.html">← Back to homepage</a></nav></header>
@@ -25,21 +25,7 @@
     <section class="feature-band"><div class="feature-list wrap"><div class="feature-item"><strong>1. Share your dates</strong><span>Enter the destination, arrival, departure, and guest count.</span></div><div class="feature-item"><strong>2. Wait for availability</strong><span>Availability and rates need to be checked with the provider.</span></div><div class="feature-item"><strong>3. Confirm with the hotel</strong><span>Review the complete terms before you confirm any reservation.</span></div></div></section>
   </main>
   <footer class="site-footer"><div class="footer-row wrap"><a class="brand" href="index.html"><img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo"></a><span>Main office: Jalingo, Taraba State, Nigeria · © <span class="year"></span> Danjulde Nig. Ltd</span><a class="footer-home" href="index.html">Home</a></div></footer>
-  <script>
-    document.querySelector('.year').textContent = new Date().getFullYear();
-    const arrival = document.querySelector('#arrival');
-    const departure = document.querySelector('#departure');
-    const today = new Date().toISOString().slice(0, 10);
-    arrival.min = today;
-    departure.min = today;
-    arrival.addEventListener('change', () => {
-      departure.min = arrival.value || today;
-      if (departure.value && departure.value <= arrival.value) departure.value = '';
-    });
-    document.querySelector('#reservation-form').addEventListener('submit', (event) => {
-      event.preventDefault();
-      document.querySelector('#reservation-message').textContent = 'Enquiry details entered. Connect this form to a booking service or email to receive requests.';
-    });
-  </script>
+  <script src="assets/js/shared/site.js"></script>
+  <script src="assets/js/pages/hotel-booking.js"></script>
 </body>
 </html>
