@@ -24,8 +24,7 @@
       <section class="account-panel" id="auth-panel">
         <p class="eyebrow">Customer account</p>
         <h1>Sign in to view your account</h1>
-        <p>Sign in to submit and track your travel, tour, hotel, and property requests.</p>
-        <p class="account-status" id="auth-status" role="status" aria-live="polite"></p>
+        <p>Sign in to browse published products, contact us about listings, and track your requests.</p>
         <p class="account-status" id="auth-status" role="status" aria-live="polite"></p>
         <div class="account-actions">
           <a class="button" href="login.html">Customer sign in</a>
@@ -37,11 +36,47 @@
         <div class="account-actions">
           <div>
             <p class="eyebrow">Customer dashboard</p>
-            <h1>Your requests</h1>
+            <h1>Your customer dashboard</h1>
           </div>
           <button class="button button-outline" id="sign-out" type="button">Sign out</button>
         </div>
         <p id="customer-email"></p>
+        <section class="customer-products" aria-labelledby="customer-categories-title">
+          <h2 id="customer-categories-title">Explore our categories</h2>
+          <p>Choose a category to explore services and listings across Danjulde.</p>
+          <div class="customer-category-grid">
+            <a class="customer-category-card" href="real-estate.html">
+              <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="" loading="lazy">
+              <span><strong>Real Estate</strong><small>Homes, land, and property</small></span>
+            </a>
+            <a class="customer-category-card" href="accommodation.html">
+              <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="" loading="lazy">
+              <span><strong>Accommodation</strong><small>Stays, hotels, and guesthouses</small></span>
+            </a>
+            <a class="customer-category-card" href="travel.html">
+              <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="" loading="lazy">
+              <span><strong>Travel &amp; Tours</strong><small>Trips, tours, and travel support</small></span>
+            </a>
+            <a class="customer-category-card" href="foreign-exchange.html">
+              <img src="https://images.unsplash.com/photo-1580519542036-c47de6196ba5?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="" loading="lazy">
+              <span><strong>Foreign Exchange</strong><small>Currency exchange services</small></span>
+            </a>
+            <a class="customer-category-card" href="automobiles.html">
+              <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="" loading="lazy">
+              <span><strong>Automobiles</strong><small>Vehicles and auto services</small></span>
+            </a>
+            <a class="customer-category-card" href="commercial-shops.html">
+              <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="" loading="lazy">
+              <span><strong>Commercial Shops</strong><small>Retail and business spaces</small></span>
+            </a>
+          </div>
+        </section>
+        <section class="customer-products" aria-labelledby="customer-products-title">
+          <h2 id="customer-products-title">Published products</h2>
+          <p>Browse current listings and contact us about a product you are interested in.</p>
+          <p class="account-status" id="customer-products-status" role="status" aria-live="polite">Loading published products…</p>
+          <div class="listing-grid customer-products-grid" id="all-products-grid"></div>
+        </section>
         <form class="account-form" id="request-form">
           <h2>New enquiry or booking request</h2>
           <label>Service
@@ -81,6 +116,8 @@
   </footer>
   <script src="assets/js/shared/site.js"></script>
   <script src="assets/js/shared/supabase.js"></script>
+  <script src="assets/js/listings/customer-whatsapp-gate.js"></script>
+  <script src="assets/js/listings/supabase-listings.js"></script>
   <script src="assets/js/customer/account.js"></script>
   <script src="assets/js/customer/requests.js"></script>
 </body>

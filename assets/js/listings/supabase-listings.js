@@ -18,12 +18,23 @@ async function loadSupabaseListings() {
 
     const catalog = document.querySelector('#all-products-grid');
     const catalogStatus = document.querySelector('#all-products-status');
+    const customerCatalogStatus = document.querySelector('#customer-products-status');
+    const requestListing = document.querySelector('#request-listing');
     if (catalog) {
       catalog.replaceChildren(...listings.map(createServiceCard));
-      if (catalogStatus) {
-        catalogStatus.textContent = listings.length
-          ? `${listings.length} published product${listings.length === 1 ? '' : 's'} available.`
-          : 'There are no published products yet. Please check back soon.';
+    }
+    const productCountMessage = listings.length
+      ? `${listings.length} published product${listings.length === 1 ? '' : 's'} available.`
+      : 'There are no published products yet. Please check back soon.';
+    if (catalogStatus) catalogStatus.textContent = productCountMessage;
+    if (customerCatalogStatus) customerCatalogStatus.textContent = productCountMessage;
+    if (requestListing) {
+      requestListing.replaceChildren(new Option('General enquiry', ''));
+      for (const listing of listings) {
+        requestListing.add(new Option(
+          `${listing.title} (${String(listing.category || 'listing').replaceAll('-', ' ')})`,
+          String(listing.id)
+        ));
       }
     }
     if (!listings.length) return;
@@ -51,7 +62,10 @@ async function loadSupabaseListings() {
   } catch (error) {
     console.warn('Supabase listings unavailable:', error.message);
     const catalogStatus = document.querySelector('#all-products-status');
-    if (catalogStatus) catalogStatus.textContent = 'Products could not be loaded right now. Please try again later.';
+    const customerCatalogStatus = document.querySelector('#customer-products-status');
+    const errorMessage = 'Products could not be loaded right now. Please try again later.';
+    if (catalogStatus) catalogStatus.textContent = errorMessage;
+    if (customerCatalogStatus) customerCatalogStatus.textContent = errorMessage;
   }
 }
 

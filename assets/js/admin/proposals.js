@@ -12,13 +12,22 @@
     return cell;
   }
 
+  function appendPendingStatus(row) {
+    const cell = document.createElement('td');
+    const badge = document.createElement('span');
+    badge.className = 'review-status review-status-pending';
+    badge.textContent = 'Pending review';
+    cell.append(badge);
+    row.append(cell);
+  }
+
   function render(proposals) {
     body.replaceChildren();
     if (proposals.length === 0) {
       const row = document.createElement('tr');
       const cell = document.createElement('td');
       cell.className = 'dashboard-empty';
-      cell.colSpan = 9;
+      cell.colSpan = 10;
       cell.textContent = 'There are no leasing proposals to review.';
       row.append(cell);
       body.append(row);
@@ -35,6 +44,7 @@
       appendCell(row, proposal.property_value);
       appendCell(row, proposal.description);
       appendCell(row, new Date(proposal.created_at).toLocaleString());
+      appendPendingStatus(row);
       const actionCell = document.createElement('td');
       const note = document.createElement('input');
       note.type = 'text';
@@ -42,7 +52,7 @@
       note.placeholder = 'Optional note';
       note.setAttribute('aria-label', `Review note for ${proposal.title}`);
       const approve = document.createElement('button');
-      approve.className = 'button proposal-action';
+      approve.className = 'button button-approve proposal-action';
       approve.type = 'button';
       approve.textContent = 'Approve';
       const reject = document.createElement('button');
@@ -202,7 +212,7 @@
       const row = document.createElement('tr');
       const cell = document.createElement('td');
       cell.className = 'dashboard-empty';
-      cell.colSpan = 6;
+      cell.colSpan = 7;
       cell.textContent = 'No Agent edits are awaiting review.';
       row.append(cell);
       listingReviewBody.append(row);
@@ -214,6 +224,7 @@
       appendCell(row, listing.agent_email || 'Agent email unavailable');
       appendCell(row, listing.price || '—');
       appendCell(row, listing.description || '—');
+      appendPendingStatus(row);
       const actions = document.createElement('td');
       const note = document.createElement('input');
       note.type = 'text';
@@ -221,7 +232,7 @@
       note.placeholder = 'Optional review note';
       const approve = document.createElement('button');
       approve.type = 'button';
-      approve.className = 'button proposal-action';
+      approve.className = 'button button-approve proposal-action';
       approve.textContent = 'Approve';
       const reject = document.createElement('button');
       reject.type = 'button';

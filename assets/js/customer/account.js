@@ -6,6 +6,7 @@
   const requestList = document.querySelector('#request-list');
   const historyStatus = document.querySelector('#history-status');
   const authStatus = document.querySelector('#auth-status');
+  const requestListing = document.querySelector('#request-listing');
   let session = null;
 
   function setStatus(element, message, isError = false) {
@@ -37,21 +38,6 @@
       if (requests.length === 0) {
         setStatus(historyStatus, 'You have not submitted any requests yet.');
         return;
-      }
-
-      async function loadListings() {
-        const select = document.querySelector('#request-listing');
-        const response = await fetch(
-          `${window.DanjuldeSupabase.url}/rest/v1/listings?select=id,title,category&status=eq.published&order=title.asc`,
-          { headers: window.DanjuldeSupabase.headers('') }
-        );
-        if (!response.ok) throw await window.DanjuldeSupabase.errorFrom(response);
-        for (const listing of await response.json()) {
-          const option = document.createElement('option');
-          option.value = String(listing.id);
-          option.textContent = `${listing.title} (${listing.category.replaceAll('-', ' ')})`;
-          select.append(option);
-        }
       }
 
       setStatus(historyStatus, '');
@@ -96,11 +82,6 @@
   };
 
   async function restoreSession() {
-    try {
-      await loadListings();
-    } catch (error) {
-      setStatus(authStatus, `Could not load available listings: ${error.message}`, true);
-    }
     const saved = sessionStorage.getItem(tokenKey);
     if (!saved) {
       setAuthenticatedView(false);
