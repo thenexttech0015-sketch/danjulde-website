@@ -1,48 +1,115 @@
 # Danjulde Nig. Ltd Website
 
-## Project layout
+## Maintenance segments
 
-Public HTML pages remain at the repository root so existing page URLs continue to work. Styles and JavaScript are grouped under `assets/` by responsibility.
+Public HTML pages remain at the repository root so existing page URLs continue
+to work. Feature behavior and styling are grouped under `assets/` by
+responsibility. Use the segment below that matches the feature being changed.
 
-### Pages
+### 1. Public website and service categories
 
-- `index.html` — homepage and company enquiry/booking entry points
-- `about.html` — company profile
-- `services.html` — services catalogue
-- `real-estate.html`, `accommodation.html`, `travel.html`, `hotel-booking.html`, `foreign-exchange.html`, `automobiles.html`, `commercial-shops.html` — service pages
-- `login.html` — customer sign-in
-- `signup.html` — customer registration
-- `account.html` — signed-in customer requests and request history
-- `staff-login.html` — Admin and Secretary sign-in
-- `admin.html` — staff dashboard
-- `agent.html` — Agent workspace for leasing proposals
-- `agent-invite.html` — invited Agents set their password before entering the workspace
+- Pages: `index.html`, `about.html`, `services.html`,
+  `real-estate.html`, `accommodation.html`, `travel.html`,
+  `hotel-booking.html`, `foreign-exchange.html`, `automobiles.html`, and
+  `commercial-shops.html`
+- Styles: `assets/css/home.css`, `about.css`, `services.css`, and shared
+  `assets/css/site.css`
+- Scripts: `assets/js/pages/home.js`,
+  `assets/js/pages/hotel-booking.js`, and `assets/js/shared/site.js`
+- Listings and product cards: `assets/js/listings/supabase-listings.js`,
+  `listing-sync.js`, and `listing-whatsapp.js`
 
-### Assets
+### 2. Customer account
 
-- `assets/css/site.css` — shared service-page design
-- `assets/css/home.css`, `about.css`, `services.css` — page-specific presentation
-- `assets/css/account.css`, `admin.css` — account and dashboard presentation
-- `assets/js/shared/supabase.js` — shared Supabase URL, request headers, auth, and error handling
-- `assets/js/shared/site.js` — shared footer year and public site-setting updates
-- `assets/js/customer/` — customer login, signup, account session/history, and request submission
-- `assets/js/admin/` — staff login, dashboard state/navigation, listings, enquiries, and role management
-- `assets/js/admin/agent.js`, `agent-invite.js`, `proposals.js`, `content.js`, `roles.js` — Agent workspace and Admin listing, inquiry, content, setting, and account management
-- `assets/js/listings/` — listing synchronization, listing rendering, and WhatsApp links
-- `supabase/functions/admin-invite-agent/` — Admin-authorized Edge Function for secure Agent invitations
-- `assets/js/pages/` — homepage and hotel reservation page behavior
+The customer account is a distinct feature segment. Its page remains
+`account.html`; its authentication, dashboard, and request behavior lives in
+`assets/js/customer/`.
 
-## Where to make changes
+- Sign in: `login.html` and `assets/js/customer/login.js`
+- Sign up: `signup.html` and `assets/js/customer/signup.js`
+- Customer name and phone number are collected during registration and stored
+  in Supabase Auth user metadata.
+- Customer dashboard and session restoration: `account.html` and
+  `assets/js/customer/account.js`
+- Existing customers can update their name and phone number in the dashboard
+  profile form.
+- Browse all published products and choose one for an enquiry:
+  `assets/js/listings/supabase-listings.js`
+- Browse service categories: category cards in `account.html`, styled by
+  `assets/css/account.css`
+- Submit enquiries and bookings: the request form in `account.html` and
+  `assets/js/customer/requests.js`
+- View personal request history: the request-history section in `account.html`
+  and rendering/session behavior in `assets/js/customer/account.js`
+- Customer-gated WhatsApp contact:
+  `assets/js/listings/customer-whatsapp-gate.js`
+- Product-card WhatsApp clicks are recorded as customer enquiries for the
+  Admin/Secretary dashboard before opening WhatsApp. The exact product and
+  customer contact details are included in the saved enquiry.
+- Apply `supabase_customer_whatsapp_inquiries.sql` to an existing project to
+  allow enquiries for every supported listing category.
+- Shared customer styles: `assets/css/account.css`
 
-- Update customer login or registration behavior in `assets/js/customer/login.js` or `signup.js`.
-- Update customer request fields in `account.html` and submission behavior in `assets/js/customer/requests.js`. Update the database setup in `supabase_setup.sql` when the stored request shape changes.
-- Update dashboard behavior in the matching `assets/js/admin/` feature file; keep `admin.html` focused on dashboard markup.
-- Agents can submit category-specific listings with an uploaded image, property value, and optional video link. New listings remain pending until Admin approval. Agents can edit their own published listings (edits return to review), change availability, manage inquiries on their listings, and update their profile and password.
-- Admins can manage all listings, inquiries, Agent accounts, blog posts, and public site settings. Agent leasing proposal approvals and rejections are retained in a shared history for Agents and Admins, including the decision, reviewer, timestamp, and review note.
-- The homepage displays every published database listing across product categories. WhatsApp contact links require an active Customer session; unauthenticated visitors are sent through sign-up or sign-in, and the intended product enquiry resumes after authentication.
-- For an existing Supabase project, apply `supabase_agent_role.sql` in the SQL editor. Deploy the Agent invitation function with the Supabase CLI (`supabase functions deploy admin-invite-agent`) and add the deployed site's `agent-invite.html` URL to the project's allowed redirect URLs. Set the Edge Function secret `AGENT_INVITE_REDIRECT_URL` to that exact page URL. The function uses Supabase-provided `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY`; never expose the service-role key to the browser. New project setup is also reflected in `supabase_setup.sql`.
-- Email alerts for inquiries are not enabled: this project has no configured transactional email delivery workflow for listing inquiry notifications.
-- Put shared presentation in `assets/css/site.css` and page-specific styles in the matching stylesheet under `assets/css/`.
-- Keep scripts loaded in dependency order: shared scripts first, feature state/helpers next, page initialization last.
+When changing a customer account feature, update only its matching page,
+script, or stylesheet where possible. If the stored request data changes, also
+update `supabase_setup.sql` and the existing-project migration as appropriate.
 
-The site uses plain HTML, CSS, and JavaScript; no build step is required.
+### 3. Admin and Secretary dashboard
+
+- Pages: `staff-login.html` and `admin.html`
+- Shared staff authentication, state, and navigation:
+  `assets/js/admin/login.js`, `state.js`, and `dashboard.js`
+- Listing management: `assets/js/admin/listings.js`
+- Customer enquiries: `assets/js/admin/enquiries.js`
+- Roles and Agent accounts: `assets/js/admin/roles.js`
+- Shared Admin styles: `assets/css/admin.css`
+
+Keep `admin.html` focused on dashboard markup and place each dashboard
+workflow in its corresponding `assets/js/admin/` feature file.
+
+### 4. Agent workspace and listing review
+
+- Agent workspace: `agent.html` and `assets/js/admin/agent.js`
+- Agent invitation acceptance: `agent-invite.html` and
+  `assets/js/admin/agent-invite.js`
+- Agent proposals, edit review, and listing approvals:
+  `assets/js/admin/proposals.js`
+- Admin invitation and account management:
+  `assets/js/admin/roles.js`
+- Server-side invitation function:
+  `supabase/functions/admin-invite-agent/`
+
+Agent listings and edits remain subject to Admin review. Proposal approval and
+rejection are retained in shared history for Agents and Admins.
+
+### 5. Blog and site settings
+
+- Public blog: `blog.html` and `assets/js/shared/blog.js`
+- Admin content and site settings: `admin.html` and
+  `assets/js/admin/content.js`
+- Public site-wide setting application: `assets/js/shared/site.js`
+
+### 6. Shared services and database
+
+- Shared Supabase API and authentication helpers:
+  `assets/js/shared/supabase.js`
+- New-project schema: `supabase_setup.sql`
+- Existing-project migrations: `supabase_agent_role.sql` and
+  `supabase_customer_whatsapp_inquiries.sql`
+- Never expose the Supabase service-role key in browser code. The invitation
+  Edge Function uses Supabase-provided server-side secrets.
+
+## Project conventions
+
+- Keep page URLs at the repository root; put page-specific CSS and JavaScript
+  in the corresponding `assets/css/` and `assets/js/` feature segments.
+- Keep shared presentation in `assets/css/site.css` and shared browser
+  behavior in `assets/js/shared/`.
+- Load scripts in dependency order: shared helpers first, feature scripts next,
+  and page initialization last.
+- The homepage and customer dashboard show published database listings across
+  categories. WhatsApp contact requires an active Customer session; an
+  unauthenticated visitor is sent through sign-up or sign-in first.
+- Email alerts for enquiries are not enabled because no transactional email
+  delivery workflow is configured.
+- The site uses plain HTML, CSS, and JavaScript; no build step is required.

@@ -2,11 +2,16 @@
   const tokenKey = 'danjulde_customer_access_token';
   const authPanel = document.querySelector('#auth-panel');
   const customerPanel = document.querySelector('#customer-panel');
+  const enquiryPanel = document.querySelector('#enquiry-panel');
   const requestsPanel = document.querySelector('#requests-panel');
   const requestList = document.querySelector('#request-list');
   const historyStatus = document.querySelector('#history-status');
   const authStatus = document.querySelector('#auth-status');
   const requestListing = document.querySelector('#request-listing');
+  const profileForm = document.querySelector('#customer-profile-form');
+  const profileName = document.querySelector('#customer-name-input');
+  const profilePhone = document.querySelector('#customer-phone-input');
+  const profileStatus = document.querySelector('#customer-profile-status');
   let session = null;
 
   function setStatus(element, message, isError = false) {
@@ -17,6 +22,7 @@
   function setAuthenticatedView(isAuthenticated) {
     authPanel.classList.toggle('hidden', isAuthenticated);
     customerPanel.classList.toggle('hidden', !isAuthenticated);
+    enquiryPanel.classList.toggle('hidden', !isAuthenticated);
     requestsPanel.classList.toggle('hidden', !isAuthenticated);
   }
 
@@ -63,10 +69,52 @@
   async function activateCustomer(nextSession) {
     session = nextSession;
     sessionStorage.setItem(tokenKey, JSON.stringify(session));
+    const fullName = session.user.user_metadata?.full_name?.trim() || '';
+    document.querySelector('#customer-name').textContent = fullName || 'Customer';
+    profileName.value = fullName;
+    profilePhone.value = session.user.user_metadata?.phone || '';
     document.querySelector('#customer-email').textContent = session.user.email;
     setAuthenticatedView(true);
     await loadRequests();
   }
+
+  profileForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!session) {
+      setStatus(profileStatus, 'Please sign in again before updating your name.', true);
+      return;
+    }
+
+    const button = profileForm.querySelector('button[type="submit"]');
+    const fullName = profileName.value.trim();
+    const phone = profilePhone.value.trim();
+    button.disabled = true;
+    setStatus(profileStatus, 'Saving your profile…');
+    try {
+      const response = await fetch(`${window.DanjuldeSupabase.url}/auth/v1/user`, {
+        method: 'PUT',
+        headers: window.DanjuldeSupabase.headers(session.access_token, {
+          'Content-Type': 'application/json'
+        }),
+        body: JSON.stringify({
+          data: {
+            ...session.user.user_metadata,
+            full_name: fullName,
+            phone
+          }
+        })
+      });
+      if (!response.ok) throw await window.DanjuldeSupabase.errorFrom(response);
+      session.user = await response.json();
+      sessionStorage.setItem(tokenKey, JSON.stringify(session));
+      document.querySelector('#customer-name').textContent = session.user.user_metadata?.full_name || fullName;
+      setStatus(profileStatus, 'Your profile has been saved.');
+    } catch (error) {
+      setStatus(profileStatus, `Could not save your name: ${error.message}`, true);
+    } finally {
+      button.disabled = false;
+    }
+  });
 
   document.querySelector('#sign-out').addEventListener('click', () => {
     session = null;

@@ -2,8 +2,6 @@
   const form = document.querySelector('#signup-form');
   const status = document.querySelector('#signup-status');
   const tokenKey = 'danjulde_customer_access_token';
-  const pendingLinkKey = 'danjulde_pending_whatsapp_url';
-
   function setStatus(message, isError = false) {
     status.textContent = message;
     status.dataset.error = String(isError);
@@ -17,7 +15,12 @@
     try {
       const email = document.querySelector('#signup-email').value.trim();
       const password = document.querySelector('#signup-password').value;
-      const result = await window.DanjuldeSupabase.signUp(email, password);
+      const fullName = document.querySelector('#signup-name').value.trim();
+      const phone = document.querySelector('#signup-phone').value.trim();
+      const result = await window.DanjuldeSupabase.signUp(email, password, {
+        full_name: fullName,
+        phone
+      });
       if (!result.access_token) {
         setStatus('Account created. Confirm your email, then sign in.');
         form.reset();
@@ -29,18 +32,8 @@
         throw new Error('Your account was created, but Customer access is not available yet. Contact an administrator.');
       }
       sessionStorage.setItem(tokenKey, JSON.stringify(session));
-      const savedLink = sessionStorage.getItem(pendingLinkKey);
-      sessionStorage.removeItem(pendingLinkKey);
-      let pendingLink = '';
-      try {
-        const destination = new URL(savedLink);
-        if (destination.protocol === 'https:' && destination.hostname === 'wa.me') {
-          pendingLink = destination.href;
-        }
-      } catch {
-        pendingLink = '';
-      }
-      window.location.assign(pendingLink || 'index.html#all-products');
+      const pendingLink = await window.DanjuldeCustomerInquiries.submitPending(session);
+      window.location.assign(pendingLink || 'account.html');
     } catch (error) {
       setStatus(error.message, true);
     } finally {

@@ -4,6 +4,11 @@ main { min-height: calc(100vh - 130px); }
 .account-panel h1, .account-panel h2 { margin: 0 0 12px; color: var(--forest-dark); font: 500 34px/1.15 var(--serif); }
 .account-panel h2 { font-size: 26px; }
 .account-panel > p { color: var(--muted); }
+.customer-profile-form { max-width: 520px; margin-top: 16px; }
+.customer-profile-form label { display: block; margin-bottom: 6px; color: var(--ink); font-size: 12px; font-weight: 700; }
+.customer-profile-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.customer-profile-actions input { min-width: 220px; min-height: 43px; flex: 1; border: 1px solid #cbd8e8; border-radius: 3px; padding: 10px 11px; background: white; color: var(--ink); font: 14px var(--sans); }
+.customer-profile-actions .button { min-height: 43px; }
 .customer-products { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 22px; }
 .customer-products > p:not(.account-status) { color: var(--muted); }
 .customer-category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
@@ -25,6 +30,22 @@ main { min-height: calc(100vh - 130px); }
 .account-form label { display: grid; gap: 6px; font-size: 12px; font-weight: 700; }
 .account-form input, .account-form select, .account-form textarea { width: 100%; min-height: 43px; border: 1px solid #cbd8e8; border-radius: 3px; padding: 10px 11px; background: white; color: var(--ink); font: 14px var(--sans); }
 .account-form textarea { min-height: 100px; resize: vertical; }
+.enquiry-panel { position: relative; overflow: hidden; border-color: #d7e1ef; border-radius: 8px; padding: 0; box-shadow: 0 16px 42px rgba(11,47,99,.09); }
+.enquiry-panel::before { position: absolute; inset: 0 auto 0 0; width: 6px; background: linear-gradient(180deg, var(--lime), var(--forest)); content: ""; }
+.enquiry-heading { padding: 28px 32px 22px; background: linear-gradient(115deg, #f3f7fc, #fff 70%); }
+.enquiry-heading .eyebrow { margin-bottom: 7px; }
+.enquiry-panel h2 { margin: 0; font-size: 30px; }
+.enquiry-heading > p:last-child { margin: 8px 0 0; color: var(--muted); }
+.enquiry-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 26px 32px 30px; }
+.enquiry-form label { gap: 8px; color: #34445a; }
+.enquiry-form input, .enquiry-form select, .enquiry-form textarea { min-height: 48px; border-color: #d5deea; border-radius: 5px; background: #fbfcfe; transition: border-color .2s, box-shadow .2s, background .2s; }
+.enquiry-form input:focus, .enquiry-form select:focus, .enquiry-form textarea:focus { border-color: var(--forest); outline: 0; background: #fff; box-shadow: 0 0 0 3px rgba(23,79,156,.12); }
+.enquiry-form textarea { min-height: 130px; }
+.enquiry-details, .enquiry-submit, .enquiry-form .account-status { grid-column: 1 / -1; }
+.enquiry-submit { justify-self: start; min-width: 180px; border-radius: 5px; }
+.enquiry-submit span { font-size: 18px; transition: transform .2s; }
+.enquiry-submit:hover span { transform: translateX(3px); }
+.enquiry-form .account-status:empty { display: none; }
 .account-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .account-status { min-height: 20px; margin: 0; color: var(--forest-dark); font-size: 13px; }
 .account-status[data-error="true"] { color: #a32121; }
@@ -36,4 +57,5 @@ main { min-height: calc(100vh - 130px); }
 .hidden { display: none; }
 @media (max-width: 700px) { .customer-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .customer-category-grid, .customer-products-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .enquiry-heading { padding: 24px 22px 18px; } .enquiry-form { grid-template-columns: 1fr; padding: 22px; } .enquiry-details, .enquiry-submit, .enquiry-form .account-status { grid-column: 1; } }
 @media (max-width: 500px) { .account-panel { padding: 20px; } }

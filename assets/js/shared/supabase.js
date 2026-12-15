@@ -38,11 +38,11 @@
     return { ...session, user: await getUser(session.access_token) };
   }
 
-  async function signUp(email, password) {
+  async function signUp(email, password, userData = {}) {
     const response = await fetch(`${url}/auth/v1/signup`, {
       method: 'POST',
       headers: headers('', { 'Content-Type': 'application/json' }),
-      body: JSON.stringify({ email, password })
+      body: JSON.stringify({ email, password, data: userData })
     });
     if (!response.ok) throw await errorFrom(response);
     return response.json();

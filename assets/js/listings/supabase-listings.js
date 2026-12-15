@@ -72,6 +72,11 @@ async function loadSupabaseListings() {
 function createServiceCard(listing) {
   const card = document.createElement('article');
   card.className = 'listing-card';
+  card.dataset.listingId = String(listing.id);
+  card.dataset.category = normalizeCategory(listing.category);
+  card.dataset.location = listing.location || '';
+  card.dataset.price = listing.price || '';
+  card.dataset.description = listing.description || '';
   const image = document.createElement('img');
   image.src = listing.image_url || '';
   image.alt = listing.title || 'Danjulde listing';
@@ -120,6 +125,11 @@ function createPropertyCard(listing) {
   const card = document.createElement('article');
   card.className = 'property-card';
   card.dataset.matchTitle = String(listing.match_title || listing.title || '').trim().toLocaleLowerCase();
+  card.dataset.listingId = String(listing.id);
+  card.dataset.category = normalizeCategory(listing.category);
+  card.dataset.location = listing.location || '';
+  card.dataset.price = listing.price || '';
+  card.dataset.description = listing.description || '';
 
   const imageWrap = document.createElement('div');
   imageWrap.className = 'property-image';
@@ -174,6 +184,11 @@ function createStayCard(listing) {
   const card = document.createElement('article');
   card.className = 'stay-card';
   card.dataset.matchTitle = String(listing.match_title || listing.title || '').trim().toLocaleLowerCase();
+  card.dataset.listingId = String(listing.id);
+  card.dataset.category = normalizeCategory(listing.category);
+  card.dataset.location = listing.location || '';
+  card.dataset.price = listing.price || '';
+  card.dataset.description = listing.description || '';
   const image = document.createElement('img');
   image.src = listing.image_url || '';
   image.alt = listing.title || 'Danjulde accommodation listing';

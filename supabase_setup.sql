@@ -331,7 +331,11 @@ create table if not exists public.customer_requests (
   listing_id bigint references public.listings(id) on delete set null,
   customer_email text,
   customer_phone text,
-  service_type text not null check (service_type in ('real-estate', 'travel', 'hotel', 'tour')),
+  service_type text not null check (service_type in (
+    'real-estate', 'residential', 'commercial', 'automobile', 'automobiles',
+    'foreign-exchange', 'accommodation', 'hotel', 'travel', 'tours', 'tour',
+    'property', 'stay', 'guesthouse', 'resort'
+  )),
   subject text not null,
   details text not null,
   status text not null default 'submitted' check (status in ('submitted', 'in-progress', 'completed', 'cancelled')),
