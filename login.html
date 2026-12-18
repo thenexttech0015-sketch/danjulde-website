@@ -21,17 +21,23 @@
   </header>
   <main class="content-section">
     <div class="account-wrap wrap">
-      <section class="account-panel">
+      <section class="account-panel customer-login-card">
         <p class="eyebrow">Customer account</p>
         <h1>Sign in</h1>
         <p>Sign in to open your customer dashboard, browse products, and track your requests.</p>
         <form class="account-form" id="login-form">
           <label>Email <input id="login-email" type="email" autocomplete="username" required></label>
-          <label>Password <input id="login-password" type="password" autocomplete="current-password" required></label>
+          <label>Password
+            <span class="password-control">
+              <input id="login-password" type="password" autocomplete="current-password" required>
+              <button class="password-toggle" type="button" aria-controls="login-password" aria-label="Show password" aria-pressed="false" data-password-toggle>Show</button>
+            </span>
+          </label>
           <button class="button" type="submit">Sign in</button>
           <p class="account-status" id="login-status" role="status" aria-live="polite"></p>
         </form>
         <p>New to Danjulde? <a href="signup.html">Create a customer account</a>.</p>
+        <p class="staff-login-link"><a class="button button-outline" href="staff-login.html">Admin login <span aria-hidden="true">→</span></a></p>
       </section>
     </div>
   </main>
@@ -45,6 +51,7 @@
   <script src="assets/js/shared/site.js"></script>
   <script src="assets/js/shared/supabase.js"></script>
   <script src="assets/js/shared/customer-inquiries.js"></script>
+  <script src="assets/js/shared/password-visibility.js"></script>
   <script src="assets/js/customer/login.js"></script>
 </body>
 </html>

@@ -86,9 +86,9 @@
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const button = form.querySelector('button[type="submit"]');
-    const key = matchTitle.value.trim();
+    const key = matchTitle.value.trim() || document.querySelector('#listing-title').value.trim();
     if (!key) {
-      admin.setStatus(status, 'Enter the matching title used by the existing page cards.', true);
+      admin.setStatus(status, 'Enter a displayed card title.', true);
       return;
     }
     button.disabled = true;

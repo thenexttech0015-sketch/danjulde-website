@@ -21,7 +21,7 @@
   </header>
   <main class="content-section">
     <div class="account-wrap wrap">
-      <section class="account-panel">
+      <section class="account-panel customer-login-card customer-signup-card">
         <p class="eyebrow">Customer account</p>
         <h1>Create an account</h1>
         <p>Create a Customer account to open your dashboard, browse products, submit enquiries, and track your requests.</p>
@@ -29,7 +29,12 @@
           <label>Full name <input id="signup-name" type="text" autocomplete="name" maxlength="160" required></label>
           <label>Email <input id="signup-email" type="email" autocomplete="email" required></label>
           <label>Phone number <input id="signup-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="32" required></label>
-          <label>Password <input id="signup-password" type="password" autocomplete="new-password" minlength="8" required></label>
+          <label>Password
+            <span class="password-control">
+              <input id="signup-password" type="password" autocomplete="new-password" minlength="8" required>
+              <button class="password-toggle" type="button" aria-controls="signup-password" aria-label="Show password" aria-pressed="false" data-password-toggle>Show</button>
+            </span>
+          </label>
           <button class="button" type="submit">Create account</button>
           <p class="account-status" id="signup-status" role="status" aria-live="polite"></p>
         </form>
@@ -47,6 +52,7 @@
   <script src="assets/js/shared/site.js"></script>
   <script src="assets/js/shared/supabase.js"></script>
   <script src="assets/js/shared/customer-inquiries.js"></script>
+  <script src="assets/js/shared/password-visibility.js"></script>
   <script src="assets/js/customer/signup.js"></script>
 </body>
 </html>

@@ -159,10 +159,16 @@
       appendCell(row, listing.title);
       appendCell(row, listing.category.replaceAll('-', ' '));
       appendCell(row, listing.owner_id ? 'Agent listing' : 'Company listing');
-      appendCell(row, listing.status.replaceAll('_', ' '));
-      appendCell(row, listing.is_featured ? 'Featured' : 'Standard');
-      appendCell(row, listing.availability_status.replaceAll('_', ' '));
+      const statusCell = appendCell(row, listing.status.replaceAll('_', ' '));
+      const featuredCell = appendCell(row, listing.is_featured ? 'Featured' : 'Standard');
+      const availabilityCell = appendCell(row, listing.availability_status.replaceAll('_', ' '));
+      const statusBadge = makeListingBadge(statusCell, listing.status, 'status');
+      const featuredBadge = makeListingBadge(featuredCell, listing.is_featured ? 'featured' : 'standard', 'featured');
+      const availabilityBadge = makeListingBadge(availabilityCell, listing.availability_status, 'availability');
       const actions = document.createElement('td');
+      actions.className = 'listing-management-actions';
+      const controls = [];
+      const staged = {};
       for (const [field, values, labels] of [
         ['status', listing.status === 'pending_review'
           ? ['pending_review', 'published', 'unpublished']
@@ -179,14 +185,30 @@
           const option = document.createElement('option');
           option.value = String(value);
           option.textContent = labels[index];
-          option.selected = listing[field] === value;
           select.append(option);
         });
+        select.value = String(listing[field]);
         select.disabled = listing.owner_id !== null && field === 'status'
           && listing.status === 'pending_review';
-        select.addEventListener('change', () => updateListing(listing, field, select));
+        select.dataset.listingField = field;
+        controls.push(select);
+        select.addEventListener('change', () => {
+          staged[field] = field === 'is_featured' ? select.value === 'true' : select.value;
+          if (staged[field] === listing[field]) delete staged[field];
+          save.disabled = !Object.keys(staged).length;
+          row.classList.toggle('listing-row-dirty', !save.disabled);
+        });
         actions.append(select);
       }
+      const save = document.createElement('button');
+      save.type = 'button';
+      save.className = 'button listing-save-button';
+      save.textContent = 'Save changes';
+      save.disabled = true;
+      save.addEventListener('click', () => saveListingChanges(
+        listing, staged, controls, save, row, { statusBadge, featuredBadge, availabilityBadge }
+      ));
+      actions.append(save);
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'button button-outline proposal-action';
@@ -246,9 +268,25 @@
     }
   }
 
-  async function updateListing(listing, field, select) {
-    const previous = listing[field];
-    select.disabled = true;
+  function makeListingBadge(cell, value, kind) {
+    const badge = document.createElement('span');
+    badge.className = `listing-status-badge listing-status-${kind} listing-value-${String(value).replaceAll('_', '-')}`;
+    badge.textContent = String(value).replaceAll('_', ' ');
+    cell.replaceChildren(badge);
+    return badge;
+  }
+
+  async function saveListingChanges(listing, staged, controls, button, row, badges) {
+    if (!Object.keys(staged).length) return;
+    const changes = { ...staged };
+    const payload = Object.fromEntries(Object.entries(changes).map(([field, value]) => [
+      field,
+      field === 'is_featured' ? value === true : value
+    ]));
+    button.disabled = true;
+    button.textContent = 'Saving…';
+    controls.forEach((control) => { control.disabled = true; });
+    admin.setStatus(listingManagementStatus, `Saving changes to "${listing.title}"…`);
     try {
       const response = await fetch(`${window.DanjuldeSupabase.url}/rest/v1/listings?id=eq.${encodeURIComponent(listing.id)}`, {
         method: 'PATCH',
@@ -256,18 +294,27 @@
           'Content-Type': 'application/json',
           Prefer: 'return=representation'
         }),
-        body: JSON.stringify({ [field]: field === 'is_featured' ? select.value === 'true' : select.value })
+        body: JSON.stringify(payload)
       });
       if (!response.ok) throw await window.DanjuldeSupabase.errorFrom(response);
       if (!(await response.json()).length) throw new Error('Listing could not be updated.');
-      listing[field] = field === 'is_featured' ? select.value === 'true' : select.value;
-      admin.setStatus(listingManagementStatus, 'Listing updated.');
+      Object.assign(listing, changes);
+      makeListingBadge(badges.statusBadge.parentElement, listing.status, 'status');
+      makeListingBadge(badges.featuredBadge.parentElement, listing.is_featured ? 'featured' : 'standard', 'featured');
+      makeListingBadge(badges.availabilityBadge.parentElement, listing.availability_status, 'availability');
+      Object.keys(changes).forEach((field) => delete staged[field]);
+      row.classList.remove('listing-row-dirty');
+      admin.setStatus(listingManagementStatus, `Changes to "${listing.title}" saved.`);
     } catch (error) {
-      select.value = String(previous);
       admin.setStatus(listingManagementStatus, error.message, true);
     } finally {
-      select.disabled = listing.owner_id !== null && field === 'status'
-        && listing.status === 'pending_review';
+      controls.forEach((control) => {
+        control.disabled = listing.owner_id !== null
+          && control.dataset.listingField === 'status'
+          && listing.status === 'pending_review';
+      });
+      button.textContent = 'Save changes';
+      button.disabled = !Object.keys(staged).length;
     }
   }
 

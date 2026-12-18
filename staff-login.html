@@ -21,13 +21,18 @@
   </header>
   <main class="content-section">
     <div class="admin-wrap wrap">
-      <section class="admin-panel">
+      <section class="admin-panel staff-login-card">
         <p class="eyebrow">Staff access</p>
         <h1>Sign in to the dashboard</h1>
         <p>Admin and Secretary accounts can manage listings and customer enquiries. Agent accounts can submit leasing proposals for Admin review.</p>
         <form class="admin-form" id="staff-login-form">
           <label>Email <input id="staff-email-input" type="email" autocomplete="username" required></label>
-          <label>Password <input id="staff-password-input" type="password" autocomplete="current-password" required></label>
+          <label>Password
+            <span class="password-control">
+              <input id="staff-password-input" type="password" autocomplete="current-password" required>
+              <button class="password-toggle" type="button" aria-controls="staff-password-input" aria-label="Show password" aria-pressed="false" data-password-toggle>Show</button>
+            </span>
+          </label>
           <button class="button" type="submit">Sign in</button>
           <p class="admin-status" id="staff-login-status" role="status" aria-live="polite"></p>
         </form>
@@ -44,6 +49,7 @@
   </footer>
   <script src="assets/js/shared/site.js"></script>
   <script src="assets/js/shared/supabase.js"></script>
+  <script src="assets/js/shared/password-visibility.js"></script>
   <script src="assets/js/admin/login.js"></script>
 </body>
 </html>

@@ -24,10 +24,16 @@
         <p id="invite-email"></p>
         <form class="admin-form" id="invite-password-form">
           <label>Create password
-            <input id="invite-password" type="password" minlength="8" autocomplete="new-password" required>
+            <span class="password-control">
+              <input id="invite-password" type="password" minlength="8" autocomplete="new-password" required>
+              <button class="password-toggle" type="button" aria-controls="invite-password" aria-label="Show password" aria-pressed="false" data-password-toggle>Show</button>
+            </span>
           </label>
           <label>Confirm password
-            <input id="invite-password-confirm" type="password" minlength="8" autocomplete="new-password" required>
+            <span class="password-control">
+              <input id="invite-password-confirm" type="password" minlength="8" autocomplete="new-password" required>
+              <button class="password-toggle" type="button" aria-controls="invite-password-confirm" aria-label="Show password" aria-pressed="false" data-password-toggle>Show</button>
+            </span>
           </label>
           <button class="button" type="submit">Set password and continue</button>
           <p class="admin-status" id="invite-status" role="status" aria-live="polite"></p>
@@ -36,6 +42,7 @@
     </div>
   </main>
   <script src="assets/js/shared/supabase.js"></script>
+  <script src="assets/js/shared/password-visibility.js"></script>
   <script src="assets/js/admin/agent-invite.js"></script>
 </body>
 </html>

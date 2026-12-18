@@ -90,7 +90,12 @@
           <form class="admin-form" id="agent-profile-form">
             <label>Display name <input id="agent-profile-name" maxlength="120" autocomplete="name"></label>
             <label>Phone <input id="agent-profile-phone" maxlength="32" autocomplete="tel"></label>
-            <label>New password (leave blank to keep current) <input id="agent-profile-password" type="password" minlength="8" autocomplete="new-password"></label>
+            <label>New password (leave blank to keep current)
+              <span class="password-control">
+                <input id="agent-profile-password" type="password" minlength="8" autocomplete="new-password">
+                <button class="password-toggle" type="button" aria-controls="agent-profile-password" aria-label="Show password" aria-pressed="false" data-password-toggle>Show</button>
+              </span>
+            </label>
             <button class="button" type="submit">Save profile</button>
             <p class="admin-status" id="agent-profile-status" role="status" aria-live="polite"></p>
           </form>
@@ -107,6 +112,7 @@
   </footer>
   <script src="assets/js/shared/site.js"></script>
   <script src="assets/js/shared/supabase.js"></script>
+  <script src="assets/js/shared/password-visibility.js"></script>
   <script src="assets/js/admin/agent.js"></script>
 </body>
 </html>

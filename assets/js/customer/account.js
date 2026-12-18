@@ -12,11 +12,20 @@
   const profileName = document.querySelector('#customer-name-input');
   const profilePhone = document.querySelector('#customer-phone-input');
   const profileStatus = document.querySelector('#customer-profile-status');
+  const profileToggle = document.querySelector('#profile-toggle');
+  const profilePanel = document.querySelector('#customer-profile-panel');
   let session = null;
 
   function setStatus(element, message, isError = false) {
     element.textContent = message;
     element.dataset.error = String(isError);
+  }
+
+  function getRestoreErrorMessage(error) {
+    if (/invalid jwt|token is malformed|invalid number of segments/i.test(error.message)) {
+      return 'Your sign-in session is invalid or has expired. Please sign in again.';
+    }
+    return `Please sign in again: ${error.message}`;
   }
 
   function setAuthenticatedView(isAuthenticated) {
@@ -116,6 +125,12 @@
     }
   });
 
+  profileToggle.addEventListener('click', () => {
+    const isExpanded = profileToggle.getAttribute('aria-expanded') === 'true';
+    profileToggle.setAttribute('aria-expanded', String(!isExpanded));
+    profilePanel.classList.toggle('hidden', isExpanded);
+  });
+
   document.querySelector('#sign-out').addEventListener('click', () => {
     session = null;
     sessionStorage.removeItem(tokenKey);
@@ -146,7 +161,7 @@
       session = null;
       sessionStorage.removeItem(tokenKey);
       setAuthenticatedView(false);
-      setStatus(authStatus, `Please sign in again: ${error.message}`, true);
+      setStatus(authStatus, getRestoreErrorMessage(error), true);
     }
   }
 

@@ -31,10 +31,10 @@ The customer account is a distinct feature segment. Its page remains
   in Supabase Auth user metadata.
 - Customer dashboard and session restoration: `account.html` and
   `assets/js/customer/account.js`
-- Existing customers can update their name and phone number in the dashboard
-  profile form.
-- Browse all published products and choose one for an enquiry:
-  `assets/js/listings/supabase-listings.js`
+- Existing customers can open the Profile button on the dashboard to update
+  their name and phone number.
+- Browse published listings in their matching service category:
+  category pages and `assets/js/listings/supabase-listings.js`
 - Browse service categories: category cards in `account.html`, styled by
   `assets/css/account.css`
 - Submit enquiries and bookings: the request form in `account.html` and

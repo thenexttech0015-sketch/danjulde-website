@@ -24,10 +24,10 @@
       <section class="account-panel" id="auth-panel">
         <p class="eyebrow">Customer account</p>
         <h1>Sign in to view your account</h1>
-        <p>Sign in to browse published products, contact us about listings, and track your requests.</p>
+        <p>Sign in to explore service categories, contact us about listings, and track your requests.</p>
         <p class="account-status" id="auth-status" role="status" aria-live="polite"></p>
         <div class="account-actions">
-          <a class="button" href="login.html">Customer sign in</a>
+          <a class="button" href="login.html">Login</a>
           <a class="button button-outline" href="signup.html">Create an account</a>
         </div>
       </section>
@@ -38,21 +38,24 @@
             <p class="eyebrow">Customer dashboard</p>
             <h1>Welcome, <span id="customer-name">Customer</span></h1>
           </div>
+          <button class="button button-outline" id="profile-toggle" type="button" aria-expanded="false" aria-controls="customer-profile-panel">Profile</button>
           <button class="button button-outline" id="sign-out" type="button">Sign out</button>
         </div>
         <p id="customer-email"></p>
-        <form class="customer-profile-form" id="customer-profile-form">
-          <label for="customer-name-input">Your name</label>
-          <div class="customer-profile-actions">
-            <input id="customer-name-input" type="text" autocomplete="name" maxlength="160" required>
-          </div>
-          <label for="customer-phone-input">Phone number</label>
-          <div class="customer-profile-actions">
-            <input id="customer-phone-input" type="tel" autocomplete="tel" inputmode="tel" maxlength="32" required>
-            <button class="button button-outline" type="submit">Save profile</button>
-          </div>
-          <p class="account-status" id="customer-profile-status" role="status" aria-live="polite"></p>
-        </form>
+        <div class="customer-profile-panel hidden" id="customer-profile-panel">
+          <form class="customer-profile-form" id="customer-profile-form">
+            <label for="customer-name-input">Your name</label>
+            <div class="customer-profile-actions">
+              <input id="customer-name-input" type="text" autocomplete="name" maxlength="160" required>
+            </div>
+            <label for="customer-phone-input">Phone number</label>
+            <div class="customer-profile-actions">
+              <input id="customer-phone-input" type="tel" autocomplete="tel" inputmode="tel" maxlength="32" required>
+              <button class="button button-outline" type="submit">Save profile</button>
+            </div>
+            <p class="account-status" id="customer-profile-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
         <section class="customer-products" aria-labelledby="customer-categories-title">
           <h2 id="customer-categories-title">Explore our categories</h2>
           <p>Choose a category to explore services and listings across Danjulde.</p>
@@ -82,12 +85,6 @@
               <span><strong>Commercial Shops</strong><small>Retail and business spaces</small></span>
             </a>
           </div>
-        </section>
-        <section class="customer-products" aria-labelledby="customer-products-title">
-          <h2 id="customer-products-title">Published products</h2>
-          <p>Browse current listings and contact us about a product you are interested in.</p>
-          <p class="account-status" id="customer-products-status" role="status" aria-live="polite">Loading published products…</p>
-          <div class="listing-grid customer-products-grid" id="all-products-grid"></div>
         </section>
       </section>
 

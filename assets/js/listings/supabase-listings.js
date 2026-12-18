@@ -16,18 +16,7 @@ async function loadSupabaseListings() {
     const listings = await response.json();
     if (!Array.isArray(listings)) throw new Error('Supabase returned an invalid listings response.');
 
-    const catalog = document.querySelector('#all-products-grid');
-    const catalogStatus = document.querySelector('#all-products-status');
-    const customerCatalogStatus = document.querySelector('#customer-products-status');
     const requestListing = document.querySelector('#request-listing');
-    if (catalog) {
-      catalog.replaceChildren(...listings.map(createServiceCard));
-    }
-    const productCountMessage = listings.length
-      ? `${listings.length} published product${listings.length === 1 ? '' : 's'} available.`
-      : 'There are no published products yet. Please check back soon.';
-    if (catalogStatus) catalogStatus.textContent = productCountMessage;
-    if (customerCatalogStatus) customerCatalogStatus.textContent = productCountMessage;
     if (requestListing) {
       requestListing.replaceChildren(new Option('General enquiry', ''));
       for (const listing of listings) {
@@ -37,10 +26,8 @@ async function loadSupabaseListings() {
         ));
       }
     }
-    if (!listings.length) return;
-
     renderPropertyListings(listings.filter((listing) => {
-      return ['real-estate', 'property', 'residential', 'commercial'].includes(normalizeCategory(listing.category));
+      return ['real-estate', 'property', 'residential'].includes(normalizeCategory(listing.category));
     }));
 
     renderStayListings(listings.filter((listing) => {
@@ -52,8 +39,15 @@ async function loadSupabaseListings() {
         pageCategories.includes(normalizeCategory(listing.category))
       );
       const grid = document.querySelector('.listing-grid');
-      if (grid && categoryListings.length) {
-        grid.replaceChildren(...categoryListings.slice(0, 12).map(createServiceCard));
+      if (grid) {
+        if (categoryListings.length) {
+          grid.replaceChildren(...categoryListings.slice(0, 12).map(createServiceCard));
+        } else {
+          const emptyState = document.createElement('p');
+          emptyState.className = 'listing-empty-state';
+          emptyState.textContent = 'There are no listings in this category yet.';
+          grid.replaceChildren(emptyState);
+        }
       }
     }
     if (typeof window.syncMatchingListingCards === 'function') {
@@ -61,11 +55,6 @@ async function loadSupabaseListings() {
     }
   } catch (error) {
     console.warn('Supabase listings unavailable:', error.message);
-    const catalogStatus = document.querySelector('#all-products-status');
-    const customerCatalogStatus = document.querySelector('#customer-products-status');
-    const errorMessage = 'Products could not be loaded right now. Please try again later.';
-    if (catalogStatus) catalogStatus.textContent = errorMessage;
-    if (customerCatalogStatus) customerCatalogStatus.textContent = errorMessage;
   }
 }
 
@@ -174,10 +163,11 @@ function createPropertyCard(listing) {
 }
 
 function renderPropertyListings(listings) {
-  if (!listings.length) return;
   const grid = document.querySelector('.property-grid');
   if (!grid) return;
-  grid.replaceChildren(...listings.slice(0, 6).map(createPropertyCard));
+  if (listings.length) {
+    grid.replaceChildren(...listings.slice(0, 6).map(createPropertyCard));
+  }
 }
 
 function createStayCard(listing) {
@@ -227,10 +217,11 @@ function createStayCard(listing) {
 }
 
 function renderStayListings(listings) {
-  if (!listings.length) return;
   const grid = document.querySelector('.stay-grid');
   if (!grid) return;
-  grid.replaceChildren(...listings.slice(0, 6).map(createStayCard));
+  if (listings.length) {
+    grid.replaceChildren(...listings.slice(0, 6).map(createStayCard));
+  }
 }
 
 loadSupabaseListings();

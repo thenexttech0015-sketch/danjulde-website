@@ -41,9 +41,18 @@
           <h2>Overview</h2>
           <p>Quick summary of published listings and customer requests.</p>
           <div class="dashboard-cards" aria-live="polite">
-            <article class="dashboard-card"><span>Published listings</span><strong id="overview-listings">—</strong></article>
-            <article class="dashboard-card"><span>Total enquiries</span><strong id="overview-enquiries">—</strong></article>
-            <article class="dashboard-card"><span>Open enquiries</span><strong id="overview-open">—</strong></article>
+            <article class="dashboard-card">
+              <span>Published listings</span><strong id="overview-listings">—</strong>
+              <div class="dashboard-card-status"><progress id="overview-listings-bar" max="1" value="0" aria-label="Published listings progress"></progress><small id="overview-listings-label">Loading listing status…</small></div>
+            </article>
+            <article class="dashboard-card">
+              <span>Total enquiries</span><strong id="overview-enquiries">—</strong>
+              <div class="dashboard-card-status"><progress id="overview-enquiries-bar" max="1" value="0" aria-label="Resolved enquiries progress"></progress><small id="overview-enquiries-label">Loading enquiry status…</small></div>
+            </article>
+            <article class="dashboard-card">
+              <span>Open enquiries</span><strong id="overview-open">—</strong>
+              <div class="dashboard-card-status"><progress id="overview-open-bar" max="1" value="0" aria-label="Open enquiries progress"></progress><small id="overview-open-label">Loading open enquiries…</small></div>
+            </article>
           </div>
           <p class="admin-status" id="overview-status" role="status" aria-live="polite"></p>
         </section>
@@ -52,14 +61,15 @@
           <h2>Manage shared cards</h2>
           <p>Saving a shared record updates every published card with its matching title key across the website.</p>
         <form class="admin-form" id="listing-form">
-          <label>Choose a shared title
-            <select id="listing-select">
-              <option value="">Loading cards…</option>
-            </select>
-          </label>
-          <label>Matching title key
-            <input id="match-title" required>
-          </label>
+          <details class="existing-card-picker">
+            <summary>Edit an existing shared card</summary>
+            <label>Existing card
+              <select id="listing-select">
+                <option value="">Loading cards…</option>
+              </select>
+            </label>
+          </details>
+          <input id="match-title" type="hidden">
           <label>Displayed card title
             <input id="listing-title" required>
           </label>
@@ -102,6 +112,7 @@
         <p class="admin-note">The matching title key stays fixed for existing cards so renaming the displayed title will not break their connection. New shared cards need an exact matching title key used by the page cards.</p>
         <div class="proposal-history-section" id="admin-listing-management">
           <h2>Manage listing visibility and status</h2>
+          <p>Changes stay on this page until you click <strong>Save changes</strong>. Save applies all three listing settings together.</p>
           <p class="admin-status" id="listing-management-status" role="status" aria-live="polite"></p>
           <div class="dashboard-table-wrap">
             <table class="dashboard-table">

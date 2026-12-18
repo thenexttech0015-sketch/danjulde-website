@@ -4,6 +4,23 @@ main { min-height: calc(100vh - 130px); }
 .account-panel h1, .account-panel h2 { margin: 0 0 12px; color: var(--forest-dark); font: 500 34px/1.15 var(--serif); }
 .account-panel h2 { font-size: 26px; }
 .account-panel > p { color: var(--muted); }
+.customer-login-card { position: relative; max-width: 520px; margin: 30px auto; overflow: hidden; border: 1px solid #dce5ef; border-radius: 12px; padding: 38px; box-shadow: 0 14px 38px rgba(11,47,99,.09); transition: transform .25s ease, box-shadow .25s ease; }
+.customer-login-card::before { position: absolute; inset: 0 0 auto; height: 5px; background: linear-gradient(90deg, var(--forest), var(--lime)); content: ""; }
+.customer-login-card:hover { transform: translateY(-3px); box-shadow: 0 20px 46px rgba(11,47,99,.14); }
+.customer-login-card .eyebrow { margin-bottom: 8px; }
+.customer-login-card h1 { font-size: 38px; }
+.customer-login-card .account-form { gap: 16px; }
+.customer-login-card .account-form input { border-radius: 6px; transition: border-color .2s ease, box-shadow .2s ease; }
+.customer-login-card .account-form input:focus { border-color: var(--forest); outline: 0; box-shadow: 0 0 0 3px rgba(23,79,156,.14); }
+.customer-login-card .account-form button[type="submit"] { width: 100%; border-radius: 6px; box-shadow: 0 7px 16px rgba(11,47,99,.16); transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+.customer-login-card .account-form button[type="submit"]:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(11,47,99,.22); }
+.customer-login-card .account-form button[type="submit"]:focus-visible,
+.staff-login-link a:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+.staff-login-link { display: flex; justify-content: flex-end; margin: 22px 0 0; }
+.staff-login-link a { min-height: 40px; gap: 10px; border-color: #dce5ef; border-radius: 6px; padding-inline: 15px; font-size: 12px; transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease; }
+.staff-login-link a span { transition: transform .2s ease; }
+.staff-login-link a:hover { transform: translateY(-2px); border-color: var(--forest); }
+.staff-login-link a:hover span { transform: translateX(3px); }
 .customer-profile-form { max-width: 520px; margin-top: 16px; }
 .customer-profile-form label { display: block; margin-bottom: 6px; color: var(--ink); font-size: 12px; font-weight: 700; }
 .customer-profile-actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -20,12 +37,6 @@ main { min-height: calc(100vh - 130px); }
 .customer-category-card strong { font: 700 18px/1.2 var(--sans); }
 .customer-category-card small { color: rgba(255,255,255,.86); font-size: 12px; }
 .customer-category-card:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
-.customer-products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 16px; }
-.customer-products-grid .listing-card { min-width: 0; }
-.customer-products-grid .listing-card img { height: 190px; }
-.customer-products-grid .listing-copy { padding: 14px; }
-.customer-products-grid .listing-copy h3 { font-size: 18px; }
-.customer-products-grid .listing-whatsapp { margin-top: 12px; }
 .account-form { display: grid; gap: 14px; margin-top: 20px; }
 .account-form label { display: grid; gap: 6px; font-size: 12px; font-weight: 700; }
 .account-form input, .account-form select, .account-form textarea { width: 100%; min-height: 43px; border: 1px solid #cbd8e8; border-radius: 3px; padding: 10px 11px; background: white; color: var(--ink); font: 14px var(--sans); }
@@ -56,6 +67,7 @@ main { min-height: calc(100vh - 130px); }
 .request-card small { color: var(--muted); font-size: 11px; }
 .hidden { display: none; }
 @media (max-width: 700px) { .customer-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .customer-category-grid, .customer-products-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .customer-category-grid { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .enquiry-heading { padding: 24px 22px 18px; } .enquiry-form { grid-template-columns: 1fr; padding: 22px; } .enquiry-details, .enquiry-submit, .enquiry-form .account-status { grid-column: 1; } }
-@media (max-width: 500px) { .account-panel { padding: 20px; } }
+@media (max-width: 500px) { .account-panel { padding: 20px; } .customer-login-card { margin: 18px auto; border-radius: 9px; } }
+@media (prefers-reduced-motion: reduce) { .customer-login-card, .customer-login-card .account-form input, .customer-login-card .account-form button[type="submit"], .staff-login-link a, .staff-login-link a span { transition: none; } .customer-login-card:hover, .customer-login-card .account-form button[type="submit"]:hover, .staff-login-link a:hover { transform: none; } }
