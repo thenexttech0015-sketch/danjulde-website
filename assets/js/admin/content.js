@@ -32,7 +32,6 @@
       const row = document.createElement('tr');
       const cell = document.createElement('td');
       cell.className = 'dashboard-empty';
-      cell.colSpan = 4;
       cell.textContent = 'No blog posts yet.';
       row.append(cell);
       postsBody.append(row);
@@ -40,13 +39,44 @@
     }
     for (const post of posts) {
       const row = document.createElement('tr');
-      const title = document.createElement('td');
+      const cell = document.createElement('td');
+      cell.className = 'dashboard-inventory-cell';
+      const item = document.createElement('details');
+      item.className = 'dashboard-inventory-item';
+      const summary = document.createElement('summary');
+      const summaryInfo = document.createElement('span');
+      summaryInfo.className = 'dashboard-inventory-summary-info';
+      const title = document.createElement('strong');
       title.textContent = post.title;
-      const status = document.createElement('td');
-      status.textContent = post.status;
-      const updated = document.createElement('td');
-      updated.textContent = new Date(post.updated_at).toLocaleString();
-      const actions = document.createElement('td');
+      const subtitle = document.createElement('span');
+      subtitle.className = 'dashboard-inventory-subtitle';
+      subtitle.textContent = `Updated ${new Date(post.updated_at).toLocaleString()}`;
+      summaryInfo.append(title, subtitle);
+      const badge = document.createElement('span');
+      badge.className = `listing-status-badge listing-status-status listing-value-${post.status === 'published' ? 'published' : 'pending-review'}`;
+      badge.textContent = post.status === 'published' ? 'Published' : 'Draft';
+      const badges = document.createElement('span');
+      badges.className = 'dashboard-inventory-summary-badges';
+      badges.append(badge);
+      summary.append(summaryInfo, badges);
+      const content = document.createElement('div');
+      content.className = 'dashboard-inventory-content';
+      const postStatus = document.createElement('div');
+      postStatus.className = 'dashboard-inventory-detail';
+      const statusLabel = document.createElement('strong');
+      statusLabel.textContent = 'Publication status';
+      const statusValue = document.createElement('span');
+      statusValue.textContent = post.status === 'published' ? 'Published' : 'Draft';
+      postStatus.append(statusLabel, statusValue);
+      const postUpdated = document.createElement('div');
+      postUpdated.className = 'dashboard-inventory-detail';
+      const updatedLabel = document.createElement('strong');
+      updatedLabel.textContent = 'Last updated';
+      const updatedValue = document.createElement('span');
+      updatedValue.textContent = new Date(post.updated_at).toLocaleString();
+      postUpdated.append(updatedLabel, updatedValue);
+      const actions = document.createElement('div');
+      actions.className = 'dashboard-inventory-review-actions';
       const edit = document.createElement('button');
       edit.type = 'button';
       edit.className = 'button button-outline proposal-action';
@@ -58,7 +88,10 @@
       remove.textContent = 'Delete';
       remove.addEventListener('click', () => deletePost(post, remove));
       actions.append(edit, remove);
-      row.append(title, status, updated, actions);
+      content.append(postStatus, postUpdated, actions);
+      item.append(summary, content);
+      cell.append(item);
+      row.append(cell);
       postsBody.append(row);
     }
   }

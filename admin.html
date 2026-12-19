@@ -20,6 +20,25 @@
   </header>
   <main class="content-section">
     <div class="admin-wrap wrap">
+      <div class="listing-save-toast" id="listing-save-toast" role="status" aria-live="polite" aria-hidden="true">
+        <span class="listing-save-toast-icon" aria-hidden="true">✓</span>
+        <div>
+          <strong id="listing-save-toast-title">Card saved</strong>
+          <p>Matching cards have been updated successfully.</p>
+        </div>
+        <button type="button" class="listing-save-toast-close" aria-label="Dismiss confirmation">×</button>
+      </div>
+      <dialog class="enquiry-status-dialog" id="enquiry-status-dialog" aria-labelledby="enquiry-status-dialog-title">
+        <div class="enquiry-status-dialog-content">
+          <span class="enquiry-status-dialog-icon" aria-hidden="true">?</span>
+          <h2 id="enquiry-status-dialog-title">Confirm status change</h2>
+          <p id="enquiry-status-confirmation"></p>
+          <div class="enquiry-status-dialog-actions">
+            <button type="button" class="button button-outline" id="enquiry-status-cancel">Cancel</button>
+            <button type="button" class="button" id="enquiry-status-confirm">Confirm change</button>
+          </div>
+        </div>
+      </dialog>
       <section class="admin-panel hidden" id="editor-panel">
         <div class="dashboard-head">
           <div>
@@ -57,10 +76,15 @@
           <p class="admin-status" id="overview-status" role="status" aria-live="polite"></p>
         </section>
         <section class="dashboard-section hidden" data-dashboard-panel="listings">
-          <p class="eyebrow">Listings</p>
-          <h2>Manage shared cards</h2>
-          <p>Saving a shared record updates every published card with its matching title key across the website.</p>
-        <form class="admin-form" id="listing-form">
+        <div class="shared-card-editor-card">
+          <div class="shared-card-editor-heading">
+            <div>
+              <p class="eyebrow">Card content</p>
+              <h2>Manage shared cards</h2>
+              <p>Create a new card or update an existing shared card. Changes apply to matching cards across the website.</p>
+            </div>
+          </div>
+          <form class="admin-form" id="listing-form">
           <details class="existing-card-picker">
             <summary>Edit an existing shared card</summary>
             <label>Existing card
@@ -86,7 +110,7 @@
               <option value="tours">Tours</option>
             </select>
           </label>
-          <label>Description
+          <label class="listing-description-label">Description
             <textarea id="listing-description"></textarea>
           </label>
           <label>Location or product details
@@ -108,68 +132,91 @@
             <button class="button" type="submit">Save matching cards</button>
           </div>
             <p class="admin-status" id="editor-status" role="status" aria-live="polite"></p>
-        </form>
-        <p class="admin-note">The matching title key stays fixed for existing cards so renaming the displayed title will not break their connection. New shared cards need an exact matching title key used by the page cards.</p>
-        <div class="proposal-history-section" id="admin-listing-management">
-          <h2>Manage listing visibility and status</h2>
-          <p>Changes stay on this page until you click <strong>Save changes</strong>. Save applies all three listing settings together.</p>
+          </form>
+          <p class="admin-note">Existing cards stay connected when you update their displayed title. New cards use the displayed title as their matching key.</p>
+        </div>
+        <div class="proposal-history-section listing-management-card" id="admin-listing-management">
+          <div class="listing-management-heading">
+            <p class="eyebrow">Publishing &amp; availability</p>
+            <h2>Listing visibility and status</h2>
+            <p>Expand a listing to review or update its publishing, featured, and availability settings.</p>
+          </div>
+          <p class="listing-management-guidance">Edits remain pending until you select <strong>Save changes</strong>. All changed settings for that listing are saved together.</p>
           <p class="admin-status" id="listing-management-status" role="status" aria-live="polite"></p>
           <div class="dashboard-table-wrap">
             <table class="dashboard-table">
-              <thead><tr><th>Listing</th><th>Category</th><th>Owner</th><th>Visibility</th><th>Featured</th><th>Availability</th><th>Actions</th></tr></thead>
-              <tbody id="listing-management-body"><tr><td class="dashboard-empty" colspan="7">Sign in to load listings.</td></tr></tbody>
+            <thead><tr><th>Listing inventory</th></tr></thead>
+            <tbody id="listing-management-body"><tr><td class="dashboard-empty">Sign in to load listings.</td></tr></tbody>
             </table>
           </div>
         </div>
-        <div class="proposal-history-section" id="admin-agent-review">
-          <h2>Agent listing edits pending review</h2>
+        <div class="proposal-history-section dashboard-content-card agent-listing-review-card" id="admin-agent-review">
+          <div class="dashboard-content-heading">
+            <p class="eyebrow">Agent submissions</p>
+            <h2>Agent listing edits pending review</h2>
+            <p>Expand a submission to review its details and approve or reject the requested changes.</p>
+          </div>
           <p class="admin-status" id="agent-listing-review-status" role="status" aria-live="polite"></p>
           <div class="dashboard-table-wrap">
             <table class="dashboard-table">
-              <thead><tr><th>Listing</th><th>Category</th><th>Agent</th><th>Value</th><th>Details</th><th>Status</th><th>Review</th></tr></thead>
-              <tbody id="agent-listing-review-body"><tr><td class="dashboard-empty" colspan="7">Sign in to load pending edits.</td></tr></tbody>
+              <thead><tr><th>Pending listing edits</th></tr></thead>
+              <tbody id="agent-listing-review-body"><tr><td class="dashboard-empty">Sign in to load pending edits.</td></tr></tbody>
             </table>
           </div>
         </div>
         </section>
         <section class="dashboard-section hidden" data-dashboard-panel="enquiries">
-          <p class="eyebrow">Customer requests</p>
-          <h2>Manage enquiries</h2>
-          <p>Review incoming customer requests and update their progress. Customers can only access their own requests.</p>
+          <div class="dashboard-content-card">
+          <div class="dashboard-content-heading">
+            <p class="eyebrow">Customer requests</p>
+            <h2>Manage enquiries</h2>
+            <p>Review incoming customer requests and update their progress. Customers can only access their own requests.</p>
+          </div>
           <p class="admin-status" id="enquiries-status" role="status" aria-live="polite"></p>
           <div class="dashboard-table-wrap">
             <table class="dashboard-table">
-              <thead><tr><th>Request</th><th>Service</th><th>Customer contact</th><th>Details</th><th>Received</th><th>Status</th></tr></thead>
-              <tbody id="enquiries-body"><tr><td class="dashboard-empty" colspan="6">Sign in to load enquiries.</td></tr></tbody>
+              <thead><tr><th>Enquiry inbox</th></tr></thead>
+              <tbody id="enquiries-body"><tr><td class="dashboard-empty">Sign in to load enquiries.</td></tr></tbody>
             </table>
+          </div>
           </div>
         </section>
         <section class="dashboard-section hidden" data-dashboard-panel="proposals">
-          <p class="eyebrow">Agent submissions</p>
-          <h2>Review leasing proposals</h2>
-          <p>Approving a proposal publishes the property as a real-estate listing. Rejected and approved proposals are locked against further review.</p>
+          <div class="dashboard-content-card">
+          <div class="dashboard-content-heading">
+            <p class="eyebrow">Agent submissions</p>
+            <h2>Review leasing proposals</h2>
+            <p>Approving a proposal publishes the property as a real-estate listing. Rejected and approved proposals are locked against further review.</p>
+          </div>
           <p class="admin-status" id="proposals-status" role="status" aria-live="polite"></p>
           <div class="dashboard-table-wrap">
             <table class="dashboard-table">
-              <thead><tr><th>Property</th><th>Category</th><th>Agent email</th><th>Agent phone</th><th>Location</th><th>Property value</th><th>Details</th><th>Submitted</th><th>Status</th><th>Review</th></tr></thead>
-              <tbody id="proposals-body"><tr><td class="dashboard-empty" colspan="10">Sign in to load proposals.</td></tr></tbody>
+              <thead><tr><th>Proposal inbox</th></tr></thead>
+              <tbody id="proposals-body"><tr><td class="dashboard-empty">Sign in to load proposals.</td></tr></tbody>
             </table>
           </div>
-          <div class="proposal-history-section">
-            <h2>Reviewed proposal history</h2>
+          </div>
+          <div class="dashboard-content-card dashboard-history-card">
+            <div class="dashboard-content-heading">
+              <p class="eyebrow">Completed reviews</p>
+              <h2>Reviewed proposal history</h2>
+            </div>
             <p class="admin-status" id="proposal-history-status" role="status" aria-live="polite"></p>
             <div class="dashboard-table-wrap">
               <table class="dashboard-table">
-                <thead><tr><th>Property</th><th>Agent email</th><th>Decision</th><th>Reviewed by</th><th>Review note</th><th>Reviewed</th><th>Published listing</th></tr></thead>
-                <tbody id="proposal-history-body"><tr><td class="dashboard-empty" colspan="7">Sign in to load review history.</td></tr></tbody>
+                <thead><tr><th>Review history</th></tr></thead>
+                <tbody id="proposal-history-body"><tr><td class="dashboard-empty">Sign in to load review history.</td></tr></tbody>
               </table>
             </div>
           </div>
         </section>
         <section class="dashboard-section hidden" data-dashboard-panel="users">
-          <div class="admin-note" id="role-manager">
-            <h2>Manage user roles</h2>
-            <p>Assign a role to an existing Supabase Auth account by email. Customers can sign up from the customer account page; Agents can submit leasing proposals for Admin review.</p>
+          <div class="role-management-card" id="role-manager">
+            <div class="role-management-heading dashboard-content-heading">
+              <p class="eyebrow">Access management</p>
+              <h2>Users &amp; roles</h2>
+              <p>Update an existing account's access, invite a new Agent, and manage Agent access from one place.</p>
+            </div>
             <form class="admin-form" id="role-form">
               <label>User email <input id="role-email" type="email" autocomplete="off" required></label>
               <label>Role
@@ -186,29 +233,35 @@
               </div>
               <p class="admin-status" id="role-status" role="status" aria-live="polite"></p>
             </form>
-          </div>
-          <div class="admin-note">
-              <h2>Invite an Agent</h2>
-              <p>Send a secure sign-up invitation. The Agent role is assigned automatically; no temporary password is stored in this dashboard.</p>
+            <div class="role-management-subsection">
+              <h3>Invite an Agent</h3>
+              <p>Send a secure sign-up invitation. Agent access is assigned automatically; no temporary password is stored here.</p>
               <form class="admin-form" id="agent-invite-form">
                 <label>Agent email <input id="agent-invite-email" type="email" autocomplete="email" required></label>
-                <button class="button" type="submit">Send invitation</button>
+                <button class="button" type="submit">Send Agent invitation</button>
                 <p class="admin-status" id="agent-invite-status" role="status" aria-live="polite"></p>
               </form>
-              <h2>Agent account lifecycle</h2>
-              <p>Use “Deactivate account access” above to block an Agent and disable their Agent workspace access.</p>
+            </div>
+            <div class="role-management-subsection">
+              <h3>Agent access</h3>
+              <p>Reactivate or deactivate an Agent account. Deactivated accounts cannot access the Agent workspace.</p>
               <p class="admin-status" id="agent-accounts-status" role="status" aria-live="polite"></p>
               <div class="dashboard-table-wrap">
                 <table class="dashboard-table">
-                  <thead><tr><th>Agent email</th><th>Access</th><th>Action</th></tr></thead>
-                  <tbody id="agent-accounts-body"><tr><td class="dashboard-empty" colspan="3">Loading Agent accounts…</td></tr></tbody>
+                  <thead><tr><th>Agent accounts</th></tr></thead>
+                  <tbody id="agent-accounts-body"><tr><td class="dashboard-empty">Loading Agent accounts…</td></tr></tbody>
                 </table>
               </div>
+            </div>
           </div>
         </section>
         <section class="dashboard-section hidden" data-dashboard-panel="content">
+          <div class="dashboard-content-card">
+          <div class="dashboard-content-heading">
           <p class="eyebrow">Company content</p>
           <h2>Blog posts</h2>
+          <p>Create, publish, and maintain the stories shown on the website.</p>
+          </div>
           <form class="admin-form" id="blog-form">
               <input id="blog-id" type="hidden">
               <label>Post title <input id="blog-title" maxlength="180" required></label>
@@ -224,11 +277,17 @@
           </form>
           <div class="dashboard-table-wrap">
               <table class="dashboard-table">
-                <thead><tr><th>Title</th><th>Status</th><th>Updated</th><th>Actions</th></tr></thead>
+                <thead><tr><th>Published content</th></tr></thead>
                 <tbody id="blog-body-list"></tbody>
               </table>
           </div>
-          <h2 class="proposal-history-section">Site settings</h2>
+          </div>
+          <div class="dashboard-content-card dashboard-history-card">
+          <div class="dashboard-content-heading">
+            <p class="eyebrow">Website configuration</p>
+            <h2>Site settings</h2>
+            <p>Update the company details displayed across public pages.</p>
+          </div>
           <form class="admin-form" id="site-settings-form">
               <label>Company name <input id="setting-company-name" maxlength="160" required></label>
               <label>Office contact phone <input id="setting-contact-phone" maxlength="32"></label>
@@ -237,6 +296,7 @@
               <button class="button" type="submit">Save site settings</button>
               <p class="admin-status" id="settings-status" role="status" aria-live="polite"></p>
           </form>
+          </div>
         </section>
       </section>
     </div>

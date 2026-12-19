@@ -12,22 +12,12 @@
     return cell;
   }
 
-  function appendPendingStatus(row) {
-    const cell = document.createElement('td');
-    const badge = document.createElement('span');
-    badge.className = 'review-status review-status-pending';
-    badge.textContent = 'Pending review';
-    cell.append(badge);
-    row.append(cell);
-  }
-
   function render(proposals) {
     body.replaceChildren();
     if (proposals.length === 0) {
       const row = document.createElement('tr');
       const cell = document.createElement('td');
       cell.className = 'dashboard-empty';
-      cell.colSpan = 10;
       cell.textContent = 'There are no leasing proposals to review.';
       row.append(cell);
       body.append(row);
@@ -36,16 +26,54 @@
 
     for (const proposal of proposals) {
       const row = document.createElement('tr');
-      appendCell(row, proposal.title);
-      appendCell(row, proposal.category.replaceAll('-', ' '));
-      appendCell(row, proposal.agent_email || 'Email unavailable');
-      appendCell(row, proposal.contact_phone || '—');
-      appendCell(row, proposal.location);
-      appendCell(row, proposal.property_value);
-      appendCell(row, proposal.description);
-      appendCell(row, new Date(proposal.created_at).toLocaleString());
-      appendPendingStatus(row);
-      const actionCell = document.createElement('td');
+      const cell = document.createElement('td');
+      cell.className = 'dashboard-inventory-cell';
+      const item = document.createElement('details');
+      item.className = 'dashboard-inventory-item';
+      const summary = document.createElement('summary');
+      const summaryInfo = document.createElement('span');
+      summaryInfo.className = 'dashboard-inventory-summary-info';
+      const title = document.createElement('strong');
+      title.textContent = proposal.title;
+      const category = document.createElement('span');
+      category.className = 'dashboard-inventory-subtitle';
+      category.textContent = proposal.category.replaceAll('-', ' ');
+      summaryInfo.append(title, category);
+      const badge = document.createElement('span');
+      badge.className = 'review-status review-status-pending';
+      badge.textContent = 'Pending review';
+      const summaryBadges = document.createElement('span');
+      summaryBadges.className = 'dashboard-inventory-summary-badges';
+      summaryBadges.append(badge);
+      summary.append(summaryInfo, summaryBadges);
+
+      const content = document.createElement('div');
+      content.className = 'dashboard-inventory-content';
+      const addDetail = (labelText, value) => {
+        const detail = document.createElement('div');
+        detail.className = 'dashboard-inventory-detail';
+        const label = document.createElement('strong');
+        label.textContent = labelText;
+        const text = document.createElement('span');
+        text.textContent = value || '—';
+        detail.append(label, text);
+        content.append(detail);
+      };
+      addDetail('Agent email', proposal.agent_email || 'Email unavailable');
+      addDetail('Agent phone', proposal.contact_phone || '—');
+      addDetail('Location', proposal.location);
+      addDetail('Property value', proposal.property_value);
+      addDetail('Submitted', new Date(proposal.created_at).toLocaleString());
+      const requestDetails = document.createElement('div');
+      requestDetails.className = 'dashboard-inventory-detail dashboard-inventory-request-text';
+      const requestLabel = document.createElement('strong');
+      requestLabel.textContent = 'Proposal details';
+      const requestText = document.createElement('p');
+      requestText.textContent = proposal.description || 'No proposal details were provided.';
+      requestDetails.append(requestLabel, requestText);
+      content.append(requestDetails);
+      const actionCell = document.createElement('div');
+      actionCell.className = 'dashboard-inventory-review-actions';
       const note = document.createElement('input');
       note.type = 'text';
       note.maxLength = 500;
@@ -62,7 +90,10 @@
       approve.addEventListener('click', () => review(proposal, 'approve', note, approve, reject));
       reject.addEventListener('click', () => review(proposal, 'reject', note, approve, reject));
       actionCell.append(note, approve, reject);
-      row.append(actionCell);
+      content.append(actionCell);
+      item.append(summary, content);
+      cell.append(item);
+      row.append(cell);
       body.append(row);
     }
   }
@@ -73,7 +104,6 @@
       const row = document.createElement('tr');
       const cell = document.createElement('td');
       cell.className = 'dashboard-empty';
-      cell.colSpan = 7;
       cell.textContent = 'There are no reviewed leasing proposals yet.';
       row.append(cell);
       historyBody.append(row);
@@ -82,15 +112,46 @@
 
     for (const proposal of proposals) {
       const row = document.createElement('tr');
-      appendCell(row, proposal.title);
-      appendCell(row, proposal.agent_email || 'Email unavailable');
-      appendCell(row, proposal.status === 'approved' ? 'Approved' : 'Rejected');
-      appendCell(row, proposal.reviewed_by_email || 'Admin not recorded');
-      appendCell(row, proposal.admin_note || '—');
-      appendCell(row, proposal.reviewed_at
-        ? new Date(proposal.reviewed_at).toLocaleString()
-        : 'Date unavailable');
-      appendCell(row, proposal.approved_listing_id ? `#${proposal.approved_listing_id}` : '—');
+      const cell = document.createElement('td');
+      cell.className = 'dashboard-inventory-cell';
+      const item = document.createElement('details');
+      item.className = 'dashboard-inventory-item';
+      const summary = document.createElement('summary');
+      const summaryInfo = document.createElement('span');
+      summaryInfo.className = 'dashboard-inventory-summary-info';
+      const title = document.createElement('strong');
+      title.textContent = proposal.title;
+      const subtitle = document.createElement('span');
+      subtitle.className = 'dashboard-inventory-subtitle';
+      subtitle.textContent = proposal.agent_email || 'Email unavailable';
+      summaryInfo.append(title, subtitle);
+      const badge = document.createElement('span');
+      badge.className = `listing-status-badge listing-status-status listing-value-${proposal.status}`;
+      badge.textContent = proposal.status === 'approved' ? 'Approved' : 'Rejected';
+      const summaryBadges = document.createElement('span');
+      summaryBadges.className = 'dashboard-inventory-summary-badges';
+      summaryBadges.append(badge);
+      summary.append(summaryInfo, summaryBadges);
+      const content = document.createElement('div');
+      content.className = 'dashboard-inventory-content';
+      const addDetail = (labelText, value) => {
+        const detail = document.createElement('div');
+        detail.className = 'dashboard-inventory-detail';
+        const label = document.createElement('strong');
+        label.textContent = labelText;
+        const text = document.createElement('span');
+        text.textContent = value || '—';
+        detail.append(label, text);
+        content.append(detail);
+      };
+      addDetail('Decision', proposal.status === 'approved' ? 'Approved' : 'Rejected');
+      addDetail('Reviewed by', proposal.reviewed_by_email || 'Admin not recorded');
+      addDetail('Review note', proposal.admin_note || '—');
+      addDetail('Reviewed', proposal.reviewed_at ? new Date(proposal.reviewed_at).toLocaleString() : 'Date unavailable');
+      addDetail('Published listing', proposal.approved_listing_id ? `#${proposal.approved_listing_id}` : '—');
+      item.append(summary, content);
+      cell.append(item);
+      row.append(cell);
       historyBody.append(row);
     }
   }
@@ -149,24 +210,39 @@
       const row = document.createElement('tr');
       const cell = document.createElement('td');
       cell.className = 'dashboard-empty';
-      cell.colSpan = 7;
       cell.textContent = 'No listings found.';
       row.append(cell);
       listingManagementBody.append(row);
     }
     for (const listing of listings) {
       const row = document.createElement('tr');
-      appendCell(row, listing.title);
-      appendCell(row, listing.category.replaceAll('-', ' '));
-      appendCell(row, listing.owner_id ? 'Agent listing' : 'Company listing');
-      const statusCell = appendCell(row, listing.status.replaceAll('_', ' '));
-      const featuredCell = appendCell(row, listing.is_featured ? 'Featured' : 'Standard');
-      const availabilityCell = appendCell(row, listing.availability_status.replaceAll('_', ' '));
-      const statusBadge = makeListingBadge(statusCell, listing.status, 'status');
-      const featuredBadge = makeListingBadge(featuredCell, listing.is_featured ? 'featured' : 'standard', 'featured');
-      const availabilityBadge = makeListingBadge(availabilityCell, listing.availability_status, 'availability');
-      const actions = document.createElement('td');
-      actions.className = 'listing-management-actions';
+      const cell = document.createElement('td');
+      cell.className = 'listing-management-cell';
+      const details = document.createElement('details');
+      details.className = 'listing-management-item';
+      const summary = document.createElement('summary');
+      const summaryInfo = document.createElement('span');
+      summaryInfo.className = 'listing-management-summary-info';
+      const title = document.createElement('strong');
+      title.textContent = listing.title;
+      const category = document.createElement('span');
+      category.className = 'listing-management-category';
+      category.textContent = listing.category.replaceAll('-', ' ');
+      summaryInfo.append(title, category);
+      const summaryBadges = document.createElement('span');
+      summaryBadges.className = 'listing-management-summary-badges';
+      const statusBadge = makeListingBadge(document.createElement('span'), listing.status, 'status');
+      const featuredBadge = makeListingBadge(document.createElement('span'), listing.is_featured ? 'featured' : 'standard', 'featured');
+      const availabilityBadge = makeListingBadge(document.createElement('span'), listing.availability_status, 'availability');
+      summaryBadges.append(statusBadge, featuredBadge, availabilityBadge);
+      summary.append(summaryInfo, summaryBadges);
+      const content = document.createElement('div');
+      content.className = 'listing-management-content';
+      const owner = document.createElement('p');
+      owner.className = 'listing-management-owner';
+      owner.textContent = listing.owner_id ? 'Agent listing' : 'Company listing';
+      const controlsPanel = document.createElement('div');
+      controlsPanel.className = 'listing-management-controls';
       const controls = [];
       const staged = {};
       for (const [field, values, labels] of [
@@ -192,21 +268,29 @@
           && listing.status === 'pending_review';
         select.dataset.listingField = field;
         controls.push(select);
+        const label = document.createElement('label');
+        label.className = 'listing-management-control';
+        const labelText = document.createElement('span');
+        labelText.textContent = field === 'status' ? 'Visibility' :
+          field === 'is_featured' ? 'Featured status' : 'Availability';
+        label.append(labelText, select);
         select.addEventListener('change', () => {
           staged[field] = field === 'is_featured' ? select.value === 'true' : select.value;
           if (staged[field] === listing[field]) delete staged[field];
           save.disabled = !Object.keys(staged).length;
-          row.classList.toggle('listing-row-dirty', !save.disabled);
+          details.classList.toggle('listing-row-dirty', !save.disabled);
         });
-        actions.append(select);
+        controlsPanel.append(label);
       }
+      const actions = document.createElement('div');
+      actions.className = 'listing-management-actions';
       const save = document.createElement('button');
       save.type = 'button';
       save.className = 'button listing-save-button';
       save.textContent = 'Save changes';
       save.disabled = true;
       save.addEventListener('click', () => saveListingChanges(
-        listing, staged, controls, save, row, { statusBadge, featuredBadge, availabilityBadge }
+        listing, staged, controls, save, details, { statusBadge, featuredBadge, availabilityBadge }
       ));
       actions.append(save);
       const remove = document.createElement('button');
@@ -215,13 +299,16 @@
       remove.textContent = 'Delete listing';
       remove.addEventListener('click', () => deleteListing(listing, remove));
       actions.append(remove);
-      row.append(actions);
+      content.append(owner, controlsPanel, actions);
+      details.append(summary, content);
+      cell.append(details);
+      row.append(cell);
       listingManagementBody.append(row);
     }
     admin.setStatus(listingManagementStatus, '');
     listingReviewBody.replaceChildren();
     const reviewQuery = new URLSearchParams({
-      select: 'id,title,category,price,description,owner_id,review_snapshot',
+      select: 'id,title,category,price,description,owner_id,agent_email,review_snapshot',
       status: 'eq.pending_review',
       order: 'created_at.asc'
     });
@@ -234,20 +321,64 @@
       const row = document.createElement('tr');
       const cell = document.createElement('td');
       cell.className = 'dashboard-empty';
-      cell.colSpan = 7;
       cell.textContent = 'No Agent edits are awaiting review.';
       row.append(cell);
       listingReviewBody.append(row);
     }
     for (const listing of pending) {
       const row = document.createElement('tr');
-      appendCell(row, listing.title);
-      appendCell(row, listing.category.replaceAll('-', ' '));
-      appendCell(row, listing.agent_email || 'Agent email unavailable');
-      appendCell(row, listing.price || '—');
-      appendCell(row, listing.description || '—');
-      appendPendingStatus(row);
-      const actions = document.createElement('td');
+      const cell = document.createElement('td');
+      cell.className = 'dashboard-inventory-cell';
+      const item = document.createElement('details');
+      item.className = 'dashboard-inventory-item';
+      const summary = document.createElement('summary');
+      const summaryInfo = document.createElement('span');
+      summaryInfo.className = 'dashboard-inventory-summary-info';
+      const title = document.createElement('strong');
+      title.textContent = listing.title;
+      const category = document.createElement('span');
+      category.className = 'dashboard-inventory-subtitle';
+      category.textContent = listing.category.replaceAll('-', ' ');
+      summaryInfo.append(title, category);
+      const summaryBadges = document.createElement('span');
+      summaryBadges.className = 'dashboard-inventory-summary-badges';
+      if (listing.price) {
+        const priceBadge = document.createElement('span');
+        priceBadge.className = 'listing-status-badge listing-status-featured listing-value-standard';
+        priceBadge.textContent = listing.price;
+        summaryBadges.append(priceBadge);
+      }
+      const pendingBadge = document.createElement('span');
+      pendingBadge.className = 'review-status review-status-pending';
+      pendingBadge.textContent = 'Pending review';
+      summaryBadges.append(pendingBadge);
+      summary.append(summaryInfo, summaryBadges);
+
+      const content = document.createElement('div');
+      content.className = 'dashboard-inventory-content';
+      const agentDetail = document.createElement('div');
+      agentDetail.className = 'dashboard-inventory-detail';
+      const agentLabel = document.createElement('strong');
+      agentLabel.textContent = 'Agent';
+      const agentEmail = document.createElement('span');
+      agentEmail.textContent = listing.agent_email || 'Agent email unavailable';
+      agentDetail.append(agentLabel, agentEmail);
+      const valueDetail = document.createElement('div');
+      valueDetail.className = 'dashboard-inventory-detail';
+      const valueLabel = document.createElement('strong');
+      valueLabel.textContent = 'Value';
+      const valueText = document.createElement('span');
+      valueText.textContent = listing.price || 'Not specified';
+      valueDetail.append(valueLabel, valueText);
+      const requestDetails = document.createElement('div');
+      requestDetails.className = 'dashboard-inventory-detail dashboard-inventory-request-text';
+      const requestLabel = document.createElement('strong');
+      requestLabel.textContent = 'Requested changes';
+      const requestDescription = document.createElement('p');
+      requestDescription.textContent = listing.description || 'No request details were provided.';
+      requestDetails.append(requestLabel, requestDescription);
+      const actions = document.createElement('div');
+      actions.className = 'dashboard-inventory-review-actions';
       const note = document.createElement('input');
       note.type = 'text';
       note.maxLength = 500;
@@ -263,7 +394,10 @@
       approve.addEventListener('click', () => reviewAgentListing(listing, 'approve', note, approve, reject));
       reject.addEventListener('click', () => reviewAgentListing(listing, 'reject', note, approve, reject));
       actions.append(note, approve, reject);
-      row.append(actions);
+      content.append(agentDetail, valueDetail, requestDetails, actions);
+      item.append(summary, content);
+      cell.append(item);
+      row.append(cell);
       listingReviewBody.append(row);
     }
   }

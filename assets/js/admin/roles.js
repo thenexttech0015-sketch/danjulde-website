@@ -37,18 +37,45 @@
         const row = document.createElement('tr');
         const cell = document.createElement('td');
         cell.className = 'dashboard-empty';
-        cell.colSpan = 3;
         cell.textContent = 'No Agent accounts found.';
         row.append(cell);
         agentsBody.append(row);
       }
       for (const agentAccount of agents) {
         const row = document.createElement('tr');
-        const email = document.createElement('td');
+        const cell = document.createElement('td');
+        cell.className = 'dashboard-inventory-cell';
+        const item = document.createElement('details');
+        item.className = 'dashboard-inventory-item';
+        const summary = document.createElement('summary');
+        const summaryInfo = document.createElement('span');
+        summaryInfo.className = 'dashboard-inventory-summary-info';
+        const email = document.createElement('strong');
         email.textContent = agentAccount.email || 'Email unavailable';
-        const access = document.createElement('td');
+        const subtitle = document.createElement('span');
+        subtitle.className = 'dashboard-inventory-subtitle';
+        subtitle.textContent = 'Agent account';
+        summaryInfo.append(email, subtitle);
+        const access = document.createElement('span');
+        access.className = `listing-status-badge listing-status-status listing-value-${agentAccount.is_active ? 'published' : 'unpublished'}`;
         access.textContent = agentAccount.is_active ? 'Active' : 'Deactivated';
-        const actionCell = document.createElement('td');
+        const badges = document.createElement('span');
+        badges.className = 'dashboard-inventory-summary-badges';
+        badges.append(access);
+        summary.append(summaryInfo, badges);
+        const content = document.createElement('div');
+        content.className = 'dashboard-inventory-content';
+        const accessDescription = document.createElement('div');
+        accessDescription.className = 'dashboard-inventory-detail';
+        const accessLabel = document.createElement('strong');
+        accessLabel.textContent = 'Account access';
+        const accessValue = document.createElement('span');
+        accessValue.textContent = agentAccount.is_active
+          ? 'This Agent can access the Agent workspace.'
+          : 'This Agent is currently blocked from the Agent workspace.';
+        accessDescription.append(accessLabel, accessValue);
+        const actionCell = document.createElement('div');
+        actionCell.className = 'dashboard-inventory-review-actions';
         const action = document.createElement('button');
         action.type = 'button';
         action.className = 'button button-outline';
@@ -59,7 +86,10 @@
           form.scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
         actionCell.append(action);
-        row.append(email, access, actionCell);
+        content.append(accessDescription, actionCell);
+        item.append(summary, content);
+        cell.append(item);
+        row.append(cell);
         agentsBody.append(row);
       }
       admin.setStatus(agentsStatus, '');

@@ -4,6 +4,25 @@
   const select = document.querySelector('#listing-select');
   const matchTitle = document.querySelector('#match-title');
   const status = document.querySelector('#editor-status');
+  const saveToast = document.querySelector('#listing-save-toast');
+  const toastTitle = document.querySelector('#listing-save-toast-title');
+  const toastMessage = saveToast.querySelector('p');
+  let toastTimer;
+
+  function showSaveToast(title, message) {
+    window.clearTimeout(toastTimer);
+    toastTitle.textContent = title;
+    toastMessage.textContent = message;
+    saveToast.classList.add('is-visible');
+    saveToast.setAttribute('aria-hidden', 'false');
+    toastTimer = window.setTimeout(hideSaveToast, 5000);
+  }
+
+  function hideSaveToast() {
+    window.clearTimeout(toastTimer);
+    saveToast.classList.remove('is-visible');
+    saveToast.setAttribute('aria-hidden', 'true');
+  }
 
   function setFormValues(listing, key = '') {
     const item = listing || {};
@@ -118,6 +137,7 @@
       if (admin.listingsByKey.has(savedKey)) select.value = savedKey;
       setFormValues(admin.listingsByKey.get(savedKey), savedKey);
       admin.setStatus(status, 'Saved. Open pages refresh matching cards within 30 seconds; newly opened pages load the latest details immediately.');
+      showSaveToast('Card saved', `"${document.querySelector('#listing-title').value.trim() || key}" matching cards have been updated successfully.`);
     } catch (error) {
       admin.setStatus(status, error.message, true);
     } finally {
@@ -125,5 +145,6 @@
     }
   });
 
-  window.DanjuldeAdminListings = { load };
+  saveToast.querySelector('.listing-save-toast-close').addEventListener('click', hideSaveToast);
+  window.DanjuldeAdminListings = { load, showSaveToast };
 })();
