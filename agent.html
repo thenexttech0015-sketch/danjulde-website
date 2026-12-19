@@ -84,27 +84,17 @@
         <section class="dashboard-section">
           <h2>Inquiries on your listings</h2>
           <p class="admin-status" id="agent-inquiries-status" role="status" aria-live="polite"></p>
-          <div class="dashboard-table-wrap">
-            <table class="dashboard-table">
-              <thead><tr><th>Listing</th><th>Customer contact</th><th>Details</th><th>Received</th><th>Status (view only)</th><th>Internal comments</th></tr></thead>
-              <tbody id="agent-inquiries"><tr><td class="dashboard-empty" colspan="5">Loading inquiries…</td></tr></tbody>
-            </table>
+          <div class="agent-inquiry-list" id="agent-inquiries">
+            <p class="dashboard-empty">Loading inquiries…</p>
           </div>
         </section>
-        <section class="dashboard-section">
-          <h2>My profile</h2>
-          <form class="admin-form" id="agent-profile-form">
-            <label>Display name <input id="agent-profile-name" maxlength="120" autocomplete="name"></label>
-            <label>Phone <input id="agent-profile-phone" maxlength="32" autocomplete="tel"></label>
-            <label>New password (leave blank to keep current)
-              <span class="password-control">
-                <input id="agent-profile-password" type="password" minlength="8" autocomplete="new-password">
-                <button class="password-toggle" type="button" aria-controls="agent-profile-password" aria-label="Show password" aria-pressed="false" data-password-toggle>Show</button>
-              </span>
-            </label>
-            <button class="button" type="submit">Save profile</button>
-            <p class="admin-status" id="agent-profile-status" role="status" aria-live="polite"></p>
-          </form>
+        <section class="dashboard-section agent-profile-link-section">
+          <div>
+            <p class="eyebrow">Account settings</p>
+            <h2>My profile</h2>
+            <p>Update your contact details and password on your profile page.</p>
+          </div>
+          <a class="button button-outline" href="agent-profile.html">Open my profile</a>
         </section>
       </section>
     </div>

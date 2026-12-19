@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage your Danjulde Agent profile and account settings.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>My Agent Profile | Danjulde Nig. Ltd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="index.html"><img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo"></a>
+      <div class="agent-profile-nav">
+        <a class="button button-outline" href="agent.html">Back to Agent dashboard</a>
+        <a class="button button-outline" href="index.html">Home Page View</a>
+      </div>
+    </nav>
+  </header>
+  <main class="content-section">
+    <div class="admin-wrap wrap">
+      <section class="admin-panel" id="agent-profile-panel">
+        <div class="dashboard-head">
+          <div>
+            <p class="eyebrow">Account settings</p>
+            <h1>My profile</h1>
+            <p id="agent-profile-email"></p>
+          </div>
+          <button class="button button-outline" id="agent-profile-sign-out" type="button">Sign out</button>
+        </div>
+        <form class="admin-form" id="agent-profile-form">
+          <label>Display name <input id="agent-profile-name" maxlength="120" autocomplete="name"></label>
+          <label>Phone <input id="agent-profile-phone" maxlength="32" autocomplete="tel"></label>
+          <label>New password (leave blank to keep current)
+            <span class="password-control">
+              <input id="agent-profile-password" type="password" minlength="8" autocomplete="new-password">
+              <button class="password-toggle" type="button" aria-controls="agent-profile-password" aria-label="Show password" aria-pressed="false" data-password-toggle>Show</button>
+            </span>
+          </label>
+          <div class="admin-actions">
+            <button class="button" type="submit">Save profile</button>
+            <a class="button button-outline" href="agent.html">Cancel</a>
+          </div>
+          <p class="admin-status" id="agent-profile-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-row wrap">
+      <a class="brand" href="index.html"><img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo"></a>
+      <span>Main office: Jalingo, Taraba State, Nigeria · © <span class="year"></span> Danjulde Nig. Ltd</span>
+      <a class="footer-home" href="index.html">Home</a>
+    </div>
+  </footer>
+  <script src="assets/js/shared/site.js"></script>
+  <script src="assets/js/shared/supabase.js"></script>
+  <script src="assets/js/shared/password-visibility.js"></script>
+  <script src="assets/js/admin/agent-profile.js"></script>
+</body>
+</html>

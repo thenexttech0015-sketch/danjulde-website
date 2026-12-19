@@ -68,20 +68,35 @@
     }
     setStatus(historyStatus, '');
     for (const proposal of proposals) {
-      const card = document.createElement('article');
-      card.className = 'request-card';
+      const card = document.createElement('details');
+      card.className = 'dashboard-inventory-item agent-proposal-item';
+      const summaryRow = document.createElement('summary');
+      const summaryInfo = document.createElement('span');
+      summaryInfo.className = 'dashboard-inventory-summary-info';
       const title = document.createElement('h3');
       title.textContent = proposal.title;
-      const summary = document.createElement('p');
-      summary.textContent = `${proposal.category.replaceAll('-', ' ')} · ${proposal.location} · ${proposal.property_value} · ${proposal.status.replaceAll('_', ' ')}`;
+      const subtitle = document.createElement('span');
+      subtitle.className = 'dashboard-inventory-subtitle';
+      subtitle.textContent = `${proposal.category.replaceAll('-', ' ')} · ${proposal.location} · ${proposal.property_value}`;
+      const badges = document.createElement('span');
+      badges.className = 'dashboard-inventory-summary-badges';
+      const statusBadge = document.createElement('span');
+      statusBadge.className = `listing-status-badge listing-status-status listing-value-${proposal.status.replaceAll('_', '-')}`;
+      statusBadge.textContent = proposal.status.replaceAll('_', ' ');
+      badges.append(statusBadge);
+      summaryInfo.append(title, subtitle);
+      summaryRow.append(summaryInfo, badges);
+      const content = document.createElement('div');
+      content.className = 'dashboard-inventory-content agent-proposal-content';
       const description = document.createElement('p');
+      description.className = 'dashboard-inventory-request-text';
       description.textContent = proposal.description;
       const submitted = document.createElement('small');
       submitted.textContent = `Submitted ${new Date(proposal.created_at).toLocaleString()}`;
-      card.append(title, summary, description, submitted);
+      content.append(description, submitted);
       if (proposal.status === 'pending') {
         const actions = document.createElement('div');
-        actions.className = 'admin-actions proposal-actions';
+        actions.className = 'admin-actions proposal-actions agent-proposal-actions';
         const edit = document.createElement('button');
         edit.className = 'button button-outline';
         edit.type = 'button';
@@ -93,29 +108,33 @@
         remove.textContent = 'Delete pending proposal';
         remove.addEventListener('click', () => deleteProposal(proposal, remove, edit));
         actions.append(edit, remove);
-        card.append(actions);
+        content.append(actions);
       } else {
         const review = document.createElement('p');
+        review.className = 'agent-proposal-review';
         const reviewer = proposal.reviewed_by_email || 'Admin';
         const reviewedAt = proposal.reviewed_at
           ? new Date(proposal.reviewed_at).toLocaleString()
           : 'date unavailable';
         review.textContent = `${proposal.status === 'approved' ? 'Approved' : 'Rejected'} by ${reviewer} on ${reviewedAt}. This proposal is locked.`;
-        card.append(review);
+        content.append(review);
       }
       if (proposal.admin_note) {
         const note = document.createElement('p');
+        note.className = 'agent-proposal-note';
         note.textContent = `Admin note: ${proposal.admin_note}`;
-        card.append(note);
+        content.append(note);
       }
       if (proposal.video_url) {
         const video = document.createElement('a');
+        video.className = 'agent-proposal-video';
         video.href = proposal.video_url;
         video.target = '_blank';
         video.rel = 'noopener noreferrer';
         video.textContent = 'View property video';
-        card.append(video);
+        content.append(video);
       }
+      card.append(summaryRow, content);
       history.append(card);
     }
   }
@@ -261,18 +280,38 @@
     }
     inquiriesBody.replaceChildren();
     if (!requests.length) {
-      const row = document.createElement('tr');
-      const cell = document.createElement('td');
-      cell.className = 'dashboard-empty';
-      cell.colSpan = 6;
-      cell.textContent = 'No inquiries have been received for your listings.';
-      row.append(cell);
-      inquiriesBody.append(row);
+      const empty = document.createElement('p');
+      empty.className = 'dashboard-empty';
+      empty.textContent = 'No inquiries have been received for your listings.';
+      inquiriesBody.append(empty);
     }
     for (const request of requests) {
-      const row = document.createElement('tr');
-      appendCell(row, request.listings?.title || request.subject);
-      const contact = document.createElement('td');
+      const item = document.createElement('details');
+      item.className = 'dashboard-inventory-item agent-inquiry-item';
+      const summary = document.createElement('summary');
+      const summaryInfo = document.createElement('span');
+      summaryInfo.className = 'dashboard-inventory-summary-info';
+      const title = document.createElement('strong');
+      title.textContent = request.listings?.title || request.subject;
+      const subtitle = document.createElement('span');
+      subtitle.className = 'dashboard-inventory-subtitle';
+      subtitle.textContent = request.subject;
+      summaryInfo.append(title, subtitle);
+      const summaryBadges = document.createElement('span');
+      summaryBadges.className = 'dashboard-inventory-summary-badges';
+      const statusBadge = document.createElement('span');
+      statusBadge.className = `listing-status-badge listing-status-status listing-value-${request.status.replaceAll('_', '-')}`;
+      statusBadge.textContent = request.status.replaceAll('-', ' ');
+      summaryBadges.append(statusBadge);
+      summary.append(summaryInfo, summaryBadges);
+
+      const content = document.createElement('div');
+      content.className = 'dashboard-inventory-content agent-inquiry-content';
+      const contact = document.createElement('div');
+      contact.className = 'dashboard-inventory-detail';
+      const contactLabel = document.createElement('strong');
+      contactLabel.textContent = 'Customer contact';
+      contact.append(contactLabel);
       if (request.customer_email) {
         const email = document.createElement('a');
         email.href = `mailto:${request.customer_email}`;
@@ -286,18 +325,24 @@
         phone.style.display = 'block';
         contact.append(phone);
       }
-      row.append(contact);
-      appendCell(row, request.details);
-      appendCell(row, new Date(request.created_at).toLocaleString());
-      const statusCell = document.createElement('td');
-      const statusBadge = document.createElement('span');
-      statusBadge.className = `listing-status-badge listing-status-status listing-value-${request.status.replaceAll('_', '-')}`;
-      statusBadge.textContent = request.status.replaceAll('-', ' ');
-      statusCell.append(statusBadge);
-      row.append(statusCell);
-
-      const commentCell = document.createElement('td');
-      commentCell.className = 'agent-inquiry-comment-cell';
+      const detail = document.createElement('div');
+      detail.className = 'dashboard-inventory-detail dashboard-inventory-request-text';
+      const detailLabel = document.createElement('strong');
+      detailLabel.textContent = 'Inquiry details';
+      const detailText = document.createElement('p');
+      detailText.textContent = request.details || 'No additional details were provided.';
+      detail.append(detailLabel, detailText);
+      const received = document.createElement('div');
+      received.className = 'dashboard-inventory-detail';
+      const receivedLabel = document.createElement('strong');
+      receivedLabel.textContent = 'Received';
+      const receivedDate = document.createElement('span');
+      receivedDate.textContent = new Date(request.created_at).toLocaleString();
+      received.append(receivedLabel, receivedDate);
+      const commentsSection = document.createElement('div');
+      commentsSection.className = 'dashboard-inventory-detail agent-inquiry-comment-cell';
+      const commentsLabel = document.createElement('strong');
+      commentsLabel.textContent = 'Internal staff comments';
       const comments = document.createElement('div');
       comments.className = 'agent-inquiry-comments';
       comments.setAttribute('aria-label', 'Internal staff comments');
@@ -322,9 +367,10 @@
         event.preventDefault();
         submitInquiryComment(request, input, submit, formStatus, comments);
       });
-      commentCell.append(comments, form);
-      row.append(commentCell);
-      inquiriesBody.append(row);
+      commentsSection.append(commentsLabel, comments, form);
+      content.append(contact, detail, received, commentsSection);
+      item.append(summary, content);
+      inquiriesBody.append(item);
     }
     if (!inquiriesStatus.dataset.error || inquiriesStatus.dataset.error !== 'true') {
       setStatus(inquiriesStatus, '');
@@ -528,38 +574,6 @@
       await Promise.all([loadProposals(), loadOwnedListings()]);
     } catch (error) {
       setStatus(formStatus, error.message, true);
-    } finally {
-      button.disabled = false;
-    }
-  });
-
-  document.querySelector('#agent-profile-form').addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const profileStatus = document.querySelector('#agent-profile-status');
-    const button = event.currentTarget.querySelector('button[type="submit"]');
-    button.disabled = true;
-    setStatus(profileStatus, 'Saving profile…');
-    try {
-      const payload = {
-        data: {
-          ...agentUser.user_metadata,
-          full_name: document.querySelector('#agent-profile-name').value.trim(),
-          phone: document.querySelector('#agent-profile-phone').value.trim()
-        }
-      };
-      const password = document.querySelector('#agent-profile-password').value;
-      if (password) payload.password = password;
-      const response = await fetch(`${window.DanjuldeSupabase.url}/auth/v1/user`, {
-        method: 'PUT',
-        headers: window.DanjuldeSupabase.headers(token, { 'Content-Type': 'application/json' }),
-        body: JSON.stringify(payload)
-      });
-      if (!response.ok) throw await window.DanjuldeSupabase.errorFrom(response);
-      agentUser = await response.json();
-      document.querySelector('#agent-profile-password').value = '';
-      setStatus(profileStatus, 'Profile saved.');
-    } catch (error) {
-      setStatus(profileStatus, error.message, true);
     } finally {
       button.disabled = false;
     }

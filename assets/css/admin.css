@@ -149,6 +149,49 @@ main { min-height: calc(100vh - 130px); }
 #agent-dashboard-panel .agent-inquiry-comment-form .admin-status { font-size: 11px; }
 #editor-panel .admin-agent-comments { grid-column: 1 / -1; }
 #editor-panel .admin-agent-comment { display: grid; gap: 4px; border-left: 3px solid #d8b85a; border-radius: 0 6px 6px 0; padding: 8px 10px; background: #f8f6ef; color: var(--ink); white-space: pre-wrap; }
+#agent-dashboard-panel .agent-profile-link-section { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+#agent-dashboard-panel .agent-profile-link-section .eyebrow { margin: 0 0 7px; color: #52745c; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+#agent-dashboard-panel .agent-profile-link-section p:last-child { margin: 8px 0 0; }
+#agent-dashboard-panel .agent-profile-link-section > a { flex: 0 0 auto; border-radius: 7px; }
+#agent-dashboard-panel .agent-proposal-item,
+#agent-dashboard-panel .agent-inquiry-item { overflow: hidden; border: 1px solid #e1e9e2; border-radius: 11px; background: #fff; transition: border-color .2s ease, box-shadow .2s ease; }
+#agent-dashboard-panel .agent-proposal-item[open],
+#agent-dashboard-panel .agent-inquiry-item[open] { border-color: #c9d9cb; box-shadow: 0 7px 20px rgba(21, 73, 47, .07); }
+#agent-dashboard-panel .request-list { display: grid; gap: 10px; margin-top: 16px; }
+#agent-dashboard-panel .agent-proposal-item > summary,
+#agent-dashboard-panel .agent-inquiry-item > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 66px; padding: 12px 16px; cursor: pointer; list-style: none; }
+#agent-dashboard-panel .agent-proposal-item > summary::-webkit-details-marker,
+#agent-dashboard-panel .agent-inquiry-item > summary::-webkit-details-marker { display: none; }
+#agent-dashboard-panel .agent-proposal-item > summary::after,
+#agent-dashboard-panel .agent-inquiry-item > summary::after { content: "+"; display: grid; flex: 0 0 30px; width: 30px; height: 30px; place-items: center; border: 1px solid #dce7dd; border-radius: 50%; background: #f5f8f5; color: var(--forest); font-size: 19px; line-height: 1; }
+#agent-dashboard-panel .agent-proposal-item[open] > summary::after,
+#agent-dashboard-panel .agent-inquiry-item[open] > summary::after { content: "−"; }
+#agent-dashboard-panel .agent-proposal-item > summary:focus-visible,
+#agent-dashboard-panel .agent-inquiry-item > summary:focus-visible { outline: 3px solid rgba(47, 123, 80, .2); outline-offset: -3px; }
+#agent-dashboard-panel .agent-proposal-item .dashboard-inventory-summary-info h3 { margin: 0; color: var(--ink); font-size: 14px; font-weight: 700; }
+#agent-dashboard-panel .agent-proposal-content { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#agent-dashboard-panel .agent-proposal-content > .dashboard-inventory-request-text,
+#agent-dashboard-panel .agent-proposal-actions { grid-column: 1 / -1; }
+#agent-dashboard-panel .agent-proposal-review,
+#agent-dashboard-panel .agent-proposal-note { grid-column: 1 / -1; margin: 0; border-radius: 8px; padding: 11px 13px; background: #f5f8f5; color: var(--muted); font-size: 12px; line-height: 1.6; }
+#agent-dashboard-panel .agent-proposal-note { border-left: 3px solid #d8b85a; background: #f8f6ef; }
+#agent-dashboard-panel .agent-proposal-video { color: var(--forest); font-size: 12px; font-weight: 700; }
+#agent-dashboard-panel .agent-inquiry-list { display: grid; gap: 10px; }
+#agent-dashboard-panel .agent-inquiry-content { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#agent-dashboard-panel .agent-inquiry-comment-cell { grid-column: 1 / -1; min-width: 0; }
+#agent-profile-panel { max-width: 760px; margin: 8px auto 36px; overflow: hidden; border-color: #e0e8e2; border-radius: 18px; padding: clamp(20px, 4vw, 40px); background: linear-gradient(145deg, #fff 0%, #fbfdfb 58%, #f2f7f2 100%); box-shadow: 0 20px 55px rgba(18, 54, 38, .09); }
+#agent-profile-panel .dashboard-head { align-items: center; border-radius: 14px; padding: 24px; background: linear-gradient(115deg, #f3f8f2, #f6f8fc); }
+#agent-profile-panel .dashboard-head > div { padding-right: 105px; }
+#agent-profile-panel #agent-profile-sign-out { position: absolute; top: 20px; right: 20px; }
+#agent-profile-panel .dashboard-head .eyebrow { color: var(--forest); font-size: 11px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+#agent-profile-panel .dashboard-head h1 { font-size: clamp(30px, 4vw, 42px); }
+#agent-profile-panel .dashboard-head p:last-child { font-size: 13px; }
+#agent-profile-panel .admin-form { max-width: 540px; margin: 24px auto 0; }
+#agent-profile-panel .admin-form label { color: var(--forest-dark); font-size: 12px; font-weight: 800; }
+#agent-profile-panel .admin-form input { border-color: #d3ded5; border-radius: 7px; }
+#agent-profile-panel .admin-form input:focus { border-color: var(--forest); outline: 0; box-shadow: 0 0 0 3px rgba(47, 123, 80, .12); }
+#agent-profile-panel .admin-actions .button { min-height: 42px; border-radius: 7px; padding-inline: 18px; font-weight: 800; }
+.agent-profile-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 #agent-dashboard-panel .proposal-action { margin: 4px 0; border-radius: 7px; }
 #agent-dashboard-panel .request-list { display: grid; gap: 12px; margin-top: 16px; }
 #agent-dashboard-panel .request-card { border: 1px solid #e1e9e2; border-left: 4px solid var(--forest); border-radius: 11px; padding: 18px; background: linear-gradient(145deg, #fff, #f8fbf8); box-shadow: 0 7px 20px rgba(21, 73, 47, .045); }
@@ -292,7 +335,7 @@ main { min-height: calc(100vh - 130px); }
 @media (prefers-reduced-motion: reduce) { .staff-login-card, .staff-login-card .admin-form input, .staff-login-card .admin-form button[type="submit"] { transition: none; } .staff-login-card:hover, .staff-login-card .admin-form button[type="submit"]:hover { transform: none; } }
 @media (max-width: 700px) { .dashboard-cards { grid-template-columns: 1fr; } .dashboard-head { flex-direction: column; } }
 @media (max-width: 700px) { #editor-panel { border-radius: 12px; padding: 16px; } #editor-panel .dashboard-head { align-items: flex-start; padding: 18px; } #editor-panel .dashboard-head > div { padding-right: 90px; } #editor-panel #sign-out { top: 14px; right: 14px; } #editor-panel .dashboard-nav { margin-block: 16px 24px; } }
-@media (max-width: 700px) { #agent-dashboard-panel { border-radius: 12px; padding: 16px; } #agent-dashboard-panel .dashboard-head { align-items: flex-start; padding: 18px; } #agent-dashboard-panel .dashboard-head > div { padding-right: 90px; } #agent-dashboard-panel #agent-sign-out { top: 14px; right: 14px; } #agent-dashboard-panel #leasing-proposal-form { grid-template-columns: 1fr; } #agent-dashboard-panel #leasing-proposal-form > label:nth-of-type(5), #agent-dashboard-panel #leasing-proposal-form > #proposal-form-status { grid-column: auto; } #agent-dashboard-panel .dashboard-section { padding: 18px; } #agent-dashboard-panel .agent-inquiry-comment-cell { min-width: 220px; } }
+@media (max-width: 700px) { #agent-dashboard-panel { border-radius: 12px; padding: 16px; } #agent-dashboard-panel .dashboard-head { align-items: flex-start; padding: 18px; } #agent-dashboard-panel .dashboard-head > div { padding-right: 90px; } #agent-dashboard-panel #agent-sign-out { top: 14px; right: 14px; } #agent-dashboard-panel #leasing-proposal-form { grid-template-columns: 1fr; } #agent-dashboard-panel #leasing-proposal-form > label:nth-of-type(5), #agent-dashboard-panel #leasing-proposal-form > #proposal-form-status { grid-column: auto; } #agent-dashboard-panel .dashboard-section { padding: 18px; } #agent-dashboard-panel .agent-profile-link-section { align-items: flex-start; flex-direction: column; } #agent-dashboard-panel .agent-proposal-item > summary, #agent-dashboard-panel .agent-inquiry-item > summary { align-items: flex-start; flex-wrap: wrap; } #agent-dashboard-panel .agent-proposal-content, #agent-dashboard-panel .agent-inquiry-content { grid-template-columns: 1fr; } #agent-dashboard-panel .agent-proposal-content > .dashboard-inventory-request-text, #agent-dashboard-panel .agent-proposal-actions, #agent-dashboard-panel .agent-proposal-review, #agent-dashboard-panel .agent-proposal-note, #agent-dashboard-panel .agent-inquiry-comment-cell { grid-column: auto; } #agent-profile-panel { border-radius: 12px; padding: 16px; } #agent-profile-panel .dashboard-head { align-items: flex-start; padding: 18px; } #agent-profile-panel .dashboard-head > div { padding-right: 90px; } #agent-profile-panel #agent-profile-sign-out { top: 14px; right: 14px; } .agent-profile-nav { gap: 6px; } .agent-profile-nav .button { min-height: 38px; padding-inline: 10px; font-size: 11px; } }
 @media (max-width: 600px) { #editor-panel #listing-form { grid-template-columns: 1fr; } #editor-panel #listing-form > .listing-description-label, #editor-panel #listing-form > .existing-card-picker, #editor-panel #listing-form > .admin-actions, #editor-panel #listing-form > .admin-status { grid-column: auto; } }
 @media (max-width: 700px) { #editor-panel .listing-management-item > summary, #editor-panel .dashboard-inventory-item > summary { align-items: flex-start; flex-wrap: wrap; } .listing-management-summary-badges, .dashboard-inventory-summary-badges { justify-content: flex-start; } .listing-management-content, .dashboard-inventory-content { grid-template-columns: 1fr; } .listing-management-controls { grid-template-columns: 1fr; } .listing-management-actions { align-items: stretch; min-width: 0 !important; } .listing-management-actions > button { flex: 1; } .dashboard-inventory-request-text, .dashboard-inventory-review-actions { grid-column: auto; } }
 @media (prefers-reduced-motion: reduce) { #editor-panel *, #editor-panel *::before, #editor-panel *::after, .listing-save-toast { scroll-behavior: auto !important; transition-duration: .01ms !important; } #editor-panel .dashboard-card:hover, #editor-panel .dashboard-nav button:hover { transform: none; } }
