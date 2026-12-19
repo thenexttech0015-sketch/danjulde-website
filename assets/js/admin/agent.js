@@ -481,8 +481,6 @@
         throw new Error('This account does not have Agent access.');
       }
       document.querySelector('#agent-email').textContent = agentUser.email || '';
-      document.querySelector('#agent-profile-name').value = agentUser.user_metadata?.full_name || '';
-      document.querySelector('#agent-profile-phone').value = agentUser.user_metadata?.phone || '';
       await Promise.all([loadProposals(), loadOwnedListings(), loadOwnedInquiries()]);
     } catch (error) {
       sessionStorage.removeItem(tokenKey);
