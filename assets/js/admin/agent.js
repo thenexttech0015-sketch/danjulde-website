@@ -235,12 +235,36 @@
     if (!response.ok) throw await window.DanjuldeSupabase.errorFrom(response);
     const requests = await response.json();
     document.querySelector('#agent-inquiry-count').textContent = String(requests.length);
+    if (requests.length) {
+      try {
+        const commentsQuery = new URLSearchParams({
+          select: 'id,request_id,comment,created_at',
+          request_id: `in.(${requests.map((request) => request.id).join(',')})`,
+          order: 'created_at.asc'
+        });
+        const commentsResponse = await fetch(
+          `${window.DanjuldeSupabase.url}/rest/v1/agent_inquiry_comments?${commentsQuery}`,
+          { headers: window.DanjuldeSupabase.headers(token) }
+        );
+        if (!commentsResponse.ok) throw await window.DanjuldeSupabase.errorFrom(commentsResponse);
+        const comments = await commentsResponse.json();
+        const commentsByRequest = new Map();
+        for (const comment of comments) {
+          if (!commentsByRequest.has(comment.request_id)) commentsByRequest.set(comment.request_id, []);
+          commentsByRequest.get(comment.request_id).push(comment);
+        }
+        for (const request of requests) request.comments = commentsByRequest.get(request.id) || [];
+      } catch (error) {
+        for (const request of requests) request.comments = [];
+        setStatus(inquiriesStatus, `Inquiries loaded, but internal comments are unavailable: ${error.message}`, true);
+      }
+    }
     inquiriesBody.replaceChildren();
     if (!requests.length) {
       const row = document.createElement('tr');
       const cell = document.createElement('td');
       cell.className = 'dashboard-empty';
-      cell.colSpan = 5;
+      cell.colSpan = 6;
       cell.textContent = 'No inquiries have been received for your listings.';
       row.append(cell);
       inquiriesBody.append(row);
@@ -266,52 +290,83 @@
       appendCell(row, request.details);
       appendCell(row, new Date(request.created_at).toLocaleString());
       const statusCell = document.createElement('td');
-      const select = document.createElement('select');
-      select.setAttribute('aria-label', `Status for inquiry ${request.subject}`);
-      for (const [value, label] of [
-        ['submitted', 'Submitted'],
-        ['in-progress', 'In progress'],
-        ['completed', 'Completed'],
-        ['cancelled', 'Cancelled']
-      ]) {
-        const option = document.createElement('option');
-        option.value = value;
-        option.textContent = label;
-        option.selected = request.status === value;
-        select.append(option);
-      }
-      select.addEventListener('change', () => updateInquiryStatus(request, select));
-      statusCell.append(select);
+      const statusBadge = document.createElement('span');
+      statusBadge.className = `listing-status-badge listing-status-status listing-value-${request.status.replaceAll('_', '-')}`;
+      statusBadge.textContent = request.status.replaceAll('-', ' ');
+      statusCell.append(statusBadge);
       row.append(statusCell);
+
+      const commentCell = document.createElement('td');
+      commentCell.className = 'agent-inquiry-comment-cell';
+      const comments = document.createElement('div');
+      comments.className = 'agent-inquiry-comments';
+      comments.setAttribute('aria-label', 'Internal staff comments');
+      for (const comment of request.comments || []) comments.append(createInquiryComment(comment));
+      const form = document.createElement('form');
+      form.className = 'agent-inquiry-comment-form';
+      const input = document.createElement('textarea');
+      input.maxLength = 2000;
+      input.required = true;
+      input.setAttribute('aria-label', `Internal comment for ${request.subject}`);
+      input.placeholder = 'Add an internal note for staff…';
+      const submit = document.createElement('button');
+      submit.className = 'button button-outline proposal-action';
+      submit.type = 'submit';
+      submit.textContent = 'Add note';
+      const formStatus = document.createElement('span');
+      formStatus.className = 'admin-status';
+      formStatus.setAttribute('role', 'status');
+      formStatus.setAttribute('aria-live', 'polite');
+      form.append(input, submit, formStatus);
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        submitInquiryComment(request, input, submit, formStatus, comments);
+      });
+      commentCell.append(comments, form);
+      row.append(commentCell);
       inquiriesBody.append(row);
     }
-    setStatus(inquiriesStatus, '');
+    if (!inquiriesStatus.dataset.error || inquiriesStatus.dataset.error !== 'true') {
+      setStatus(inquiriesStatus, '');
+    }
   }
 
-  async function updateInquiryStatus(request, select) {
-    const previous = request.status;
-    select.disabled = true;
+  function createInquiryComment(comment) {
+    const note = document.createElement('p');
+    note.className = 'agent-inquiry-comment';
+    const text = document.createElement('span');
+    text.textContent = comment.comment;
+    const date = document.createElement('small');
+    date.textContent = new Date(comment.created_at).toLocaleString();
+    note.append(text, date);
+    return note;
+  }
+
+  async function submitInquiryComment(request, input, button, status, comments) {
+    const commentText = input.value.trim();
+    if (!commentText) return;
+    button.disabled = true;
+    setStatus(status, 'Saving internal note…');
     try {
-      const response = await fetch(
-        `${window.DanjuldeSupabase.url}/rest/v1/customer_requests?id=eq.${encodeURIComponent(request.id)}`,
-        {
-          method: 'PATCH',
-          headers: window.DanjuldeSupabase.headers(token, {
-            'Content-Type': 'application/json',
-            Prefer: 'return=representation'
-          }),
-          body: JSON.stringify({ status: select.value })
-        }
-      );
+      const response = await fetch(`${window.DanjuldeSupabase.url}/rest/v1/agent_inquiry_comments`, {
+        method: 'POST',
+        headers: window.DanjuldeSupabase.headers(token, {
+          'Content-Type': 'application/json',
+          Prefer: 'return=representation'
+        }),
+        body: JSON.stringify({ request_id: request.id, comment: commentText })
+      });
       if (!response.ok) throw await window.DanjuldeSupabase.errorFrom(response);
-      if (!(await response.json()).length) throw new Error('You cannot update this inquiry.');
-      request.status = select.value;
-      setStatus(inquiriesStatus, 'Inquiry status updated.');
+      const [savedComment] = await response.json();
+      if (!savedComment) throw new Error('The internal note was not saved.');
+      request.comments.push(savedComment);
+      comments.append(createInquiryComment(savedComment));
+      input.value = '';
+      setStatus(status, 'Internal note added for staff.');
     } catch (error) {
-      select.value = previous;
-      setStatus(inquiriesStatus, error.message, true);
+      setStatus(status, error.message, true);
     } finally {
-      select.disabled = false;
+      button.disabled = false;
     }
   }
 

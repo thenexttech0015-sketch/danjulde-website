@@ -6,6 +6,7 @@
   const confirmationMessage = document.querySelector('#enquiry-status-confirmation');
   const cancelStatusChange = document.querySelector('#enquiry-status-cancel');
   const confirmStatusChange = document.querySelector('#enquiry-status-confirm');
+  const agentCommentsByRequest = new Map();
   let pendingStatusChange = null;
 
   function displayStatus(value) {
@@ -85,6 +86,28 @@
       const receivedDate = document.createElement('span');
       receivedDate.textContent = new Date(request.created_at).toLocaleString();
       received.append(receivedLabel, receivedDate);
+      const comments = document.createElement('div');
+      comments.className = 'dashboard-inventory-detail dashboard-inventory-request-text admin-agent-comments';
+      const commentsLabel = document.createElement('strong');
+      commentsLabel.textContent = 'Agent internal comments';
+      comments.append(commentsLabel);
+      const requestComments = agentCommentsByRequest.get(request.id) || [];
+      if (requestComments.length) {
+        for (const comment of requestComments) {
+          const note = document.createElement('p');
+          note.className = 'admin-agent-comment';
+          const text = document.createElement('span');
+          text.textContent = comment.comment;
+          const date = document.createElement('small');
+          date.textContent = new Date(comment.created_at).toLocaleString();
+          note.append(text, date);
+          comments.append(note);
+        }
+      } else {
+        const emptyComments = document.createElement('p');
+        emptyComments.textContent = 'No internal comments.';
+        comments.append(emptyComments);
+      }
       const statusControl = document.createElement('label');
       statusControl.className = 'dashboard-inventory-detail dashboard-inventory-status-control';
       const statusLabel = document.createElement('strong');
@@ -105,7 +128,7 @@
       }
       select.value = request.status;
       statusControl.append(statusLabel, select);
-      content.append(contactCell, requestDetails, received, statusControl);
+      content.append(contactCell, requestDetails, received, statusControl, comments);
       item.append(summary, content);
       cell.append(item);
       row.append(cell);
@@ -124,6 +147,30 @@
     });
     if (!response.ok) throw await window.DanjuldeSupabase.errorFrom(response);
     admin.customerRequests = await response.json();
+    agentCommentsByRequest.clear();
+    if (admin.customerRequests.length) {
+      const commentsQuery = new URLSearchParams({
+        select: 'id,request_id,comment,created_at',
+        request_id: `in.(${admin.customerRequests.map((request) => request.id).join(',')})`,
+        order: 'created_at.asc'
+      });
+      const commentsResponse = await fetch(
+        `${window.DanjuldeSupabase.url}/rest/v1/agent_inquiry_comments?${commentsQuery}`,
+        { headers: admin.authHeaders() }
+      );
+      if (!commentsResponse.ok) {
+        const error = await window.DanjuldeSupabase.errorFrom(commentsResponse);
+        render();
+        admin.updateOverview();
+        admin.setStatus(status, `Enquiries loaded, but Agent comments are unavailable: ${error.message}`, true);
+        return;
+      }
+      const comments = await commentsResponse.json();
+      for (const comment of comments) {
+        if (!agentCommentsByRequest.has(comment.request_id)) agentCommentsByRequest.set(comment.request_id, []);
+        agentCommentsByRequest.get(comment.request_id).push(comment);
+      }
+    }
     render();
     admin.updateOverview();
     admin.setStatus(status, '');

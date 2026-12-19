@@ -137,6 +137,18 @@ main { min-height: calc(100vh - 130px); }
 #agent-dashboard-panel .dashboard-table select { width: 100%; border-color: #d3ded5; border-radius: 7px; }
 #agent-dashboard-panel .dashboard-table select:focus-visible,
 #agent-dashboard-panel .dashboard-table button:focus-visible { outline: 3px solid rgba(47, 123, 80, .25); outline-offset: 2px; }
+#agent-dashboard-panel .agent-inquiry-comment-cell { min-width: 250px; }
+#agent-dashboard-panel .agent-inquiry-comments { display: grid; gap: 7px; margin-bottom: 10px; }
+#agent-dashboard-panel .agent-inquiry-comment { display: grid; gap: 4px; margin: 0; border-left: 3px solid #d8b85a; border-radius: 0 6px 6px 0; padding: 8px 10px; background: #f8f6ef; color: var(--ink); white-space: pre-wrap; }
+#agent-dashboard-panel .agent-inquiry-comment small,
+#editor-panel .admin-agent-comment small { color: var(--muted); font-size: 10px; }
+#agent-dashboard-panel .agent-inquiry-comment-form { display: grid; min-width: 220px; gap: 7px; }
+#agent-dashboard-panel .agent-inquiry-comment-form textarea { min-height: 68px; resize: vertical; border: 1px solid #d3ded5; border-radius: 7px; padding: 8px 10px; font: 12px/1.5 var(--sans); }
+#agent-dashboard-panel .agent-inquiry-comment-form textarea:focus { border-color: var(--forest); outline: 0; box-shadow: 0 0 0 3px rgba(47, 123, 80, .12); }
+#agent-dashboard-panel .agent-inquiry-comment-form .proposal-action { justify-self: start; }
+#agent-dashboard-panel .agent-inquiry-comment-form .admin-status { font-size: 11px; }
+#editor-panel .admin-agent-comments { grid-column: 1 / -1; }
+#editor-panel .admin-agent-comment { display: grid; gap: 4px; border-left: 3px solid #d8b85a; border-radius: 0 6px 6px 0; padding: 8px 10px; background: #f8f6ef; color: var(--ink); white-space: pre-wrap; }
 #agent-dashboard-panel .proposal-action { margin: 4px 0; border-radius: 7px; }
 #agent-dashboard-panel .request-list { display: grid; gap: 12px; margin-top: 16px; }
 #agent-dashboard-panel .request-card { border: 1px solid #e1e9e2; border-left: 4px solid var(--forest); border-radius: 11px; padding: 18px; background: linear-gradient(145deg, #fff, #f8fbf8); box-shadow: 0 7px 20px rgba(21, 73, 47, .045); }
@@ -280,7 +292,7 @@ main { min-height: calc(100vh - 130px); }
 @media (prefers-reduced-motion: reduce) { .staff-login-card, .staff-login-card .admin-form input, .staff-login-card .admin-form button[type="submit"] { transition: none; } .staff-login-card:hover, .staff-login-card .admin-form button[type="submit"]:hover { transform: none; } }
 @media (max-width: 700px) { .dashboard-cards { grid-template-columns: 1fr; } .dashboard-head { flex-direction: column; } }
 @media (max-width: 700px) { #editor-panel { border-radius: 12px; padding: 16px; } #editor-panel .dashboard-head { align-items: flex-start; padding: 18px; } #editor-panel .dashboard-head > div { padding-right: 90px; } #editor-panel #sign-out { top: 14px; right: 14px; } #editor-panel .dashboard-nav { margin-block: 16px 24px; } }
-@media (max-width: 700px) { #agent-dashboard-panel { border-radius: 12px; padding: 16px; } #agent-dashboard-panel .dashboard-head { align-items: flex-start; padding: 18px; } #agent-dashboard-panel .dashboard-head > div { padding-right: 90px; } #agent-dashboard-panel #agent-sign-out { top: 14px; right: 14px; } #agent-dashboard-panel #leasing-proposal-form { grid-template-columns: 1fr; } #agent-dashboard-panel #leasing-proposal-form > label:nth-of-type(5), #agent-dashboard-panel #leasing-proposal-form > #proposal-form-status { grid-column: auto; } #agent-dashboard-panel .dashboard-section { padding: 18px; } }
+@media (max-width: 700px) { #agent-dashboard-panel { border-radius: 12px; padding: 16px; } #agent-dashboard-panel .dashboard-head { align-items: flex-start; padding: 18px; } #agent-dashboard-panel .dashboard-head > div { padding-right: 90px; } #agent-dashboard-panel #agent-sign-out { top: 14px; right: 14px; } #agent-dashboard-panel #leasing-proposal-form { grid-template-columns: 1fr; } #agent-dashboard-panel #leasing-proposal-form > label:nth-of-type(5), #agent-dashboard-panel #leasing-proposal-form > #proposal-form-status { grid-column: auto; } #agent-dashboard-panel .dashboard-section { padding: 18px; } #agent-dashboard-panel .agent-inquiry-comment-cell { min-width: 220px; } }
 @media (max-width: 600px) { #editor-panel #listing-form { grid-template-columns: 1fr; } #editor-panel #listing-form > .listing-description-label, #editor-panel #listing-form > .existing-card-picker, #editor-panel #listing-form > .admin-actions, #editor-panel #listing-form > .admin-status { grid-column: auto; } }
 @media (max-width: 700px) { #editor-panel .listing-management-item > summary, #editor-panel .dashboard-inventory-item > summary { align-items: flex-start; flex-wrap: wrap; } .listing-management-summary-badges, .dashboard-inventory-summary-badges { justify-content: flex-start; } .listing-management-content, .dashboard-inventory-content { grid-template-columns: 1fr; } .listing-management-controls { grid-template-columns: 1fr; } .listing-management-actions { align-items: stretch; min-width: 0 !important; } .listing-management-actions > button { flex: 1; } .dashboard-inventory-request-text, .dashboard-inventory-review-actions { grid-column: auto; } }
 @media (prefers-reduced-motion: reduce) { #editor-panel *, #editor-panel *::before, #editor-panel *::after, .listing-save-toast { scroll-behavior: auto !important; transition-duration: .01ms !important; } #editor-panel .dashboard-card:hover, #editor-panel .dashboard-nav button:hover { transform: none; } }
