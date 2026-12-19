@@ -95,7 +95,9 @@ rejection are retained in shared history for Agents and Admins.
   `assets/js/shared/supabase.js`
 - New-project schema: `supabase_setup.sql`
 - Existing-project migrations: `supabase_agent_role.sql` and
-  `supabase_customer_whatsapp_inquiries.sql`
+  `supabase_customer_whatsapp_inquiries.sql`. Run
+  `supabase_agent_inquiry_comments.sql` in the Supabase SQL Editor to restrict
+  inquiry status updates to Admin/Secretary and enable staff-only Agent comments.
 - Never expose the Supabase service-role key in browser code. The invitation
   Edge Function uses Supabase-provided server-side secrets.
 
