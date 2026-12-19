@@ -25,7 +25,8 @@
         <a href="about.html">About us</a>
         <a href="blog.html">Insights</a>
         <a href="index.html#team">Our team</a>
-        <a href="login.html">Login</a>
+        <a id="public-login-link" href="login.html">Login</a>
+        <a id="staff-dashboard-link" href="admin.html" hidden>Dashboard</a>
       </div>
       <a class="button nav-cta whatsapp-button" href="https://wa.me/2349162368390?text=Hello%20Danjulde%20Nig.%20Ltd%2C%20I%20would%20like%20to%20talk%20to%20your%20team." target="_blank" rel="noopener noreferrer" aria-label="Talk to Danjulde on WhatsApp"><span class="whatsapp-icon" aria-hidden="true">☎</span><span>WhatsApp us</span></a>
     </nav>
@@ -44,6 +45,18 @@
         </div>
         <div class="hero-note"><i aria-hidden="true"></i> Property, travel and everyday services, all connected</div>
       </div>
+    </section>
+
+    <section class="staff-published-view wrap" id="staff-published-view" hidden aria-labelledby="staff-published-title">
+      <div class="section-top">
+        <div>
+          <p class="eyebrow">Staff preview</p>
+          <h2 class="section-heading" id="staff-published-title">All published listings</h2>
+          <p class="section-intro">This is the public view of listings currently published on the site.</p>
+        </div>
+      </div>
+      <p class="staff-published-status" id="staff-published-status" role="status" aria-live="polite">Loading published listings…</p>
+      <div class="staff-published-grid" id="staff-published-listings"></div>
     </section>
 
     <div class="quick-services wrap" aria-label="Popular services">
@@ -153,12 +166,13 @@
     </section>
   </main>
 
-  <footer class="footer"><div class="footer-row wrap"><a class="brand" href="#home"><img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo"></a><div class="footer-links"><a href="about.html">About us</a><a href="#services">Services</a><a href="#team">Our team</a><a href="#contact">Contact</a><a href="login.html">Login</a></div><small>Main office: Jalingo, Taraba State, Nigeria · © <span id="year"></span> Danjulde Nig. Ltd.</small></div></footer>
+  <footer class="footer"><div class="footer-row wrap"><a class="brand" href="#home"><img class="brand-logo" src="logo.jpeg" alt="Danjulde Nig. Ltd logo"></a><div class="footer-links"><a href="about.html">About us</a><a href="#services">Services</a><a href="#team">Our team</a><a href="#contact">Contact</a><a href="login.html" id="public-footer-login-link">Login</a></div><small>Main office: Jalingo, Taraba State, Nigeria · © <span id="year"></span> Danjulde Nig. Ltd.</small></div></footer>
 
   <script src="assets/js/listings/listing-whatsapp.js"></script>
   <script src="assets/js/listings/listing-sync.js"></script>
   <script src="assets/js/listings/supabase-listings.js"></script>
   <script src="assets/js/shared/supabase.js"></script>
+  <script src="assets/js/shared/staff-home-view.js"></script>
   <script src="assets/js/shared/customer-inquiries.js"></script>
   <script src="assets/js/listings/customer-whatsapp-gate.js"></script>
   <script src="assets/js/shared/site.js"></script>
